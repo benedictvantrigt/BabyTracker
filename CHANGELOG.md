@@ -5,6 +5,8 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-11-29 — Coloured lock-screen timers, Support card
+
 - iPhone: the lock-screen sleep timer says until when the baby should sleep ("Nap until
   11:30", "Night until 07:00"), as on Android, instead of when it started (#110).
 - iPhone: a nap or feed started or stopped with a lock-screen button reaches the partner
