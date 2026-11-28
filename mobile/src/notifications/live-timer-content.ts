@@ -50,6 +50,16 @@ export interface LiveTimer {
   action?: TimerAction;
 }
 
+/**
+ * The line under the title on an iPhone Live Activity: what a countdown counts to, until when
+ * a sleep should last (#110), else when the timer started.
+ */
+export function activitySubtitle(t: LiveTimer): string {
+  return t.countdownTo != null || t.plannedEnd != null
+    ? t.text
+    : `Started ${formatClock(t.start)}`;
+}
+
 /** Until when the running sleep should last: the text the timer shows, and that time. */
 export interface SleepPlan {
   text: string;

@@ -3,6 +3,7 @@ import { formatClock } from '@/domain/time';
 import { at, entry, kid, settings } from '@/domain/__tests__/fixtures';
 
 import {
+  activitySubtitle,
   awakeTimerFor,
   liveTimerFor,
   refluxTimerFor,
@@ -121,10 +122,21 @@ describe('sleepPlanFor', () => {
     const nap = entry('sleep', at(9, 5), null, { nap: true });
     const plan = sleepPlanFor([night, nap], fourMonths, settings, at(9, 30));
     expect(plan?.text).toBe(`Nap until ${formatClock(plan!.endAt)}`);
-    // The sleep timer then shows just that, and its progress bar runs until then.
+    // The sleep timer then shows just that, on an iPhone Live Activity too (#110), and its
+    // progress bar runs until then.
     const timer = liveTimerFor(nap, 'Micky', plan);
     expect(timer.text).toBe(plan!.text);
+    expect(activitySubtitle(timer)).toBe(plan!.text);
     expect(timerProgress(timer)).toEqual({ from: at(9, 5), to: plan!.endAt });
+  });
+
+  it('says when a sleep or feed started on a Live Activity when there is no planned end', () => {
+    const nap = entry('sleep', at(9, 5), null, { nap: true });
+    const started = `Started ${formatClock(at(9, 5))}`;
+    expect(activitySubtitle(liveTimerFor(nap, 'Micky', null))).toBe(started);
+    const feed = entry('feeding', at(9, 5), null, { type: 'breast_milk', method: 'left' });
+    const plan = { text: 'Nap until 10:00', endAt: at(10) };
+    expect(activitySubtitle(liveTimerFor(feed, 'Micky', plan))).toBe(started);
   });
 
   it('says a night lasts until the day starts, also without the schedule', () => {
