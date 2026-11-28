@@ -1,19 +1,37 @@
-import { Button, HStack, Image, type ImageProps, Spacer, Text, VStack } from '@expo/ui/swift-ui';
 import {
+  Button,
+  HStack,
+  Image,
+  type ImageProps,
+  ProgressView,
+  Spacer,
+  Text,
+  VStack,
+} from '@expo/ui/swift-ui';
+import {
+  activityBackgroundTint,
   buttonStyle,
   controlSize,
   font,
   foregroundStyle,
   frame,
+  labelsHidden,
   monospacedDigit,
   padding,
+  progressViewStyle,
   tint,
 } from '@expo/ui/swift-ui/modifiers';
 import { createLiveActivity } from 'expo-widgets';
 
 import { formatClock } from '@/domain/time';
 
-import { TIMER_ACTION_LABEL, timerColor, type LiveTimer } from './live-timer-content';
+import {
+  TIMER_ACTION_LABEL,
+  timerPalette,
+  timerProgress,
+  type LiveTimer,
+  type TimerPalette,
+} from './live-timer-content';
 import { errorText, reportLiveTimers, withTimeout } from './timer-report';
 
 /** How long to wait for iOS to update or end a Live Activity. */
@@ -28,7 +46,15 @@ type TimerActivityProps = {
    */
   start: number;
   icon: NonNullable<ImageProps['systemName']>;
-  tint: string;
+  /** Colours for the lock screen in light and dark mode. */
+  light: TimerPalette;
+  dark: TimerPalette;
+  /**
+   * The progress bar, from the start to the planned end, in milliseconds since the epoch; both
+   * 0 for none (UserDefaults drop a null).
+   */
+  progressFrom: number;
+  progressTo: number;
   /**
    * The button (#97): the action its tap carries out in the app (home-widget-sync.ios.ts), and
    * its label. Empty for none: the props go through UserDefaults, which drop a null.
@@ -46,86 +72,116 @@ const ICON: Record<LiveTimer['kind'], TimerActivityProps['icon']> = {
 
 // Runs inside the widget extension, not the app: it may only use its props and the Expo UI
 // components and modifiers, which the extension provides under these names.
-const TimerActivity = createLiveActivity<TimerActivityProps>('TimerActivity', (props) => {
+const TimerActivity = createLiveActivity<TimerActivityProps>('TimerActivity', (props, env) => {
   'widget';
   const started = new Date(props.start);
-  const timer = (size: number) => (
+  // The lock screen follows the phone's light or dark mode; the Dynamic Island is always dark.
+  const banner = env.colorScheme === 'dark' ? props.dark : props.light;
+  const island = props.dark;
+  const timer = (size: number, color: string) => (
     <Text
       date={started}
       dateStyle="timer"
-      modifiers={[font({ size, weight: 'semibold' }), monospacedDigit()]}
+      modifiers={[font({ size, weight: 'semibold' }), monospacedDigit(), foregroundStyle(color)]}
     />
   );
-  const icon = (size: number) => <Image systemName={props.icon} size={size} color={props.tint} />;
-  const button = () =>
+  const icon = (size: number, color: string) => (
+    <Image systemName={props.icon} size={size} color={color} />
+  );
+  // Filled on the lock screen, tinted in the Dynamic Island.
+  const button = (c: TimerPalette, filled: boolean) =>
     props.action ? (
       <Button
         target={props.action}
         label={props.actionLabel}
-        modifiers={[buttonStyle('bordered'), tint(props.tint), controlSize('small')]}
+        modifiers={[
+          buttonStyle(filled ? 'borderedProminent' : 'bordered'),
+          tint(c.button),
+          ...(filled ? [foregroundStyle(c.buttonText)] : []),
+          controlSize('small'),
+        ]}
+      />
+    ) : null;
+  // Fills up from the start to the planned end on its own, then stays full.
+  const progress = (c: TimerPalette) =>
+    props.progressTo > props.progressFrom ? (
+      <ProgressView
+        timerInterval={{ lower: new Date(props.progressFrom), upper: new Date(props.progressTo) }}
+        countsDown={false}
+        modifiers={[progressViewStyle('linear'), tint(c.accent), labelsHidden()]}
       />
     ) : null;
   return {
     banner: (
-      <HStack spacing={12} modifiers={[padding({ all: 16 })]}>
-        {icon(28)}
-        <VStack alignment="leading" spacing={2}>
-          <Text modifiers={[font({ textStyle: 'headline' })]}>{props.title}</Text>
-          <Text
-            modifiers={[
-              font({ textStyle: 'subheadline' }),
-              foregroundStyle({ type: 'hierarchical', style: 'secondary' }),
-            ]}>
-            {props.subtitle}
-          </Text>
-        </VStack>
-        <Spacer />
-        <VStack alignment="trailing" spacing={6}>
-          {timer(34)}
-          {button()}
-        </VStack>
-      </HStack>
+      <VStack
+        spacing={10}
+        modifiers={[padding({ all: 16 }), activityBackgroundTint(banner.background)]}>
+        <HStack spacing={12}>
+          {icon(28, banner.accent)}
+          <VStack alignment="leading" spacing={2}>
+            <Text modifiers={[font({ textStyle: 'headline' }), foregroundStyle(banner.title)]}>
+              {props.title}
+            </Text>
+            <Text modifiers={[font({ textStyle: 'subheadline' }), foregroundStyle(banner.accent)]}>
+              {props.subtitle}
+            </Text>
+          </VStack>
+          <Spacer />
+          <VStack alignment="trailing" spacing={6}>
+            {timer(34, banner.clock)}
+            {button(banner, true)}
+          </VStack>
+        </HStack>
+        {progress(banner)}
+      </VStack>
     ),
-    compactLeading: icon(16),
+    compactLeading: icon(16, island.accent),
     compactTrailing: (
       <Text
         date={started}
         dateStyle="timer"
-        modifiers={[monospacedDigit(), frame({ width: 56, alignment: 'trailing' })]}
+        modifiers={[
+          monospacedDigit(),
+          foregroundStyle(island.clock),
+          frame({ width: 56, alignment: 'trailing' }),
+        ]}
       />
     ),
-    minimal: icon(14),
+    minimal: icon(14, island.accent),
     expandedLeading: (
       <HStack spacing={8}>
-        {icon(22)}
+        {icon(22, island.accent)}
         <Text modifiers={[font({ textStyle: 'headline' })]}>{props.title}</Text>
       </HStack>
     ),
-    expandedTrailing: timer(28),
+    expandedTrailing: timer(28, island.clock),
     expandedBottom: (
-      <HStack>
-        <Text
-          modifiers={[
-            font({ textStyle: 'subheadline' }),
-            foregroundStyle({ type: 'hierarchical', style: 'secondary' }),
-          ]}>
-          {props.subtitle}
-        </Text>
-        <Spacer />
-        {button()}
-      </HStack>
+      <VStack spacing={8}>
+        <HStack>
+          <Text modifiers={[font({ textStyle: 'subheadline' }), foregroundStyle(island.accent)]}>
+            {props.subtitle}
+          </Text>
+          <Spacer />
+          {button(island, false)}
+        </HStack>
+        {progress(island)}
+      </VStack>
     ),
   };
 });
 
 function propsFor(t: LiveTimer): TimerActivityProps {
+  const progress = timerProgress(t);
   return {
     title: t.title,
     subtitle: t.countdownTo != null ? t.text : `Started ${formatClock(t.start)}`,
     // SwiftUI's timer style counts down to a future date and up from a past one.
     start: t.countdownTo ?? t.start,
     icon: ICON[t.kind],
-    tint: timerColor(t.kind),
+    light: timerPalette(t.kind, 'light'),
+    dark: timerPalette(t.kind, 'dark'),
+    progressFrom: progress?.from ?? 0,
+    progressTo: progress?.to ?? 0,
     action: t.action ?? '',
     actionLabel: t.action ? TIMER_ACTION_LABEL[t.action] : '',
   };

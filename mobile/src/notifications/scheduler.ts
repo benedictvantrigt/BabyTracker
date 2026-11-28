@@ -6,7 +6,7 @@ import { LIVE_TIMER_KINDS } from '@/domain/entries';
 import type { Reminder } from '@/domain/reminders';
 import type { Entry } from '@/domain/types';
 
-import { liveTimerFor, type LiveTimer } from './live-timer-content';
+import { liveTimerFor, type LiveTimer, type SleepPlan } from './live-timer-content';
 import { syncLiveTimers } from './live-timers';
 
 const CHANNEL_REMINDERS = 'reminders';
@@ -100,8 +100,8 @@ export async function syncNotifications(
   childName: string,
   /** Timers that are no log entry: the awake timer, the reflux timer. */
   others: LiveTimer[] = [],
-  /** Until when the running sleep should last (`sleepPlanText`). */
-  sleepPlan: string | null = null,
+  /** Until when the running sleep should last (`sleepPlanFor`). */
+  sleepPlan: SleepPlan | null = null,
   /** When the sleep timer should disappear on its own (day end, day sleep only). */
   sleepUntil: number | null = null,
 ): Promise<void> {

@@ -39,26 +39,42 @@ export interface LiveTimer {
    * the clock shows how long the nap is overdue.
    */
   countdownTo?: number;
+  /**
+   * For a sleep timer that counts up: until when the sleep is planned to last. Like
+   * `countdownTo`, it is where the progress bar on the lock screen ends.
+   */
+  plannedEnd?: number;
   /** When the timer goes stale and should disappear even if the app does not run (day end). */
   until?: number;
   /** Its button, if any. */
   action?: TimerAction;
 }
 
+/** Until when the running sleep should last: the text the timer shows, and that time. */
+export interface SleepPlan {
+  text: string;
+  endAt: number;
+}
+
 /**
- * A running timer outside the app. For sleep, `sleepPlan` (from `sleepPlanText`) says until
+ * A running timer outside the app. For sleep, `sleepPlan` (from `sleepPlanFor`) says until
  * when the baby should sleep; without it the text says when the timer started.
  */
-export function liveTimerFor(entry: Entry, childName: string, sleepPlan?: string | null): LiveTimer {
+export function liveTimerFor(
+  entry: Entry,
+  childName: string,
+  sleepPlan?: SleepPlan | null,
+): LiveTimer {
+  const plan = entry.kind === 'sleep' ? sleepPlan : null;
   return {
     id: entry.id,
     kind: entry.kind === 'sleep' ? 'sleep' : 'feeding',
     title: entry.kind === 'sleep' ? `${childName} is asleep` : entryTitle(entry),
-    text:
-      entry.kind === 'sleep' && sleepPlan
-        ? sleepPlan
-        : `${KIND_LABEL[entry.kind]} timer running since ${formatClock(entry.start)}`,
+    text: plan
+      ? plan.text
+      : `${KIND_LABEL[entry.kind]} timer running since ${formatClock(entry.start)}`,
     start: entry.start,
+    ...(plan ? { plannedEnd: plan.endAt } : {}),
     action: entry.kind === 'sleep' ? 'wake' : 'stopFeeding',
   };
 }
@@ -68,12 +84,12 @@ export function liveTimerFor(entry: Entry, childName: string, sleepPlan?: string
  * planned end, a night until the day starts. A nap needs the age schedule for its end. Null
  * while awake, or once a nap's planned end has passed (the timer then just counts on).
  */
-export function sleepPlanText(
+export function sleepPlanFor(
   entries: Entry[],
   child: Pick<Child, 'birthDate' | 'dueDate'>,
   settings: Settings,
   now: number,
-): string | null {
+): SleepPlan | null {
   const live = entries.filter((e) => e.deletedAt === null);
   const running = live.find((e) => e.kind === 'sleep' && e.end === null);
   if (!running || running.kind !== 'sleep') return null;
@@ -82,17 +98,21 @@ export function sleepPlanText(
     // Without the schedule a nap has no planned length; a night lasts until the day start.
     if (running.data.nap) return null;
     const today = atMinuteOfDay(now, settings.dayStartMinute);
-    return `Night until ${formatClock(now < today ? today : today + DAY)}`;
+    return until('Night', now < today ? today : today + DAY);
   }
   if (schedule.current) {
     const { endAt } = schedule.current;
     if (endAt <= now) return null;
-    return `Nap until ${formatClock(endAt)}`;
+    return until('Nap', endAt);
   }
   if (!running.data.nap) {
-    return `Night until ${formatClock(schedule.morningAt)}`;
+    return until('Night', schedule.morningAt);
   }
   return null;
+}
+
+function until(what: 'Nap' | 'Night', endAt: number): SleepPlan {
+  return { text: `${what} until ${formatClock(endAt)}`, endAt };
 }
 
 /**
@@ -149,9 +169,107 @@ export function awakeTimerFor(
   };
 }
 
+/** The colour family of a timer outside the app; the reflux timer belongs to feeding. */
+function colorKind(kind: LiveTimer['kind']): 'sleep' | 'feeding' | 'awake' {
+  return kind === 'reflux' ? 'feeding' : kind;
+}
+
 /** Accent color of a timer outside the app: the color of the kind it belongs to. */
 export function timerColor(kind: LiveTimer['kind']): string {
-  return Colors.light[kind === 'awake' ? 'sleep' : kind === 'reflux' ? 'feeding' : kind];
+  return Colors.light[colorKind(kind)];
+}
+
+/**
+ * The colours of a Live Activity: a pale tint of the timer's colour in light mode and a deep
+ * one in dark mode, instead of the system's black. `track` is the empty part of the progress
+ * bar.
+ */
+export interface TimerPalette {
+  background: string;
+  title: string;
+  accent: string;
+  clock: string;
+  button: string;
+  buttonText: string;
+  track: string;
+}
+
+type ColorKind = ReturnType<typeof colorKind>;
+
+const PALETTES: Record<ColorKind, Record<'light' | 'dark', TimerPalette>> = {
+  sleep: {
+    light: {
+      background: '#EEEBFF',
+      title: '#2B2160',
+      accent: '#6E56CF',
+      clock: '#4A3AA8',
+      button: '#6E56CF',
+      buttonText: '#FFFFFF',
+      track: '#D9D3FF',
+    },
+    dark: {
+      background: '#2B2160',
+      title: '#FFFFFF',
+      accent: '#B1A9FF',
+      clock: '#E4DFFF',
+      button: '#B1A9FF',
+      buttonText: '#2B2160',
+      track: '#3F3480',
+    },
+  },
+  feeding: {
+    light: {
+      background: '#FDEAF4',
+      title: '#4A1636',
+      accent: '#C2348A',
+      clock: '#A02672',
+      button: '#D6409F',
+      buttonText: '#FFFFFF',
+      track: '#F7CDE4',
+    },
+    dark: {
+      background: '#4A1636',
+      title: '#FFFFFF',
+      accent: '#F38CC4',
+      clock: '#FFE0F0',
+      button: '#F38CC4',
+      buttonText: '#4A1636',
+      track: '#6A2450',
+    },
+  },
+  awake: {
+    light: {
+      background: '#FFF2DD',
+      title: '#4A2C06',
+      accent: '#B26B00',
+      clock: '#8F5600',
+      button: '#E08A00',
+      buttonText: '#FFFFFF',
+      track: '#FBDDB0',
+    },
+    dark: {
+      background: '#4A2C06',
+      title: '#FFFFFF',
+      accent: '#FFC56B',
+      clock: '#FFE9C7',
+      button: '#FFC56B',
+      buttonText: '#4A2C06',
+      track: '#6B4410',
+    },
+  },
+};
+
+export function timerPalette(kind: LiveTimer['kind'], scheme: 'light' | 'dark'): TimerPalette {
+  return PALETTES[colorKind(kind)][scheme];
+}
+
+/**
+ * Where the progress bar of a timer runs, or null for none: from its start to the time it
+ * counts down to, or to the planned end of a sleep. A feeding timer has no end.
+ */
+export function timerProgress(t: LiveTimer): { from: number; to: number } | null {
+  const to = t.countdownTo ?? t.plannedEnd;
+  return to != null && to > t.start ? { from: t.start, to } : null;
 }
 
 /** The reflux timer outside the app: counts down the upright time, then goes (#93). */

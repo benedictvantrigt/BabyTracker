@@ -7,7 +7,7 @@ import { refluxReminder, refluxWindow } from '@/domain/reflux';
 import { DAY } from '@/domain/time';
 import type { Entry } from '@/domain/types';
 
-import { awakeTimerFor, refluxTimerFor, sleepPlanText, type LiveTimer } from './live-timer-content';
+import { awakeTimerFor, refluxTimerFor, sleepPlanFor, type LiveTimer } from './live-timer-content';
 import { nightAlarmsAuthorized, nightAlarmsReady, scheduleNightAlarms } from './night-alarms';
 import { syncNotifications } from './scheduler';
 import { errorText, reportTimerFailure, reportTimerStep, withTimeout } from './timer-report';
@@ -76,7 +76,7 @@ async function refresh(repo: Repo, now: number): Promise<void> {
   const others = [awake, onDuty && reflux ? refluxTimerFor(reflux, child.name) : null].filter(
     (t): t is LiveTimer => t !== null,
   );
-  const sleepPlan = sleepPlanText(entries, child, settings, now);
+  const sleepPlan = sleepPlanFor(entries, child, settings, now);
   // The lock-screen sleep timer goes at the day end even if the app does not run then.
   const runningSleep = running.find((e) => e.kind === 'sleep');
   const sleepUntil = runningSleep ? napCutoff(settings, runningSleep.start) : null;
