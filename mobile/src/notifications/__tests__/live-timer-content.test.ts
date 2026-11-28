@@ -6,7 +6,10 @@ import {
   activitySubtitle,
   awakeTimerFor,
   liveTimerFor,
-  sleepPlanText,
+  refluxTimerFor,
+  sleepPlanFor,
+  timerPalette,
+  timerProgress,
 } from '../live-timer-content';
 
 describe('liveTimerFor', () => {
@@ -107,18 +110,24 @@ describe('awakeTimerFor', () => {
   });
 });
 
-describe('sleepPlanText', () => {
+const sleepPlanText = (...args: Parameters<typeof sleepPlanFor>) =>
+  sleepPlanFor(...args)?.text ?? null;
+
+describe('sleepPlanFor', () => {
   const fourMonths = kid('Micky', '2026-06-20');
   const plain = { ...settings, sleepSchedule: false };
 
   it('says until when a nap is planned, from the schedule', () => {
     const night = entry('sleep', at(19, 0, -1), at(7), { nap: false });
     const nap = entry('sleep', at(9, 5), null, { nap: true });
-    const text = sleepPlanText([night, nap], fourMonths, settings, at(9, 30));
-    expect(text).toMatch(/^Nap until \d\d:\d\d$/);
-    // The sleep timer then shows just that, on an iPhone Live Activity too (#110).
-    expect(liveTimerFor(nap, 'Micky', text).text).toBe(text);
-    expect(activitySubtitle(liveTimerFor(nap, 'Micky', text))).toBe(text);
+    const plan = sleepPlanFor([night, nap], fourMonths, settings, at(9, 30));
+    expect(plan?.text).toBe(`Nap until ${formatClock(plan!.endAt)}`);
+    // The sleep timer then shows just that, on an iPhone Live Activity too (#110), and its
+    // progress bar runs until then.
+    const timer = liveTimerFor(nap, 'Micky', plan);
+    expect(timer.text).toBe(plan!.text);
+    expect(activitySubtitle(timer)).toBe(plan!.text);
+    expect(timerProgress(timer)).toEqual({ from: at(9, 5), to: plan!.endAt });
   });
 
   it('says when a sleep or feed started on a Live Activity when there is no planned end', () => {
@@ -126,7 +135,8 @@ describe('sleepPlanText', () => {
     const started = `Started ${formatClock(at(9, 5))}`;
     expect(activitySubtitle(liveTimerFor(nap, 'Micky', null))).toBe(started);
     const feed = entry('feeding', at(9, 5), null, { type: 'breast_milk', method: 'left' });
-    expect(activitySubtitle(liveTimerFor(feed, 'Micky', 'Nap until 10:00'))).toBe(started);
+    const plan = { text: 'Nap until 10:00', endAt: at(10) };
+    expect(activitySubtitle(liveTimerFor(feed, 'Micky', plan))).toBe(started);
   });
 
   it('says a night lasts until the day starts, also without the schedule', () => {
@@ -141,5 +151,23 @@ describe('sleepPlanText', () => {
     const nap = entry('sleep', at(9, 5), null, { nap: true });
     expect(sleepPlanText([nap], fourMonths, plain, at(9, 30))).toBeNull();
     expect(sleepPlanText([], fourMonths, settings, at(9, 30))).toBeNull();
+  });
+});
+
+describe('timer look on the lock screen', () => {
+  it('gives countdowns and planned sleep a progress bar, a feeding timer none', () => {
+    const feed = entry('feeding', at(9), null, { type: 'breast_milk', method: 'left' });
+    expect(timerProgress(liveTimerFor(feed, 'Micky'))).toBeNull();
+    const nap = entry('sleep', at(9), null, { nap: true });
+    expect(timerProgress(liveTimerFor(nap, 'Micky'))).toBeNull();
+    const reflux = refluxTimerFor({ feedId: 'f', start: at(9), until: at(9, 30) }, 'Micky');
+    expect(timerProgress(reflux)).toEqual({ from: at(9), to: at(9, 30) });
+  });
+
+  it('colours reflux like feeding and the awake timer apart from sleep', () => {
+    expect(timerPalette('reflux', 'dark')).toEqual(timerPalette('feeding', 'dark'));
+    expect(timerPalette('awake', 'light').background).not.toBe(
+      timerPalette('sleep', 'light').background,
+    );
   });
 });

@@ -7,6 +7,12 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 - iPhone: the lock-screen sleep timer says until when the baby should sleep ("Nap until
   11:30", "Night until 07:00"), as on Android, instead of when it started (#110).
+- iPhone: Live Activities take the timer's colour instead of the system's black: a pale tint
+  in light mode, a deep one in dark mode. A progress bar fills towards the planned end of a
+  nap or night, the next nap, or the end of the reflux timer (#112).
+- The awake timer has its own amber, on Android as the notification's accent (#112).
+- Settings: a **Support Napchime** card to send feedback by email and, on Android, rate the
+  app (#105).
 
 ## [0.14.1] — 2026-11-27 — Reminder switches per phone
 
