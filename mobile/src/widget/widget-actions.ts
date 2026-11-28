@@ -16,6 +16,7 @@ import { publishReminders } from '@/sync/reminders';
 import { secureStore } from '@/sync/secure-store';
 import { loadEngine } from '@/sync/setup';
 
+import { syncAlongside } from './sync-alongside';
 import { WIDGET_ACTION } from './widget-action';
 
 let ownRepo: Promise<Repo> | null = null;
@@ -86,19 +87,25 @@ export function serial<T>(task: () => Promise<T>): Promise<T> {
 }
 
 /**
- * After a write with the app closed: reminders on this phone, then hand the change and the
- * new reminders to the partner phones. Offline or without sync, the app catches up later.
+ * After a write with the app closed: hand the change and the new reminders to the partner
+ * phones, and refresh the timers and reminders on this phone meanwhile. Offline or without
+ * sync, the app catches up later.
  */
 async function afterBackgroundWrite(repo: Repo) {
-  await refreshNotifications(repo).catch(() => {});
-  try {
-    const engine = await loadEngine({ repo, store: secureStore, random: getRandomBytes });
-    if (!engine) return;
-    await engine.sync();
-    await publishReminders(repo, engine);
-  } catch {
-    // The outbox keeps the change for the next sync.
-  }
+  let pulled = 0;
+  const sync = async () => {
+    try {
+      const engine = await loadEngine({ repo, store: secureStore, random: getRandomBytes });
+      if (!engine) return;
+      pulled = (await engine.sync()).pulled;
+      await publishReminders(repo, engine);
+    } catch {
+      // The outbox keeps the change for the next sync.
+    }
+  };
+  await syncAlongside(sync, () => refreshNotifications(repo));
+  // A partner's change came in meanwhile: draw the timers again with it.
+  if (pulled > 0) await refreshNotifications(repo).catch(() => {});
 }
 
 /**
@@ -109,8 +116,10 @@ async function afterBackgroundWrite(repo: Repo) {
  * the tap does both itself and waits for them.
  */
 async function afterInAppWrite(repo: Repo) {
-  await refreshNotifications(repo).catch(() => {});
-  await getAppSync()?.().catch(() => {});
+  await syncAlongside(
+    () => getAppSync()?.() ?? Promise.resolve(),
+    () => refreshNotifications(repo),
+  );
 }
 
 /** Reminders, live timers and sync after a widget tap wrote something. */

@@ -7,6 +7,9 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 - iPhone: the lock-screen sleep timer says until when the baby should sleep ("Nap until
   11:30", "Night until 07:00"), as on Android, instead of when it started (#110).
+- iPhone: a nap or feed started or stopped with a lock-screen button reaches the partner
+  phones right away. It was sent only after the lock-screen timers were redrawn, which can
+  take longer than iOS lets the app run, so it waited until the app next opened.
 - iPhone: Live Activities take the timer's colour instead of the system's black: a pale tint
   in light mode, a deep one in dark mode. A progress bar fills towards the planned end of a
   nap or night, the next nap, or the end of the reflux timer (#112).
