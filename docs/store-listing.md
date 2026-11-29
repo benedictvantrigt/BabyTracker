@@ -4,16 +4,17 @@ What is entered in Play Console for the Android app (#50, #43, #44, #45); the Ap
 listing is in `docs/app-store-listing.md`. It describes only what
 the Android build does.
 
-## Status in Play Console (2026-11-18)
+## Status in Play Console (2026-11-29)
 
 | Item | Status |
 |---|---|
 | Default language | English (United States); en-GB removed |
 | Store listing text (name, short and full description) | Saved as draft (en-US) |
-| App icon, feature graphic, screenshots | **To do**: the app still uses the Expo template icon (`mobile/assets/images/icon.png`); a Napchime icon is needed for the app and the listing. Screenshots need staged data (not the E2E ones: they show the emulator name and empty states) |
+| App icon, feature graphic, screenshots | Done: Napchime icon; 4 phone screenshots from the demo week (`docs/store/play/`, made by CI as `store-screenshots-android`) |
 | Category and tags | Parenting; tags Baby care, Parenting, Sleep |
 | Contact details | info@iter-it.nl, website; published |
 | Privacy policy, Ads, Sign-in details, Target audience, Data safety, Advertising ID (no), Government (no), Financial features (none), Health apps (sleep management; nutrition and weight), trader status (yes), content rating | Saved; go to Google with the first review |
+| Production release | 0.15.0 (versionCode 26) to 177 countries and regions, France left out; sent for review with the listing and all declarations on 2026-11-29. Managed publishing off: it goes live when Google approves |
 | Content rating (IARC) | Done: "All other app types", every question No; Everyone, PEGI 3, USK all ages, 3+ elsewhere. Contact for rating authorities: info@iter-it.nl |
 
 Saved declarations sit in Publishing overview until they are sent for review; internal

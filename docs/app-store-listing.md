@@ -5,17 +5,17 @@ It follows the Play listing (`docs/store-listing.md`) and describes only what th
 does: no home-screen widget yet (#16), and reminders from the partner's phone arrive when the
 app syncs, not by push (#6).
 
-## Status in App Store Connect (2026-11-19)
+## Status in App Store Connect (2026-11-29)
 
 | Item | Status |
 |---|---|
-| App Information (subtitle, categories, content rights, age rating) | Saved |
-| Pricing and availability | Free; 174 countries and regions, France left out (export compliance, README "App Store") |
+| App Information (subtitle, categories, content rights, age rating) | Saved; regulated medical device: No |
+| Pricing and availability | Free; 173 countries and regions: France left out (export compliance, README "App Store") and China mainland (needs a security assessment and AIGC filing) |
 | App Privacy | Published |
-| Version 0.10.0 texts, URLs, copyright, App Review information | Saved; release: manual |
-| Screenshots | **To do**, same as on Play: staged data on an iPhone (6.9" or 6.5" display) |
-| EU trader status (DSA) | **To do** in Business before release in the EU. The membership is individual, so the App Store lists the seller as Benedict van Trigt |
-| Submission for review | Not yet; TestFlight only |
+| Version 0.15.x texts, URLs, copyright, App Review information | Saved; release: manual |
+| Screenshots | 3 iPhone screenshots at the 6.3" size (1206×2622), the size App Store Connect now asks for; from the demo week (`docs/store/app-store/`, CI `store-screenshots-ios`) |
+| EU trader status (DSA) | Declared as a trader with the ITER IT details; ID documents uploaded 2026-11-29 |
+| Submission for review | Waiting for 0.15.1: build 26 (0.15.0) has the icon mark far too small |
 
 ## App Information
 
@@ -36,7 +36,7 @@ recommendations (the age-based nap schedule) as wellness content, which gives 9+
 
 | Field | Value |
 |---|---|
-| Version | 0.10.0 (matches `expo.version`) |
+| Version | matches `expo.version` |
 | Promotional text (max 170) | Baby day rhythm, nap reminders and a private log you share with your partner. |
 | Keywords (max 100) | baby tracker,newborn,sleep,nap,schedule,feeding,breastfeeding,diaper,pumping,growth,log,parenting |
 | Support URL | https://github.com/benedictvantrigt/BabyTracker |

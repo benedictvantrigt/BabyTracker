@@ -5,6 +5,8 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+## [0.15.1] — 2026-11-29 — iPhone icon, store screenshots
+
 - Store screenshots with a made-up week: the acceptance app has "Fill with demo data" in
   Settings, and CI saves a set of screenshots on Android (Play size) and an iPhone Pro Max
   (App Store 6.9") as the `store-screenshots-*` downloads (#50).
