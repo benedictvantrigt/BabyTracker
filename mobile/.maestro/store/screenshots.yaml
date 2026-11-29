@@ -1,0 +1,68 @@
+# Store screenshots (not a test): a fresh install, baby "Mila", a demo week from Settings,
+# then the main screens. Run by e2e/store-screenshots.sh with the clock around lunchtime, so
+# the midday nap is running.
+appId: com.napchime.app.acc
+name: Store screenshots with a demo week
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- runFlow: ../subflows/system-dialogs.yaml
+- assertVisible: 'Welcome'
+- tapOn:
+    id: 'child-name'
+- inputText: 'Mila'
+- runFlow:
+    when:
+      notVisible: 'Mila'
+    commands:
+      - eraseText: 20
+      - inputText: 'Mila'
+- runFlow:
+    file: ../subflows/dismiss-keyboard.yaml
+    env:
+      LABEL: 'Welcome'
+- tapOn: 'Start tracking'
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: 'Allow'
+          optional: true
+- tapOn: 'Settings'
+- scrollUntilVisible:
+    element: 'Fill with demo data'
+    centerElement: true
+- tapOn: 'Fill with demo data'
+- extendedWaitUntil:
+    visible:
+      id: 'demo-data-done'
+    timeout: 120000
+- scrollUntilVisible:
+    element: 'PARTNER SYNC'
+    direction: UP
+- tapOn: 'Today'
+- waitForAnimationToEnd
+- takeScreenshot: 1-today
+- scrollUntilVisible:
+    element:
+      id: 'schedule-plan'
+    centerElement: true
+- tapOn:
+    id: 'schedule-plan'
+- waitForAnimationToEnd
+- takeScreenshot: 2-sleep-plan
+- scrollUntilVisible:
+    element:
+      id: 'card-today'
+    centerElement: true
+- waitForAnimationToEnd
+- takeScreenshot: 3-today-totals
+- tapOn: 'Timeline'
+- waitForAnimationToEnd
+- takeScreenshot: 4-timeline
+- tapOn: 'Settings'
+- waitForAnimationToEnd
+- takeScreenshot: 5-settings

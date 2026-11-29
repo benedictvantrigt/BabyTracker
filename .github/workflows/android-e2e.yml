@@ -164,6 +164,14 @@ jobs:
           path: e2e-out
           if-no-files-found: ignore
 
+      - name: Upload store screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots-android
+          path: e2e-out/store-screenshots/*.png
+          if-no-files-found: ignore
+
       - name: Publish results to the e2e-results branch
         if: always()
         env:

@@ -114,6 +114,33 @@ jobs:
           app=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -n 1)
           bash e2e/run-e2e-ios.sh "$app" "${{ steps.sim.outputs.udid }}" "$GITHUB_WORKSPACE/e2e-out"
 
+      # Store screenshots with a demo week (#50) on the largest iPhone: App Store Connect wants
+      # the 6.9" size. Never fails the run.
+      - name: Store screenshots on an iPhone Pro Max
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          xcrun simctl shutdown all || true
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = [d for r in sorted(devices, reverse=True) if "iOS" in r
+                    for d in devices[r] if re.fullmatch(r"iPhone \d+ Pro Max", d["name"])]
+          print(phones[0]["udid"])
+          ')
+          xcrun simctl list devices | grep "$udid"
+          app=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -n 1)
+          bash e2e/store-screenshots.sh ios "$GITHUB_WORKSPACE/store-screenshots" "$udid" "$app"
+
+      - name: Upload store screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots-ios
+          path: store-screenshots/*.png
+          if-no-files-found: ignore
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

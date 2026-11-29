@@ -5,6 +5,11 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+- Store screenshots with a made-up week: the acceptance app has "Fill with demo data" in
+  Settings, and CI saves a set of screenshots on Android (Play size) and an iPhone Pro Max
+  (App Store 6.9") as the `store-screenshots-*` downloads (#50).
+- iPhone: the app declares its privacy manifest (required reason APIs) (#43).
+
 ## [0.15.0] — 2026-11-29 — Coloured lock-screen timers, Support card
 
 - iPhone: the lock-screen sleep timer says until when the baby should sleep ("Nap until
