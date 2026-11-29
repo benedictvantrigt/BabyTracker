@@ -241,7 +241,15 @@ describe('push through the relay', () => {
     await ea.sync();
     sent = [];
     await publishReminders(a.repo, ea);
-    // Replace with an immediate one to prove the earlier set was replaced, not added to.
+    // The log changes; replace with an immediate one to prove the earlier set was replaced,
+    // not added to.
+    await a.repo.addEntry(child.id, {
+      kind: 'diaper',
+      start: Date.now(),
+      end: Date.now(),
+      data: { wet: true, solid: false },
+    });
+    await ea.sync();
     const basis = (await a.repo.getSyncState())!.lastSeq;
     await ea.client.setReminders(basis, [
       {
@@ -256,6 +264,35 @@ describe('push through the relay', () => {
       sent.filter((m) => m.data.type === 'reminder').map((m) => m.data.tag),
       ['feed-0'],
     );
+  });
+
+  it('keeps the stored reminders when another phone publishes them for the same log', async () => {
+    const [a, b] = await family();
+    const ea = await engineOf(a);
+    const eb = await engineOf(b);
+    await ea.client.updateDevice('token-a6', true);
+    sent = [];
+    const basis = (await a.repo.getSyncState())!.lastSeq;
+    const fireAt = Date.now() + 1500;
+    await ea.client.setReminders(basis, [
+      { tag: 'feed-0', fireAt, body: ea.sealReminder('{"title":"Feed","body":"a","alarm":true}') },
+    ]);
+    // B computes the same set from the same log; its text differs here only to show that
+    // the relay kept A's.
+    assert.deepEqual(
+      await eb.client.setReminders(basis, [
+        { tag: 'feed-0', fireAt, body: eb.sealReminder('{"title":"Feed","body":"b","alarm":true}') },
+      ]),
+      { applied: true },
+    );
+    await until(() => sent.some((m) => m.data.type === 'reminder'), 10_000);
+    await wait(1000);
+    const reminders = sent.filter((m) => m.data.type === 'reminder');
+    assert.deepEqual(
+      reminders.map((m) => m.data.tag),
+      ['feed-0'],
+    );
+    assert.equal(openReminder(eb, reminders[0].data.payload)?.body, 'a');
   });
 
   it('forgets tokens FCM reports as unregistered', async () => {
