@@ -32,17 +32,11 @@ name: Store screenshots with a demo week
           text: 'Allow'
           optional: true
 - tapOn: 'Settings'
-- scrollUntilVisible:
-    element: 'Fill with demo data'
-    visibilityPercentage: 50
 - tapOn: 'Fill with demo data'
 - extendedWaitUntil:
     visible:
       id: 'demo-data-done'
     timeout: 120000
-- scrollUntilVisible:
-    element: 'PARTNER SYNC'
-    direction: UP
 - tapOn: 'Today'
 - waitForAnimationToEnd
 - takeScreenshot: 1-today
@@ -63,12 +57,3 @@ name: Store screenshots with a demo week
 - tapOn: 'Timeline'
 - waitForAnimationToEnd
 - takeScreenshot: 4-timeline
-- tapOn: 'Settings'
-# Settings keeps its scroll position from filling the demo week: back to the top.
-- repeat:
-    times: 4
-    commands:
-      - swipe:
-          direction: DOWN
-- waitForAnimationToEnd
-- takeScreenshot: 5-settings

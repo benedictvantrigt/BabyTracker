@@ -69,6 +69,11 @@ export default function SettingsScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <ThemedText type="subtitle">Settings</ThemedText>
 
+        {/* At the top, so the screenshot flow reaches it without scrolling (iOS). */}
+        {Constants.expoConfig?.extra?.demoData === true && activeChild && (
+          <DemoDataCard child={activeChild} settings={settings} />
+        )}
+
         {activeChild && <ChildCard key={activeChild.id} child={activeChild} />}
 
         <PartnerSyncCard />
@@ -153,10 +158,6 @@ export default function SettingsScreen() {
         <SupportCard />
 
         <AboutCard />
-
-        {Constants.expoConfig?.extra?.demoData === true && activeChild && (
-          <DemoDataCard child={activeChild} settings={settings} />
-        )}
       </ScrollView>
     </TabScreen>
   );
