@@ -48,10 +48,6 @@ name: Store screenshots with a demo week
     id: 'schedule-plan'
 - waitForAnimationToEnd
 - takeScreenshot: 2-sleep-plan
-- tapOn: 'Timeline'
-- waitForAnimationToEnd
-- takeScreenshot: 4-timeline
-- tapOn: 'Today'
 # Maestro on iOS cannot find elements far down a long page: swipe there instead.
 - runFlow:
     when:
@@ -73,3 +69,7 @@ name: Store screenshots with a demo week
                 end: 50%, 25%
 - waitForAnimationToEnd
 - takeScreenshot: 3-today-totals
+# After the Today shots: on Timeline, "Today" would also match the TODAY heading.
+- tapOn: 'Timeline'
+- waitForAnimationToEnd
+- takeScreenshot: 4-timeline
