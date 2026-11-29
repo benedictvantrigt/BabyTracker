@@ -48,12 +48,28 @@ name: Store screenshots with a demo week
     id: 'schedule-plan'
 - waitForAnimationToEnd
 - takeScreenshot: 2-sleep-plan
-- scrollUntilVisible:
-    element:
-      id: 'card-today'
-    centerElement: true
-- waitForAnimationToEnd
-- takeScreenshot: 3-today-totals
 - tapOn: 'Timeline'
 - waitForAnimationToEnd
 - takeScreenshot: 4-timeline
+- tapOn: 'Today'
+# Maestro on iOS cannot find elements far down a long page: swipe there instead.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: 'card-today'
+          centerElement: true
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - repeat:
+          times: 2
+          commands:
+            - swipe:
+                start: 50%, 75%
+                end: 50%, 25%
+- waitForAnimationToEnd
+- takeScreenshot: 3-today-totals
