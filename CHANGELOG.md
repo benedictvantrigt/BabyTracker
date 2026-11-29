@@ -5,6 +5,13 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+- Relay: about half the database writes for the same use, so more families fit in the free
+  Cloudflare quota (rows written is the one that runs out first). When the other phones
+  publish the reminders for a change the relay already has, it keeps the stored set; it
+  updates reminders in place instead of deleting and inserting them, sets the alarm only
+  when its time changes, no longer stores the last change number on every upload, and
+  writes "last synced" in the same row write as how far a phone got. No app change.
+
 ## [0.15.1] — 2026-11-29 — iPhone icon, store screenshots
 
 - Store screenshots with a made-up week: the acceptance app has "Fill with demo data" in

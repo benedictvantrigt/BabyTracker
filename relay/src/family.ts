@@ -44,6 +44,14 @@ const LAST_SEEN_STEP_MS = 5 * 60_000;
 export const PUSH_TOKEN_TTL_MS = 90 * 24 * 60 * 60_000;
 /** Sealed per-device data: device labels and wrapped family keys. */
 const MAX_SEALED_BYTES = 1024;
+/**
+ * Every phone that pulls a change publishes the family's reminders for the same log. A set
+ * for the log already stored within this window is taken as stored: it was computed from
+ * the same entries, so only its sealing differs.
+ */
+const SAME_BASIS_WINDOW_MS = 10 * 60_000;
+/** Bound parameters per SQL statement (Durable Objects allow 100). */
+const MAX_SQL_PARAMS = 100;
 
 type Json = Record<string, unknown>;
 
@@ -68,6 +76,8 @@ function error(code: string, status: number): Response {
  */
 export class Family extends DurableObject<PushEnv> {
   private sql = this.ctx.storage.sql;
+  /** The reminder set this instance stored last; in memory only, so it costs no writes. */
+  private storedReminders: { basis: number; at: number } | null = null;
 
   constructor(ctx: DurableObjectState, env: PushEnv) {
     super(ctx, env);
@@ -152,13 +162,16 @@ export class Family extends DurableObject<PushEnv> {
     if (route === 'POST /join') return this.join(signed.deviceId, body, now);
 
     if (!this.isMember(signed.deviceId)) return error('not_a_member', 403);
-    // Rows written are the relay's scarcest quota: store "last synced" at most every few minutes.
-    this.sql.exec(
-      'UPDATE devices SET last_seen_at = ? WHERE id = ? AND (last_seen_at IS NULL OR last_seen_at <= ?)',
-      now,
-      signed.deviceId,
-      now - LAST_SEEN_STEP_MS,
-    );
+    // Rows written are the relay's scarcest quota: store "last synced" at most every few
+    // minutes. A pull stores it together with how far the phone got, in the same row write.
+    if (route !== 'GET /changes') {
+      this.sql.exec(
+        'UPDATE devices SET last_seen_at = ? WHERE id = ? AND (last_seen_at IS NULL OR last_seen_at <= ?)',
+        now,
+        signed.deviceId,
+        now - LAST_SEEN_STEP_MS,
+      );
+    }
     // Families from before #59 have no alarm yet; one is needed to clean up after them.
     if ((await this.ctx.storage.getAlarm()) === null) await this.scheduleAlarm();
     if (route === 'POST /invites') return this.createInvite(signed.deviceId, body, now);
@@ -244,17 +257,16 @@ export class Family extends DurableObject<PushEnv> {
     }
     const stored = this.sql.exec('SELECT COUNT(*) AS n FROM changes').one().n as number;
     if (stored + changes.length > MAX_CHANGES_STORED) return error('quota_exceeded', 507);
-    for (const c of changes) {
+    // Several rows per statement: AUTOINCREMENT writes its counter once per statement.
+    const perStatement = Math.floor(MAX_SQL_PARAMS / 4);
+    for (let i = 0; i < changes.length; i += perStatement) {
+      const chunk = (changes as string[]).slice(i, i + perStatement);
       this.sql.exec(
-        'INSERT INTO changes (device, body, created_at, epoch) VALUES (?, ?, ?, ?)',
-        deviceId,
-        c,
-        now,
-        epoch,
+        `INSERT INTO changes (device, body, created_at, epoch) VALUES ${chunk.map(() => '(?, ?, ?, ?)').join(', ')}`,
+        ...chunk.flatMap((c) => [deviceId, c, now, epoch]),
       );
     }
-    const lastSeq = this.sql.exec('SELECT MAX(seq) AS s FROM changes').one().s as number;
-    this.setMeta('last_seq', lastSeq);
+    const lastSeq = this.maxSeq();
     // Wake the other phones so they pull. High priority only when the sender says the
     // change shows or clears a notification there (a running timer); Android throttles
     // high-priority messages that show nothing.
@@ -273,11 +285,17 @@ export class Family extends DurableObject<PushEnv> {
   private pull(deviceId: string, url: URL, now: number): Response {
     const after = Math.max(0, Number(url.searchParams.get('after') ?? 0) || 0);
     const limit = Math.min(MAX_PULL, Math.max(1, Number(url.searchParams.get('limit') ?? MAX_PULL) || MAX_PULL));
+    const acked = Math.min(after, this.maxSeq());
+    // One row write for both: how far the phone got, and "last synced" whenever the row is
+    // written anyway (otherwise at most every LAST_SEEN_STEP_MS).
     this.sql.exec(
-      'UPDATE devices SET acked_seq = ? WHERE id = ? AND acked_seq < ?',
-      Math.min(after, this.maxSeq()),
+      `UPDATE devices SET acked_seq = MAX(acked_seq, ?), last_seen_at = ?
+       WHERE id = ? AND (acked_seq < ? OR last_seen_at IS NULL OR last_seen_at <= ?)`,
+      acked,
+      now,
       deviceId,
-      Math.min(after, this.maxSeq()),
+      acked,
+      now - LAST_SEEN_STEP_MS,
     );
     this.compact(now);
     const rows = this.sql
@@ -303,11 +321,16 @@ export class Family extends DurableObject<PushEnv> {
     if (floor) this.sql.exec('DELETE FROM changes WHERE seq <= ?', floor);
   }
 
-  /** The highest seq ever stored; kept in meta because compaction deletes the rows. */
+  /**
+   * The highest seq ever stored. Compaction deletes the rows, so it comes from SQLite's
+   * AUTOINCREMENT counter, which needs no write of its own. Families from before kept it
+   * in meta (`last_seq`, no longer written); the larger one wins.
+   */
   private maxSeq(): number {
-    const stored = this.getMeta('last_seq');
-    if (stored !== null) return stored;
-    return (this.sql.exec('SELECT MAX(seq) AS s FROM changes').one().s as number | null) ?? 0;
+    const counter = this.sql
+      .exec("SELECT seq FROM sqlite_sequence WHERE name = 'changes'")
+      .toArray()[0]?.seq as number | undefined;
+    return Math.max(counter ?? 0, this.getMeta('last_seq') ?? 0);
   }
 
   private epoch(): number {
@@ -395,6 +418,7 @@ export class Family extends DurableObject<PushEnv> {
     this.sql.exec('DELETE FROM changes');
     this.sql.exec('DELETE FROM invites');
     this.sql.exec('DELETE FROM reminders');
+    this.storedReminders = null;
     this.sql.exec('UPDATE devices SET acked_seq = 0');
     await this.scheduleAlarm();
     return json({ epoch });
@@ -410,6 +434,7 @@ export class Family extends DurableObject<PushEnv> {
     for (const table of ['devices', 'invites', 'changes', 'reminders', 'meta', 'key_wraps']) {
       this.sql.exec(`DELETE FROM ${table}`);
     }
+    this.storedReminders = null;
     await this.ctx.storage.deleteAlarm();
   }
 
@@ -547,18 +572,39 @@ export class Family extends DurableObject<PushEnv> {
       }
       if (r.fireAt > now) reminders.push({ tag: r.tag, fireAt: r.fireAt, body: r.body });
     }
-    const current = this.sql.exec("SELECT value FROM meta WHERE key = 'reminder_basis'").toArray();
-    const currentBasis = current.length ? (current[0].value as number) : -1;
+    const currentBasis = this.getMeta('reminder_basis') ?? -1;
     if (basis < currentBasis) return json({ applied: false });
-
-    this.sql.exec('DELETE FROM reminders');
-    for (const r of reminders) {
-      this.sql.exec('INSERT INTO reminders (tag, fire_at, body) VALUES (?, ?, ?)', r.tag, r.fireAt, r.body);
+    // The other phones publish the same set after pulling the change: keep the stored one.
+    const stored = this.storedReminders;
+    if (
+      stored &&
+      stored.basis === basis &&
+      basis === currentBasis &&
+      now - stored.at < SAME_BASIS_WINDOW_MS
+    ) {
+      return json({ applied: true });
     }
-    this.sql.exec(
-      "INSERT INTO meta (key, value) VALUES ('reminder_basis', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-      basis,
-    );
+
+    // Rewrite only what differs: a delete plus an insert costs twice an update.
+    const tags = reminders.map((r) => r.tag);
+    if (tags.length === 0) this.sql.exec('DELETE FROM reminders');
+    else {
+      this.sql.exec(
+        `DELETE FROM reminders WHERE tag NOT IN (${tags.map(() => '?').join(', ')})`,
+        ...tags,
+      );
+    }
+    for (const r of reminders) {
+      this.sql.exec(
+        `INSERT INTO reminders (tag, fire_at, body) VALUES (?, ?, ?)
+         ON CONFLICT(tag) DO UPDATE SET fire_at = excluded.fire_at, body = excluded.body`,
+        r.tag,
+        r.fireAt,
+        r.body,
+      );
+    }
+    if (basis !== currentBasis) this.setMeta('reminder_basis', basis);
+    this.storedReminders = { basis, at: now };
     await this.scheduleAlarm();
     return json({ applied: true });
   }
@@ -580,8 +626,12 @@ export class Family extends DurableObject<PushEnv> {
       last === null ? null : last + FAMILY_TTL_MS,
       token === null ? null : token + PUSH_TOKEN_TTL_MS,
     ].filter((t): t is number => t !== null);
-    if (times.length === 0) await this.ctx.storage.deleteAlarm();
-    else await this.ctx.storage.setAlarm(Math.min(...times));
+    // Each setAlarm() is billed as a row written: only when the time changes.
+    const next = times.length === 0 ? null : Math.min(...times);
+    const current = await this.ctx.storage.getAlarm();
+    if (next === current) return;
+    if (next === null) await this.ctx.storage.deleteAlarm();
+    else await this.ctx.storage.setAlarm(next);
   }
 
   /** Durable Object alarm: push every reminder that is due, then wait for the next one. */
