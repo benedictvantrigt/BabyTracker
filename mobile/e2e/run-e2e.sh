@@ -121,4 +121,7 @@ kill "$RELAY_PID" 2>/dev/null || true
 pkill -f workerd 2>/dev/null || true
 rm -rf "$OUT/relay-state"
 
+# Store screenshots with a demo week (#50); never fails the run.
+bash "$HERE/store-screenshots.sh" android "$OUT/store-screenshots" || true
+
 python3 "$HERE/summarize.py" "$OUT" "$maestro_status"

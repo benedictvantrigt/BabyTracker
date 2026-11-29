@@ -1,0 +1,83 @@
+# Store screenshots (not a test): a fresh install, baby "Mila", a demo week from Settings,
+# then the main screens. Run by e2e/store-screenshots.sh with the clock around lunchtime, so
+# the midday nap is running.
+appId: com.napchime.app.acc
+name: Store screenshots with a demo week
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- runFlow: ../subflows/system-dialogs.yaml
+- assertVisible: 'Welcome'
+- tapOn:
+    id: 'child-name'
+- inputText: 'Mila'
+- runFlow:
+    when:
+      notVisible: 'Mila'
+    commands:
+      - eraseText: 20
+      - inputText: 'Mila'
+- runFlow:
+    file: ../subflows/dismiss-keyboard.yaml
+    env:
+      LABEL: 'Welcome'
+- tapOn: 'Start tracking'
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: 'Allow'
+          optional: true
+- tapOn: 'Settings'
+- tapOn: 'Fill with demo data'
+- extendedWaitUntil:
+    visible:
+      id: 'demo-data-done'
+    timeout: 120000
+- tapOn: 'Today'
+- waitForAnimationToEnd
+- takeScreenshot: 1-today
+- scrollUntilVisible:
+    element:
+      id: 'schedule-plan'
+    centerElement: true
+- tapOn:
+    id: 'schedule-plan'
+- waitForAnimationToEnd
+- takeScreenshot: 2-sleep-plan
+# Maestro on iOS cannot find elements far down a long page: swipe there instead.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: 'card-today'
+          centerElement: true
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - repeat:
+          times: 2
+          commands:
+            - swipe:
+                start: 50%, 75%
+                end: 50%, 25%
+- waitForAnimationToEnd
+- takeScreenshot: 3-today-totals
+# After the Today shots: on Timeline, "Today" would also match the TODAY heading.
+- tapOn: 'Timeline'
+- waitForAnimationToEnd
+- takeScreenshot: 4-timeline
+# Not for the store: the home screen, to check the app icon.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Home
+      - waitForAnimationToEnd
+      - takeScreenshot: 9-home-screen

@@ -21,6 +21,8 @@ module.exports = ({ config }) => {
       scheme: `${config.scheme}-acc`,
       ios: { ...config.ios, bundleIdentifier: `${config.ios.bundleIdentifier}.acc` },
       android: { ...config.android, package: `${config.android.package}.acc` },
+      // Settings, "Fill with demo data": a made-up week for store screenshots.
+      extra: { ...config.extra, demoData: true },
     };
   }
   // The iOS notification service extension that decrypts pushed reminders (#6). CI turns it on

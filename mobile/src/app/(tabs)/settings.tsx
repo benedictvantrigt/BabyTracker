@@ -24,6 +24,7 @@ import { FEEDBACK_EMAIL, PLAY_STORE_URL, PRIVACY_POLICY_URL } from '@/constants/
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useAction, useAppData } from '@/data/app-data';
 import { isCardOn } from '@/domain/dashboard';
+import { demoWeek } from '@/domain/demo-week';
 import { feedbackMailto } from '@/domain/feedback';
 import { SCHEDULE_STAGES, planDay, stageFor } from '@/domain/sleep-schedule';
 import {
@@ -67,6 +68,11 @@ export default function SettingsScreen() {
     <TabScreen>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <ThemedText type="subtitle">Settings</ThemedText>
+
+        {/* At the top, so the screenshot flow reaches it without scrolling (iOS). */}
+        {Constants.expoConfig?.extra?.demoData === true && activeChild && (
+          <DemoDataCard child={activeChild} settings={settings} />
+        )}
 
         {activeChild && <ChildCard key={activeChild.id} child={activeChild} />}
 
@@ -303,6 +309,45 @@ function SupportCard() {
               Alert.alert('Could not open Google Play', PLAY_STORE_URL),
             )
           }
+        />
+      )}
+    </Card>
+  );
+}
+
+/**
+ * Acceptance app only: fills the baby's last week with made-up entries, for store screenshots
+ * and demos. The store build never shows it.
+ */
+function DemoDataCard({ child, settings }: { child: Child; settings: Settings }) {
+  const { repo } = useAppData();
+  const run = useAction(showError);
+  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle');
+  const fill = async () => {
+    setState('busy');
+    const ok = await run(async () => {
+      const week = demoWeek(Date.now(), settings);
+      await repo.updateChild(child.id, { ...child, birthDate: week.birthDate, dueDate: null });
+      for (const e of week.entries) await repo.addEntry(child.id, e);
+    });
+    setState(ok ? 'done' : 'idle');
+  };
+  return (
+    <Card testID="settings-demo">
+      <ThemedText type="smallBold" themeColor="textSecondary">
+        DEMO DATA
+      </ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">
+        Acceptance app only: makes the baby four months old and fills the last week with
+        made-up feeds, sleeps and diapers.
+      </ThemedText>
+      {state === 'done' ? (
+        <ThemedText testID="demo-data-done">Demo week added</ThemedText>
+      ) : (
+        <Button
+          label={state === 'busy' ? 'Adding…' : 'Fill with demo data'}
+          disabled={state === 'busy'}
+          onPress={fill}
         />
       )}
     </Card>
