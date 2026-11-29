@@ -132,6 +132,9 @@ jobs:
           xcrun simctl list devices | grep "$udid"
           app=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -n 1)
           bash e2e/store-screenshots.sh ios "$GITHUB_WORKSPACE/store-screenshots" "$udid" "$app"
+          # The app icon as built, to check it (the mark was once 9x too small).
+          mkdir -p "$GITHUB_WORKSPACE/store-screenshots/icon"
+          cp "$app"/AppIcon*.png "$GITHUB_WORKSPACE/store-screenshots/icon/" || ls "$app"
 
       - name: Upload store screenshots
         if: always()
@@ -142,6 +145,7 @@ jobs:
             store-screenshots/*.png
             store-screenshots/*.txt
             store-screenshots/maestro/**/*.png
+            store-screenshots/icon/*.png
           if-no-files-found: ignore
 
       - name: Upload results

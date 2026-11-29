@@ -9,6 +9,8 @@ before 1.0.0 a minor version marks a phase of the plan.
   Settings, and CI saves a set of screenshots on Android (Play size) and an iPhone Pro Max
   (App Store 6.9") as the `store-screenshots-*` downloads (#50).
 - iPhone: the app declares its privacy manifest (required reason APIs) (#43).
+- iPhone: the app icon shows the moon and bell at full size. They were a small dot in the
+  middle of the lilac square.
 
 ## [0.15.0] — 2026-11-29 — Coloured lock-screen timers, Support card
 

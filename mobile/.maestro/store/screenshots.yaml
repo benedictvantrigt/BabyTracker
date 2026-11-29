@@ -73,3 +73,11 @@ name: Store screenshots with a demo week
 - tapOn: 'Timeline'
 - waitForAnimationToEnd
 - takeScreenshot: 4-timeline
+# Not for the store: the home screen, to check the app icon.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Home
+      - waitForAnimationToEnd
+      - takeScreenshot: 9-home-screen
