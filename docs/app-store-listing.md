@@ -15,7 +15,7 @@ app syncs, not by push (#6).
 | Version 0.15.x texts, URLs, copyright, App Review information | Saved; release: manual |
 | Screenshots | 3 iPhone screenshots at the 6.3" size (1206×2622), the size App Store Connect now asks for; from the demo week (`docs/store/app-store/`, CI `store-screenshots-ios`) |
 | EU trader status (DSA) | Declared as a trader with the ITER IT details; ID documents uploaded 2026-11-29 |
-| Submission for review | Waiting for 0.15.1: build 26 (0.15.0) has the icon mark far too small |
+| Submission for review | 0.15.1 (build 27) submitted 2026-11-29, waiting for review; release: manual |
 
 ## App Information
 
