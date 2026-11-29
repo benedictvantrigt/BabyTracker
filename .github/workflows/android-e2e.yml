@@ -169,7 +169,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: store-screenshots-android
-          path: e2e-out/store-screenshots/*.png
+          path: |
+            e2e-out/store-screenshots/*.png
+            e2e-out/store-screenshots/*.txt
           if-no-files-found: ignore
 
       - name: Publish results to the e2e-results branch

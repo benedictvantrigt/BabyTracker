@@ -43,12 +43,6 @@ if [ "$PLATFORM" = android ]; then
   (cd "$OUT" && timeout 10m maestro test --test-output-dir "$OUT/maestro" "$FLOW" < /dev/null) \
     > "$OUT/maestro.txt" 2>&1
   status=$?
-  # The running nap on the lock screen: Live Update in the notification shade.
-  demo notifications -e visible true
-  adb shell cmd statusbar expand-notifications
-  sleep 3
-  adb exec-out screencap -p > "$OUT/6-notification.png"
-  adb shell cmd statusbar collapse
   demo exit
   adb shell wm size reset
 else
@@ -66,7 +60,8 @@ else
     --test-output-dir "$OUT/maestro" "$FLOW" < /dev/null) > "$OUT/maestro.txt" 2>&1
   status=$?
 fi
-# Only the screenshots, not Maestro's own files, at the top of $OUT.
+# Maestro saves them under its output folder; put them at the top of $OUT.
+find "$OUT/maestro" -path '*takeScreenshot*' -name '*.png' -exec cp {} "$OUT/" \;
 ls -la "$OUT"
 echo "Store screenshots: flow exit $status" | tee -a "$OUT/clock.txt"
 exit 0

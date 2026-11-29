@@ -138,7 +138,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: store-screenshots-ios
-          path: store-screenshots/*.png
+          path: |
+            store-screenshots/*.png
+            store-screenshots/*.txt
+            store-screenshots/maestro/**/*.png
           if-no-files-found: ignore
 
       - name: Upload results
