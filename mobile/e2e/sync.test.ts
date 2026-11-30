@@ -326,6 +326,70 @@ function lyingRelay(tamper: (method: string, path: string, res: Json, req?: Json
   };
 }
 
+describe('requests the relay turns away before the family', () => {
+  /** Rejects with the relay's error, or fails when the request went through. */
+  async function refusal(request: Promise<unknown>): Promise<RelayError> {
+    const e = await request.then(
+      () => assert.fail('the relay accepted the request'),
+      (err: unknown) => err,
+    );
+    assert.ok(e instanceof RelayError);
+    return e;
+  }
+
+  it('refuses a bad or stale signature', async () => {
+    const a = await phone();
+    const engineA = await createFamily(a, relay.url);
+    const { familyId } = engineA.client;
+    const secret = random(32);
+
+    // The signature of one request on another.
+    const tampered: typeof fetch = (input, init) => {
+      const headers = new Headers(init?.headers);
+      const sig = headers.get('x-bt-sig')!;
+      headers.set('x-bt-sig', (sig[0] === 'A' ? 'B' : 'A') + sig.slice(1));
+      return fetch(input, { ...init, headers });
+    };
+    const forged = await refusal(new RelayClient(relay.url, familyId, secret, tampered).pull(0));
+    assert.deepEqual([forged.status, forged.code], [401, 'bad_signature']);
+
+    // A request recorded more than ten minutes ago.
+    const old = () => Date.now() - 11 * 60_000;
+    const stale = await refusal(new RelayClient(relay.url, familyId, secret, fetch, old).pull(0));
+    assert.deepEqual([stale.status, stale.code], [401, 'bad_signature']);
+
+    // The family is untouched.
+    assert.ok((await engineA.client.pull(0)).changes.length > 0);
+  });
+
+  it('refuses a body over 1 MB, also without a content-length', async () => {
+    const a = await phone();
+    const engineA = await createFamily(a, relay.url);
+    const changes = Array.from({ length: 40 }, () => 'x'.repeat(30_000));
+
+    const large = await refusal(engineA.client.push(changes, engineA.epoch));
+    assert.deepEqual([large.status, large.code], [413, 'too_large']);
+
+    // The same body as a stream: no content-length header to go by.
+    const streamed: typeof fetch = (input, init) => {
+      const bytes = new TextEncoder().encode(String(init?.body ?? ''));
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          for (let i = 0; i < bytes.length; i += 64 * 1024) {
+            controller.enqueue(bytes.subarray(i, i + 64 * 1024));
+          }
+          controller.close();
+        },
+      });
+      return fetch(input, { ...init, body, duplex: 'half' } as RequestInit);
+    };
+    // Turned away on size alone, before the relay looks at who sent it.
+    const client = new RelayClient(relay.url, engineA.client.familyId, random(32), streamed);
+    const chunked = await refusal(client.push(changes, engineA.epoch));
+    assert.deepEqual([chunked.status, chunked.code], [413, 'too_large']);
+  });
+});
+
 describe('a compromised relay (#41)', () => {
   it('cannot hand a phone a family key of its own', async () => {
     const [a, b] = [await phone(), await phone()];

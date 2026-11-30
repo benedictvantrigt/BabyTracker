@@ -11,6 +11,13 @@ before 1.0.0 a minor version marks a phase of the plan.
   updates reminders in place instead of deleting and inserting them, sets the alarm only
   when its time changes, no longer stores the last change number on every upload, and
   writes "last synced" in the same row write as how far a phone got. No app change.
+- Relay: guards against abuse. Requests are rate limited per IP (600 a minute) and per family
+  (300 a minute). The Worker checks the body size (counting the bytes, not trusting the
+  header) and the signature before a request reaches the family's Durable Object, so junk
+  costs no Durable Object request. A new family gets its clean-up alarm when it is created,
+  and one whose phones never came back after creating or joining it is deleted after 7 days
+  instead of never. A family stores at most 128 MB of changes, besides the 500,000-change
+  limit. No app change.
 
 ## [0.15.1] — 2026-11-29 — iPhone icon, store screenshots
 
