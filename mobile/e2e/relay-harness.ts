@@ -1,11 +1,12 @@
 /// <reference types="node" />
 // Starts the relay locally (wrangler dev) for integration tests and the E2E partner.
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const RELAY_DIR = resolve(__dirname, '../../relay');
+const WINDOWS = process.platform === 'win32';
 
 export interface LocalRelay {
   url: string;
@@ -44,7 +45,10 @@ export async function startRelay(
       cwd: RELAY_DIR,
       env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
       stdio: ['ignore', 'pipe', 'pipe'],
-      detached: true,
+      // Its own process group, so stop() ends wrangler and workerd together. On Windows npx
+      // is a .cmd script, which needs a shell.
+      detached: !WINDOWS,
+      shell: WINDOWS,
     },
   );
   let output = '';
@@ -67,7 +71,9 @@ export async function startRelay(
   return {
     url,
     stop: async () => {
-      if (child.pid) process.kill(-child.pid, 'SIGTERM');
+      if (child.pid && WINDOWS) {
+        spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' });
+      } else if (child.pid) process.kill(-child.pid, 'SIGTERM');
       await new Promise((r) => setTimeout(r, 500));
     },
   };

@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 
-import { sha256Hex, verifyRequest } from './auth';
+import { sha256Hex } from './auth';
 import {
   APNS_PREFIX,
   apnsConfigured,
@@ -23,12 +23,17 @@ function canPush(env: PushEnv, token: string | null): boolean {
 
 /** Invites are single use and short lived; the code also carries the family key. */
 const INVITE_TTL_MS = 15 * 60_000;
-const MAX_BODY_BYTES = 1024 * 1024;
+export const MAX_BODY_BYTES = 1024 * 1024;
 const MAX_CHANGE_BYTES = 32 * 1024;
 const MAX_CHANGES_PER_PUSH = 200;
 const MAX_PULL = 500;
 /** Rough abuse guard: a busy family logs a few thousand changes a month. */
 const MAX_CHANGES_STORED = 500_000;
+/**
+ * Also in bytes: 500,000 changes of 32 KB each would be 16 GB. A family's snapshot of years of
+ * logs is a few tens of MB, so this leaves plenty of room.
+ */
+const MAX_STORED_BYTES = 128 * 1024 * 1024;
 const MAX_REMINDERS = 10;
 const MAX_REMINDER_BYTES = 4 * 1024;
 /** Reminders further out than this are refused; the phones refresh them on every change. */
@@ -38,6 +43,12 @@ const REMINDER_TTL_SECONDS = 30 * 60;
 const SYNC_NUDGE_TTL_SECONDS = 60 * 60;
 /** A family none of whose phones contacted the relay for this long is deleted (#59). */
 export const FAMILY_TTL_MS = 365 * 24 * 60 * 60_000;
+/**
+ * A family whose phones never came back after creating or joining it is deleted sooner. The
+ * app syncs right after creating a family, so only a script that creates families and leaves
+ * them is affected.
+ */
+export const UNUSED_FAMILY_TTL_MS = 7 * 24 * 60 * 60_000;
 /** How stale "last synced" may get before a request writes it again. */
 const LAST_SEEN_STEP_MS = 5 * 60_000;
 /** A phone that did not contact the relay for this long loses its push token (#59). */
@@ -55,11 +66,29 @@ const MAX_SQL_PARAMS = 100;
 
 type Json = Record<string, unknown>;
 
-function json(body: Json, status = 200): Response {
-  return Response.json(body, { status });
+/** A request the Worker has already checked: within size limits and validly signed. */
+export interface VerifiedRequest {
+  /** Method and path within the family, such as `POST /changes`. */
+  route: string;
+  /** The query string, with its `?`; empty for none. */
+  search: string;
+  /** The signing device: its base64url Ed25519 public key. */
+  deviceId: string;
+  /** The request body as text; empty for none. */
+  body: string;
 }
 
-function error(code: string, status: number): Response {
+/** What a route answers: a JSON body and its HTTP status. */
+export interface Reply {
+  status: number;
+  body: Json;
+}
+
+function json(body: Json, status = 200): Reply {
+  return { status, body };
+}
+
+function error(code: string, status: number): Reply {
   return json({ error: code }, status);
 }
 
@@ -136,57 +165,62 @@ export class Family extends DurableObject<PushEnv> {
     }
   }
 
-  async fetch(request: Request): Promise<Response> {
+  /**
+   * Called by the Worker (index.ts) over RPC, after it checked the signature and size. Only
+   * the Worker can reach a Durable Object, so the request is not verified again here.
+   */
+  async handle(request: VerifiedRequest): Promise<{ status: number; json: string }> {
+    const reply = await this.dispatch(request);
+    return { status: reply.status, json: JSON.stringify(reply.body) };
+  }
+
+  private async dispatch(request: VerifiedRequest): Promise<Reply> {
     const now = Date.now();
-    const contentLength = Number(request.headers.get('content-length') ?? 0);
-    if (contentLength > MAX_BODY_BYTES) return error('too_large', 413);
-
-    const signed = await verifyRequest(request, now);
-    if (!signed) return error('bad_signature', 401);
-    if (signed.body.byteLength > MAX_BODY_BYTES) return error('too_large', 413);
-
-    const url = new URL(request.url);
-    const sub = url.pathname.replace(/^\/v1\/families\/[^/]+/, '') || '/';
+    const { route, deviceId } = request;
+    const url = new URL(`https://relay${request.search}`);
     let body: Json = {};
-    if (signed.body.byteLength > 0) {
+    if (request.body.length > 0) {
       try {
-        body = JSON.parse(new TextDecoder().decode(signed.body));
+        const parsed: unknown = JSON.parse(request.body);
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          return error('bad_json', 400);
+        }
+        body = parsed as Json;
       } catch {
         return error('bad_json', 400);
       }
     }
-    const route = `${request.method} ${sub}`;
 
     // Routes open to a device that is not (yet) a member.
-    if (route === 'POST /') return this.create(signed.deviceId, now);
-    if (route === 'POST /join') return this.join(signed.deviceId, body, now);
+    if (route === 'POST /') return this.create(deviceId, now);
+    if (route === 'POST /join') return this.join(deviceId, body, now);
 
-    if (!this.isMember(signed.deviceId)) return error('not_a_member', 403);
+    if (!this.isMember(deviceId)) return error('not_a_member', 403);
     // Rows written are the relay's scarcest quota: store "last synced" at most every few
     // minutes. A pull stores it together with how far the phone got, in the same row write.
     if (route !== 'GET /changes') {
       this.sql.exec(
         'UPDATE devices SET last_seen_at = ? WHERE id = ? AND (last_seen_at IS NULL OR last_seen_at <= ?)',
         now,
-        signed.deviceId,
+        deviceId,
         now - LAST_SEEN_STEP_MS,
       );
     }
     // Families from before #59 have no alarm yet; one is needed to clean up after them.
     if ((await this.ctx.storage.getAlarm()) === null) await this.scheduleAlarm();
-    if (route === 'POST /invites') return this.createInvite(signed.deviceId, body, now);
-    if (route === 'POST /changes') return this.push(signed.deviceId, body, now);
-    if (route === 'GET /changes') return this.pull(signed.deviceId, url, now);
-    if (route === 'GET /key') return this.key(signed.deviceId);
-    if (route === 'POST /rotate') return this.rotate(signed.deviceId, body, now);
+    if (route === 'POST /invites') return this.createInvite(deviceId, body, now);
+    if (route === 'POST /changes') return this.push(deviceId, body, now);
+    if (route === 'GET /changes') return this.pull(deviceId, url, now);
+    if (route === 'GET /key') return this.key(deviceId);
+    if (route === 'POST /rotate') return this.rotate(deviceId, body, now);
     if (route === 'DELETE /') return this.deleteFamily();
     if (route === 'GET /devices') return this.listDevices();
-    if (route === 'PUT /device') return this.updateDevice(signed.deviceId, body);
+    if (route === 'PUT /device') return this.updateDevice(deviceId, body);
     if (route === 'PUT /reminders') return this.setReminders(body, now);
     const revoke = /^DELETE \/devices\/([A-Za-z0-9_-]+)$/.exec(route);
     if (revoke) {
       // A phone can only leave by itself; removing another phone rotates the key.
-      if (revoke[1] !== signed.deviceId) return error('use_rotate', 403);
+      if (revoke[1] !== deviceId) return error('use_rotate', 403);
       return this.revoke(revoke[1], now);
     }
     return error('not_found', 404);
@@ -200,14 +234,16 @@ export class Family extends DurableObject<PushEnv> {
     );
   }
 
-  private create(deviceId: string, now: number): Response {
+  private async create(deviceId: string, now: number): Promise<Reply> {
     const existing = this.sql.exec('SELECT COUNT(*) AS n FROM devices').one().n as number;
     if (existing > 0) return error('family_exists', 409);
     this.sql.exec('INSERT INTO devices (id, created_at) VALUES (?, ?)', deviceId, now);
+    // Without an alarm, a family nobody uses after creating it would never be deleted.
+    await this.scheduleAlarm();
     return json({ ok: true }, 201);
   }
 
-  private createInvite(deviceId: string, body: Json, now: number): Response {
+  private createInvite(deviceId: string, body: Json, now: number): Reply {
     const hash = body.hash;
     if (typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) return error('bad_invite', 400);
     this.sql.exec('DELETE FROM invites WHERE expires_at < ?', now);
@@ -220,7 +256,7 @@ export class Family extends DurableObject<PushEnv> {
     return json({ expiresAt: now + INVITE_TTL_MS }, 201);
   }
 
-  private join(deviceId: string, body: Json, now: number): Response {
+  private join(deviceId: string, body: Json, now: number): Reply {
     if (this.isMember(deviceId)) return json({ ok: true });
     const invite = body.invite;
     if (typeof invite !== 'string' || invite.length < 16) return error('bad_invite', 400);
@@ -240,7 +276,7 @@ export class Family extends DurableObject<PushEnv> {
     return json({ ok: true }, 201);
   }
 
-  private push(deviceId: string, body: Json, now: number): Response {
+  private push(deviceId: string, body: Json, now: number): Reply {
     const changes = body.changes;
     if (!Array.isArray(changes) || changes.length === 0 || changes.length > MAX_CHANGES_PER_PUSH) {
       return error('bad_changes', 400);
@@ -255,8 +291,17 @@ export class Family extends DurableObject<PushEnv> {
     if ((typeof body.epoch === 'number' ? body.epoch : 0) !== epoch) {
       return json({ error: 'stale_key', epoch }, 409);
     }
-    const stored = this.sql.exec('SELECT COUNT(*) AS n FROM changes').one().n as number;
-    if (stored + changes.length > MAX_CHANGES_STORED) return error('quota_exceeded', 507);
+    const stored = this.sql
+      .exec('SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(body)), 0) AS bytes FROM changes')
+      .one();
+    // Sealed changes are base64 text, so characters are bytes.
+    const adding = (changes as string[]).reduce((sum, c) => sum + c.length, 0);
+    if (
+      (stored.n as number) + changes.length > MAX_CHANGES_STORED ||
+      (stored.bytes as number) + adding > MAX_STORED_BYTES
+    ) {
+      return error('quota_exceeded', 507);
+    }
     // Several rows per statement: AUTOINCREMENT writes its counter once per statement.
     const perStatement = Math.floor(MAX_SQL_PARAMS / 4);
     for (let i = 0; i < changes.length; i += perStatement) {
@@ -282,7 +327,7 @@ export class Family extends DurableObject<PushEnv> {
    * Changes after `after`. Pulling from `after` also tells the relay this device has
    * everything up to it, so changes all devices have can be deleted.
    */
-  private pull(deviceId: string, url: URL, now: number): Response {
+  private pull(deviceId: string, url: URL, now: number): Reply {
     const after = Math.max(0, Number(url.searchParams.get('after') ?? 0) || 0);
     const limit = Math.min(MAX_PULL, Math.max(1, Number(url.searchParams.get('limit') ?? MAX_PULL) || MAX_PULL));
     const acked = Math.min(after, this.maxSeq());
@@ -351,7 +396,7 @@ export class Family extends DurableObject<PushEnv> {
   }
 
   /** The current family key, wrapped for this device by the phone that last rotated it. */
-  private key(deviceId: string): Response {
+  private key(deviceId: string): Reply {
     const wrap = this.sql
       .exec('SELECT epoch, from_device, body FROM key_wraps WHERE device = ?', deviceId)
       .toArray()[0];
@@ -366,7 +411,7 @@ export class Family extends DurableObject<PushEnv> {
    * (`basis`), because the log is dropped; it then uploads a snapshot with the new key.
    * Every remaining device, the sender included, needs a wrapped key.
    */
-  private async rotate(deviceId: string, body: Json, now: number): Promise<Response> {
+  private async rotate(deviceId: string, body: Json, now: number): Promise<Reply> {
     const { epoch, basis, remove, wraps, labels } = body as {
       epoch: unknown;
       basis: unknown;
@@ -425,7 +470,7 @@ export class Family extends DurableObject<PushEnv> {
   }
 
   /** Deletes the family from the relay: devices, log, invites and reminders. */
-  private async deleteFamily(): Promise<Response> {
+  private async deleteFamily(): Promise<Reply> {
     await this.wipe();
     return json({ ok: true });
   }
@@ -448,6 +493,20 @@ export class Family extends DurableObject<PushEnv> {
   }
 
   /**
+   * When the family was last joined, if none of its phones has contacted the relay since
+   * creating or joining it; null when one has, or for no family.
+   */
+  private unusedSince(): number | null {
+    const row = this.sql
+      .exec(
+        `SELECT MAX(created_at) AS t, COUNT(last_seen_at) AS seen FROM devices
+         WHERE revoked_at IS NULL`,
+      )
+      .one();
+    return (row.seen as number) > 0 ? null : (row.t as number | null);
+  }
+
+  /**
    * Retention (#59): deletes the family when none of its phones contacted the relay for
    * FAMILY_TTL_MS, and drops the push token of a phone silent for PUSH_TOKEN_TTL_MS.
    * Returns false when the family is gone.
@@ -455,6 +514,8 @@ export class Family extends DurableObject<PushEnv> {
   private expire(now: number): boolean {
     const last = this.lastActivity();
     if (last !== null && now - last >= FAMILY_TTL_MS) return false;
+    const unused = this.unusedSince();
+    if (unused !== null && now - unused >= UNUSED_FAMILY_TTL_MS) return false;
     this.sql.exec(
       `UPDATE devices SET push_token = NULL, live_start_token = NULL
        WHERE (push_token IS NOT NULL OR live_start_token IS NOT NULL)
@@ -464,7 +525,7 @@ export class Family extends DurableObject<PushEnv> {
     return true;
   }
 
-  private listDevices(): Response {
+  private listDevices(): Reply {
     const devices = this.sql
       .exec(
         `SELECT id, created_at AS createdAt, last_seen_at AS lastSeenAt, label
@@ -474,7 +535,7 @@ export class Family extends DurableObject<PushEnv> {
     return json({ devices });
   }
 
-  private revoke(id: string, now: number): Response {
+  private revoke(id: string, now: number): Reply {
     this.sql.exec(
       'UPDATE devices SET revoked_at = ?, push_token = NULL, live_start_token = NULL, label = NULL WHERE id = ? AND revoked_at IS NULL',
       now,
@@ -483,7 +544,7 @@ export class Family extends DurableObject<PushEnv> {
     return json({ ok: true });
   }
 
-  private updateDevice(deviceId: string, body: Json): Response {
+  private updateDevice(deviceId: string, body: Json): Reply {
     const token = body.pushToken;
     if (token !== null && (typeof token !== 'string' || token.length > 4096)) {
       return error('bad_token', 400);
@@ -552,7 +613,7 @@ export class Family extends DurableObject<PushEnv> {
    * Replaces the family's pending reminders. `basis` is the change-log seq the phone had
    * applied when it computed them; a set based on an older log is ignored.
    */
-  private async setReminders(body: Json, now: number): Promise<Response> {
+  private async setReminders(body: Json, now: number): Promise<Reply> {
     const basis = body.basis;
     const list = body.reminders;
     if (typeof basis !== 'number' || !Array.isArray(list) || list.length > MAX_REMINDERS) {
@@ -621,9 +682,11 @@ export class Family extends DurableObject<PushEnv> {
          WHERE revoked_at IS NULL AND push_token IS NOT NULL`,
       )
       .one().t as number | null;
+    const unused = this.unusedSince();
     const times = [
       reminder,
       last === null ? null : last + FAMILY_TTL_MS,
+      unused === null ? null : unused + UNUSED_FAMILY_TTL_MS,
       token === null ? null : token + PUSH_TOKEN_TTL_MS,
     ].filter((t): t is number => t !== null);
     // Each setAlarm() is billed as a row written: only when the time changes.

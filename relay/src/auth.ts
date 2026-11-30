@@ -20,17 +20,20 @@ export function signingMessage(method: string, pathAndQuery: string, time: strin
   );
 }
 
-export interface Signed {
-  /** Device id: the base64url Ed25519 public key. */
-  deviceId: string;
-  body: Uint8Array;
-}
-
-/** Verifies the request signature. Returns null when missing, stale or invalid. */
-export async function verifyRequest(request: Request, now: number): Promise<Signed | null> {
-  const deviceId = request.headers.get(HEADER_DEVICE);
-  const time = request.headers.get(HEADER_TIME);
-  const signature = request.headers.get(HEADER_SIGNATURE);
+/**
+ * Verifies a request's signature over its already read body. Returns the device id, or null
+ * when the signature is missing, stale or invalid.
+ */
+export function verifySignature(
+  headers: Headers,
+  method: string,
+  url: URL,
+  body: Uint8Array,
+  now: number,
+): string | null {
+  const deviceId = headers.get(HEADER_DEVICE);
+  const time = headers.get(HEADER_TIME);
+  const signature = headers.get(HEADER_SIGNATURE);
   if (!deviceId || !time || !signature) return null;
   const ts = Number(time);
   if (!Number.isFinite(ts) || Math.abs(now - ts) > MAX_CLOCK_SKEW_MS) return null;
@@ -45,15 +48,42 @@ export async function verifyRequest(request: Request, now: number): Promise<Sign
   }
   if (publicKey.length !== 32 || sig.length !== 64) return null;
 
-  const body = new Uint8Array(await request.arrayBuffer());
-  const url = new URL(request.url);
-  const message = signingMessage(request.method, url.pathname + url.search, time, body);
+  const message = signingMessage(method, url.pathname + url.search, time, body);
   try {
     if (!ed25519.verify(sig, message, publicKey)) return null;
   } catch {
     return null;
   }
-  return { deviceId, body };
+  return deviceId;
+}
+
+/**
+ * Reads the body, but no more than `max` bytes: null when it is larger. The content-length
+ * header can be left out or lie, so the stream is counted as it comes in.
+ */
+export async function readBody(request: Request, max: number): Promise<Uint8Array | null> {
+  if (Number(request.headers.get('content-length') ?? 0) > max) return null;
+  if (!request.body) return new Uint8Array();
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    body.set(c, offset);
+    offset += c.byteLength;
+  }
+  return body;
 }
 
 export function sha256Hex(data: string): string {
