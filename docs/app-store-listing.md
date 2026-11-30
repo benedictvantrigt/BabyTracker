@@ -15,7 +15,7 @@ app syncs, not by push (#6).
 | Version 0.15.x texts, URLs, copyright, App Review information | Saved; release: manual |
 | Screenshots | 3 iPhone screenshots at the 6.3" size (1206×2622), the size App Store Connect now asks for; from the demo week (`docs/store/app-store/`, CI `store-screenshots-ios`) |
 | EU trader status (DSA) | Declared as a trader with the ITER IT details; ID documents uploaded 2026-11-29 |
-| Submission for review | 0.15.1 (build 27) submitted 2026-11-29, waiting for review; release: manual |
+| Submission for review | 0.15.1 (build 27) submitted 2026-11-29; Apple asked for more information (Guideline 2.1) on 2026-11-30; resubmitted the same day with longer review notes and a screen recording; release: manual |
 
 ## App Information
 
@@ -86,10 +86,21 @@ Update both when #16 and #6 land.
 Contact: Benedict van Trigt, info@iter-it.nl; the phone number is entered in App Store Connect
 only (not kept in this public repository). Sign-in required: no.
 
-Notes:
+Notes, with a screen recording of the app on an iPhone as the attachment. Apple asked for
+both on the first submission (Guideline 2.1, Information Needed, 2026-11-30); keep them for
+later versions.
 
-> No account or password exists. Open the app, enter any baby name and birth date: all
-> features work.
+> SCREEN RECORDING: attached below (Attachment). Recorded on an iPhone with the TestFlight
+> build: launch, onboarding, logging, sleep timer and Live Activity, sleep plan, Timeline,
+> partner sync invite.
+>
+> PURPOSE AND AUDIENCE: Napchime is for parents and caregivers of babies and toddlers (0-4
+> years). It logs feeds, sleep, diapers and growth, and suggests a nap schedule for the baby's
+> age, so tired parents know when the next nap or feed is due and can share the log with a
+> partner.
+>
+> SETUP AND MAIN FEATURES: No account or password exists, and no sample files are needed.
+> Open the app, enter any baby name and birth date: all features work, offline on the device.
 >
 > Partner sync is optional and pairs two phones by QR code, no login: on phone A open
 > Settings > Partner sync > Invite partner; on phone B install the app, choose "Join your
@@ -99,7 +110,18 @@ Notes:
 > Running timers (sleep, feeding) show as a Live Activity on the lock screen. Night-feed
 > reminders use time-sensitive notifications.
 >
-> The app uses standard encryption (end-to-end encrypted sync) under the mass-market
+> EXTERNAL SERVICES: (1) Our own relay on Cloudflare Workers, used only for optional partner
+> sync; it stores end-to-end encrypted entries it cannot read. (2) Apple Push Notification
+> service, for reminders on a paired iPhone. (3) Firebase Cloud Messaging, only for Android
+> partner phones. No analytics, ads, AI services, login providers or payments.
+>
+> REGIONS: The app works the same in every region; the interface is English. It is not
+> offered in France and China mainland.
+>
+> REGULATION: Not a medical device and gives no medical advice; the nap schedule is general
+> age-based guidance. The app contains no third-party content or protected material.
+>
+> ENCRYPTION: The app uses standard encryption (end-to-end encrypted sync) under the mass-market
 > exemption; no proprietary cryptography.
 
 ## App Privacy
