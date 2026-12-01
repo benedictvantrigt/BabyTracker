@@ -43,9 +43,11 @@ const METRICS = [
 
 /** Each query asks for one metric: a field Cloudflare renamed then only blanks that row. */
 const QUERIES = {
+  // Shaped like Cloudflare's own example: an inclusive end and a dimension; without them the
+  // API answered "Internal server error".
   workerRequests: {
     dataset: 'workersInvocationsAdaptive',
-    fields: 'sum { requests }',
+    fields: 'sum { requests } dimensions { scriptName }',
     filter: 'datetime',
     read: (rows) => sum(rows, (r) => r.sum.requests),
   },
@@ -114,7 +116,7 @@ async function metric(key, start, end) {
   const q = QUERIES[key];
   const filter =
     q.filter === 'datetime'
-      ? `{ datetime_geq: "${start.toISOString()}", datetime_lt: "${end.toISOString()}" }`
+      ? `{ datetime_geq: "${start.toISOString()}", datetime_leq: "${new Date(end.getTime() - 1000).toISOString()}" }`
       : `{ date_geq: "${day(start)}", date_leq: "${day(new Date(end.getTime() - 1))}" }`;
   const data = await graphql(
     `query ($account: String!) {
