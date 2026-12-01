@@ -11,9 +11,22 @@ import {
   type LiveStart,
 } from './apns';
 import { fcmConfigured, sendPushes, type FcmEnv, type PushMessage, type SendResult } from './fcm';
+import { REGISTRY_NAME, type Registry } from './registry';
 import { parseReminderFilter, wantsReminder } from './reminder-filter';
 
-type PushEnv = FcmEnv & ApnsEnv;
+export interface RegistryEnv {
+  REGISTRY: DurableObjectNamespace<Registry>;
+  /** How many families the relay takes (wrangler.jsonc "vars"); unset: no cap. */
+  MAX_FAMILIES?: string;
+}
+
+type PushEnv = FcmEnv & ApnsEnv & RegistryEnv;
+
+/** The family cap from MAX_FAMILIES; Infinity when unset or not a number. */
+export function maxFamilies(env: RegistryEnv): number {
+  const max = Number(env.MAX_FAMILIES);
+  return env.MAX_FAMILIES && Number.isFinite(max) && max >= 0 ? max : Infinity;
+}
 
 /** Whether the relay can push to this token: APNs for iPhones, FCM otherwise. */
 function canPush(env: PushEnv, token: string | null): boolean {
@@ -107,6 +120,8 @@ export class Family extends DurableObject<PushEnv> {
   private sql = this.ctx.storage.sql;
   /** The reminder set this instance stored last; in memory only, so it costs no writes. */
   private storedReminders: { basis: number; at: number } | null = null;
+  /** Whether this family is on the Registry's list; cached from meta `registered`. */
+  private registered = false;
 
   constructor(ctx: DurableObjectState, env: PushEnv) {
     super(ctx, env);
@@ -196,6 +211,7 @@ export class Family extends DurableObject<PushEnv> {
     if (route === 'POST /join') return this.join(deviceId, body, now);
 
     if (!this.isMember(deviceId)) return error('not_a_member', 403);
+    await this.ensureRegistered();
     // Rows written are the relay's scarcest quota: store "last synced" at most every few
     // minutes. A pull stores it together with how far the phone got, in the same row write.
     if (route !== 'GET /changes') {
@@ -226,6 +242,26 @@ export class Family extends DurableObject<PushEnv> {
     return error('not_found', 404);
   }
 
+  private registry() {
+    return this.env.REGISTRY.get(this.env.REGISTRY.idFromName(REGISTRY_NAME));
+  }
+
+  /** Puts a family from before the Registry on its list, once. */
+  private async ensureRegistered(): Promise<void> {
+    if (this.registered) return;
+    if (this.getMeta('registered') === 1) {
+      this.registered = true;
+      return;
+    }
+    await this.registry().register(this.ctx.id.toString());
+    this.markRegistered();
+  }
+
+  private markRegistered(): void {
+    this.setMeta('registered', 1);
+    this.registered = true;
+  }
+
   private isMember(deviceId: string): boolean {
     return (
       this.sql
@@ -235,9 +271,16 @@ export class Family extends DurableObject<PushEnv> {
   }
 
   private async create(deviceId: string, now: number): Promise<Reply> {
-    const existing = this.sql.exec('SELECT COUNT(*) AS n FROM devices').one().n as number;
-    if (existing > 0) return error('family_exists', 409);
+    const exists = () => (this.sql.exec('SELECT COUNT(*) AS n FROM devices').one().n as number) > 0;
+    if (exists()) return error('family_exists', 409);
+    const max = maxFamilies(this.env);
+    if (max !== Infinity && !(await this.registry().reserve(this.ctx.id.toString(), max))) {
+      return error('family_limit', 503);
+    }
+    // Another create may have run while the Registry answered.
+    if (exists()) return error('family_exists', 409);
     this.sql.exec('INSERT INTO devices (id, created_at) VALUES (?, ?)', deviceId, now);
+    if (max !== Infinity) this.markRegistered();
     // Without an alarm, a family nobody uses after creating it would never be deleted.
     await this.scheduleAlarm();
     return json({ ok: true }, 201);
@@ -481,6 +524,10 @@ export class Family extends DurableObject<PushEnv> {
     }
     this.storedReminders = null;
     await this.ctx.storage.deleteAlarm();
+    // Frees the family's place under the cap. Always: after a restart `registered` is only
+    // known from meta, which is gone by now, and releasing an unlisted family does nothing.
+    this.registered = false;
+    await this.registry().release(this.ctx.id.toString());
   }
 
   /** When a phone of this family last contacted the relay (or joined); null for no family. */

@@ -5,6 +5,16 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+- Relay: caps the number of partner-sync families (400 on production, 2000 on acceptance;
+  `MAX_FAMILIES`), to stay inside the Cloudflare free plan. Past the cap, a phone that starts
+  sharing sees "Partner sync is full for now"; families that exist keep working, and a
+  deleted family frees its place. One Durable Object keeps the list; families from before
+  add themselves on their next request.
+- Usage alerts: every 3 hours a workflow compares the relay's Cloudflare usage (Worker and
+  Durable Object requests, duration, rows read and written, storage) and the family counts
+  with their limits, and keeps a `relay-usage` issue open while anything is at 80% or
+  heading past a limit today. Needs the secrets `CLOUDFLARE_ANALYTICS_TOKEN` and
+  `RELAY_STATS_TOKEN`.
 - Relay: about half the database writes for the same use, so more families fit in the free
   Cloudflare quota (rows written is the one that runs out first). When the other phones
   publish the reminders for a change the relay already has, it keeps the stored set; it

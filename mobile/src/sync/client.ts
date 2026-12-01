@@ -10,7 +10,9 @@ export class RelayError extends Error {
         ? 'Could not reach the sync server. Check your internet connection.'
         : code === 'invite_invalid'
           ? 'This invite has expired or was already used. Ask for a new one.'
-          : `Sync server error (${code || status}).`,
+          : code === 'family_limit'
+            ? 'Partner sync is full for now. Napchime keeps working on this phone; please try again in a few days.'
+            : `Sync server error (${code || status}).`,
     );
   }
 }

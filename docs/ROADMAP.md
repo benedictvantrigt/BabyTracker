@@ -66,7 +66,10 @@ production" and "Setting up the server side").
 - **Native app, not a PWA:** iOS web push needs home-screen install and offers no Live
   Activities, NFC launch or exact alarms.
 - **Costs:** the relay fits the Cloudflare Workers free plan; APNs and FCM are free. Store
-  fees: Apple Developer Program $99/year, Google Play $25 once.
+  fees: Apple Developer Program $99/year, Google Play $25 once. To stay on the free plan the
+  relay takes at most `MAX_FAMILIES` families (400 on production), and the Relay usage
+  workflow opens a `relay-usage` issue at 80% of any daily limit or of the cap. Moving to
+  Workers Paid ($5/month) is the step before raising the cap much further.
 
 ## Backlog
 
