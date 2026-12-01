@@ -1,0 +1,66 @@
+name: Relay usage
+
+# Every 3 hours: compares the relay's Cloudflare usage with the free plan's daily limits and
+# each relay's family count with its cap (relay/scripts/usage-check.mjs). While anything is
+# at 80% or more, or heading past a limit today, an issue labelled relay-usage stays open with
+# the numbers; it closes itself once everything is back under. GitHub mails you when it opens.
+# The workflow fails (and GitHub mails you) when nothing could be read at all.
+#
+# Repository secrets:
+#   CLOUDFLARE_ACCOUNT_ID        already used by the relay deploy
+#   CLOUDFLARE_ANALYTICS_TOKEN   an API token with Account > Account Analytics > Read
+#   RELAY_STATS_TOKEN            any long random string; the relay deploy hands it to both
+#                                relays as STATS_TOKEN, for GET /v1/stats
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: relay-usage
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check usage
+        id: usage
+        run: node relay/scripts/usage-check.mjs
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+          RELAY_URLS: ${{ vars.RELAY_URL_PROD }} ${{ vars.RELAY_URL_ACC }}
+          RELAY_STATS_TOKEN: ${{ secrets.RELAY_STATS_TOKEN }}
+          REPORT_FILE: ${{ runner.temp }}/usage.md
+      - name: Open, update or close the alert issue
+        if: always() && steps.usage.outputs.alert != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALERT: ${{ steps.usage.outputs.alert }}
+          REPORT_FILE: ${{ runner.temp }}/usage.md
+        run: |
+          gh label create relay-usage --color D93F0B \
+            --description 'Relay close to a Cloudflare limit (relay-usage.yml)' 2>/dev/null || true
+          number=$(gh issue list --label relay-usage --state open --json number --jq '.[0].number // empty')
+          if [ "$ALERT" = true ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$REPORT_FILE"
+            else
+              gh issue create --title 'Relay close to a Cloudflare limit' \
+                --label relay-usage --body-file "$REPORT_FILE"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$REPORT_FILE"
+            gh issue close "$number" --comment 'Everything is back under 80% of the limits.'
+          fi
+          cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"

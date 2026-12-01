@@ -10,6 +10,8 @@ name: Deploy relay
 #                                                  is skipped with a warning
 #   FIREBASE_SERVICE_ACCOUNT_ACC / _PROD          service account JSON per Firebase project;
 #                                                  without it that relay runs without push
+#   RELAY_STATS_TOKEN                              secret for GET /v1/stats, read by
+#                                                  relay-usage.yml; without it no stats route
 on:
   push:
     branches: [main]
@@ -48,6 +50,7 @@ jobs:
       APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
       APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
       APNS_TEAM_ID: ${{ vars.IOS_TEAM_ID }}
+      RELAY_STATS_TOKEN: ${{ secrets.RELAY_STATS_TOKEN }}
       WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v4
@@ -86,6 +89,11 @@ jobs:
             printf '%s' "$APNS_TEAM_ID" | npx wrangler secret put APNS_TEAM_ID --env="$env"
           else
             echo "::notice::No APNs key (secrets APNS_KEY_P8, APNS_KEY_ID); this relay sends no iPhone pushes."
+          fi
+          if [ -n "$RELAY_STATS_TOKEN" ]; then
+            printf '%s' "$RELAY_STATS_TOKEN" | npx wrangler secret put STATS_TOKEN --env="$env"
+          else
+            echo "::notice::No RELAY_STATS_TOKEN secret; the usage check cannot read the family count."
           fi
           url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
           echo "Relay ($TARGET) deployed at: $url" | tee -a "$GITHUB_STEP_SUMMARY"

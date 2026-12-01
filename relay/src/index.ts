@@ -1,12 +1,15 @@
 import { readBody, verifySignature } from './auth';
-import { Family, MAX_BODY_BYTES } from './family';
+import { Family, MAX_BODY_BYTES, maxFamilies, type RegistryEnv } from './family';
+import { REGISTRY_NAME, Registry } from './registry';
 import type { ApnsEnv } from './apns';
 import type { FcmEnv } from './fcm';
 
-export { Family };
+export { Family, Registry };
 
-export interface Env extends FcmEnv, ApnsEnv {
+export interface Env extends FcmEnv, ApnsEnv, RegistryEnv {
   FAMILY: DurableObjectNamespace<Family>;
+  /** Secret for GET /v1/stats (the usage check); unset: the route does not exist. */
+  STATS_TOKEN?: string;
   /** Requests per client IP (wrangler.jsonc "ratelimits"); absent: no limit. */
   IP_LIMIT?: RateLimit;
   /** Requests per family, from any IP. */
@@ -56,6 +59,24 @@ function error(code: string, status: number): Response {
   return Response.json({ error: code }, { status });
 }
 
+/** Whether the request carries `Authorization: Bearer <token>`, compared in constant time. */
+function hasToken(request: Request, token: string | undefined): boolean {
+  if (!token) return false;
+  const given = new TextEncoder().encode(request.headers.get('authorization') ?? '');
+  const wanted = new TextEncoder().encode(`Bearer ${token}`);
+  return given.byteLength === wanted.byteLength && crypto.subtle.timingSafeEqual(given, wanted);
+}
+
+/** How full the relay is, for the scheduled usage check (.github/workflows/relay-usage.yml). */
+async function stats(env: Env): Promise<Response> {
+  const registry = env.REGISTRY.get(env.REGISTRY.idFromName(REGISTRY_NAME));
+  const max = maxFamilies(env);
+  return Response.json({
+    families: await registry.count(),
+    maxFamilies: max === Infinity ? null : max,
+  });
+}
+
 /**
  * Routes each family's requests to its own Durable Object. The relay only ever sees
  * device public keys, timestamps and ciphertext; it cannot read what parents log.
@@ -68,11 +89,15 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === '/health') return Response.json({ ok: true });
+    const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+    if (url.pathname === '/v1/stats' && request.method === 'GET') {
+      if (!(await allowed(env.IP_LIMIT, ip))) return error('too_many_requests', 429);
+      return hasToken(request, env.STATS_TOKEN) ? stats(env) : error('not_found', 404);
+    }
     const match = FAMILY_PATH.exec(url.pathname);
     if (!match) return error('not_found', 404);
     const familyId = match[1];
 
-    const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
     if (!(await allowed(env.IP_LIMIT, ip)) || !(await allowed(env.FAMILY_LIMIT, familyId))) {
       return error('too_many_requests', 429);
     }

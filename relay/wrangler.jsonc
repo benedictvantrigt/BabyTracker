@@ -7,9 +7,15 @@
   "compatibility_date": "2026-09-01",
   "observability": { "enabled": true },
   "durable_objects": {
-    "bindings": [{ "name": "FAMILY", "class_name": "Family" }]
+    "bindings": [
+      { "name": "FAMILY", "class_name": "Family" },
+      { "name": "REGISTRY", "class_name": "Registry" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Family"] },
+    { "tag": "v2", "new_sqlite_classes": ["Registry"] }
+  ],
   // Abuse guard: requests per client IP and per family, per minute. A phone makes a handful a
   // minute even while syncing a backlog; one IP can carry a household or a carrier NAT.
   // Counted per Cloudflare location, so approximate. Not inherited: repeated under "acc".
@@ -18,15 +24,24 @@
     { "name": "FAMILY_LIMIT", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } }
   ],
   // iOS pushes (#6) go to the app with this bundle ID; the APNs key itself is a secret.
-  "vars": { "APNS_TOPIC": "com.napchime.app" },
+  // MAX_FAMILIES: new families are refused past this many, to stay inside the free quota (a
+  // few hundred active families). Raise it with a deploy; the stats endpoint shows the count.
+  "vars": { "APNS_TOPIC": "com.napchime.app", "MAX_FAMILIES": "400" },
   "env": {
     "acc": {
       "name": "babytracker-relay-acc",
-      "vars": { "APNS_TOPIC": "com.napchime.app.acc" },
+      // Higher: E2E runs create families here that stay for months.
+      "vars": { "APNS_TOPIC": "com.napchime.app.acc", "MAX_FAMILIES": "2000" },
       "durable_objects": {
-        "bindings": [{ "name": "FAMILY", "class_name": "Family" }]
+        "bindings": [
+          { "name": "FAMILY", "class_name": "Family" },
+          { "name": "REGISTRY", "class_name": "Registry" }
+        ]
       },
-      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family"] }],
+      "migrations": [
+        { "tag": "v1", "new_sqlite_classes": ["Family"] },
+        { "tag": "v2", "new_sqlite_classes": ["Registry"] }
+      ],
       "ratelimits": [
         { "name": "IP_LIMIT", "namespace_id": "2001", "simple": { "limit": 600, "period": 60 } },
         { "name": "FAMILY_LIMIT", "namespace_id": "2002", "simple": { "limit": 300, "period": 60 } }
