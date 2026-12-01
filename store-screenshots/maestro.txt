@@ -1,0 +1,44 @@
+Running on test
+ > Flow Store screenshots with a demo week
+Launch app "com.napchime.app.acc" with clear state... COMPLETED
+Run ../subflows/system-dialogs.yaml...
+  Run flow when ".* isn't responding" is visible...
+  Run flow when ".* isn't responding" is visible... SKIPPED
+Run ../subflows/system-dialogs.yaml... COMPLETED
+Assert that "Welcome" is visible... COMPLETED
+Tap on id: child-name... COMPLETED
+Input text Mila... COMPLETED
+Run flow when "Mila" is not visible...
+Run flow when "Mila" is not visible... SKIPPED
+Run ../subflows/dismiss-keyboard.yaml...
+  Run flow when Platform is ANDROID...
+    Hide Keyboard... COMPLETED
+  Run flow when Platform is ANDROID... COMPLETED
+  Run flow when Platform is IOS...
+  Run flow when Platform is IOS... SKIPPED
+Run ../subflows/dismiss-keyboard.yaml... COMPLETED
+Tap on "Start tracking"... COMPLETED
+Run flow when Platform is IOS...
+Run flow when Platform is IOS... SKIPPED
+Tap on "Settings"... COMPLETED
+Tap on "Fill with demo data"... COMPLETED
+Assert that id: demo-data-done is visible... COMPLETED
+Tap on "Today"... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot 1-today... COMPLETED
+Scrolling DOWN until id: schedule-plan is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Tap on id: schedule-plan... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot 2-sleep-plan... COMPLETED
+Run flow when Platform is ANDROID...
+  Scrolling DOWN until id: card-today is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering enabled... COMPLETED
+Run flow when Platform is ANDROID... COMPLETED
+Run flow when Platform is IOS...
+Run flow when Platform is IOS... SKIPPED
+Wait for animation to end... COMPLETED
+Take screenshot 3-today-totals... COMPLETED
+Tap on "Timeline"... COMPLETED
+Wait for animation to end... COMPLETED
+Take screenshot 4-timeline... COMPLETED
+Run flow when Platform is IOS...
+Run flow when Platform is IOS... SKIPPED
