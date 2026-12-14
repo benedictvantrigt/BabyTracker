@@ -1,0 +1,142 @@
+22:04:52.771 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+22:04:52.781 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+22:04:52.786 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+22:04:52.787 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+22:04:52.787 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run subflows/onboard.yaml RUNNING
+22:04:52.789 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+22:04:52.789 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+22:04:52.790 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.napchime.app.acc" with clear state RUNNING
+22:04:52.791 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.napchime.app.acc
+22:04:54.367 [DEBUG] maestro.Maestro.setPermissionInternal: Failed to set permission android.permission.POST_PROMOTED_NOTIFICATIONS for app com.napchime.app.acc: shell command failed (exit -1): 
+Exception occurred while executing 'grant':
+java.lang.IllegalArgumentException: Unknown permission android.permission.POST_PROMOTED_NOTIFICATIONS
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted(PermissionService.kt:911)
+	at com.android.server.permission.access.permission.PermissionService.access$setRuntimePermissionGranted(PermissionService.kt:108)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted(PermissionService.kt:809)
+	at com.android.server.permission.access.permission.PermissionService.setRuntimePermissionGranted$default(PermissionService.kt:714)
+	at com.android.server.permission.access.permission.PermissionService.grantRuntimePermission(PermissionService.kt:676)
+	at com.android.server.pm.permission.PermissionManagerService.grantRuntimePermission(PermissionManagerService.java:585)
+	at android.permission.PermissionManager.grantRuntimePermissionInternal(PermissionManager.java:679)
+	at android.permission.PermissionManager.grantRuntimePermission(PermissionManager.java:642)
+	at com.android.server.pm.PackageManagerShellCommand.runGrantRevokePermission(PackageManagerShellCommand.java:2690)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:316)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6561)
+	at android.os.Binder.shellCommand(Binder.java:1230)
+	at android.os.Binder.onTransact(Binder.java:1043)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4620)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6545)
+	at android.os.Binder.execTransactInternal(Binder.java:1505)
+	at android.os.Binder.execTransact(Binder.java:1444)
+
+22:04:54.638 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.napchime.app.acc
+22:04:54.638 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.napchime.app.acc app during launch
+22:04:54.992 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.napchime.app.acc" with clear state COMPLETED
+22:04:54.993 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run system-dialogs.yaml RUNNING
+22:04:54.995 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+22:04:54.995 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+22:04:54.996 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when ".* isn't responding" is visible RUNNING
+22:05:04.314 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+22:05:04.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when ".* isn't responding" is visible SKIPPED
+22:05:04.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run system-dialogs.yaml COMPLETED
+22:05:04.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Welcome" is visible RUNNING
+22:05:05.165 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Welcome" is visible COMPLETED
+22:05:05.166 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: child-name RUNNING
+22:05:06.015 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=, hintText=Name, ignoreBoundsFiltering=false, resource-id=child-name, clickable=true, bounds=[84,675][996,801], enabled=true, focused=true, checked=false, scrollable=false, selected=false, class=android.widget.EditText, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=true, checked=false, selected=false), bounds=Bounds(x=84, y=675, width=912, height=126))
+22:05:07.619 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+22:05:07.635 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 738) using hierarchy based logic for wait
+22:05:09.871 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: child-name COMPLETED
+22:05:09.872 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text Micky RUNNING
+22:05:09.872 [ INFO] maestro.Maestro.inputText: Inputting text: Micky
+22:05:12.889 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text Micky COMPLETED
+22:05:12.890 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Micky" is not visible RUNNING
+22:05:20.157 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+22:05:20.157 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Micky" is not visible SKIPPED
+22:05:20.157 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run dismiss-keyboard.yaml RUNNING
+22:05:20.158 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+22:05:20.159 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+22:05:20.159 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+22:05:20.160 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+22:05:20.161 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+22:05:20.161 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Hide Keyboard RUNNING
+22:05:20.162 [ INFO] maestro.Maestro.hideKeyboard$lambda$13: Hiding Keyboard
+22:05:21.705 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Hide Keyboard COMPLETED
+22:05:21.705 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+22:05:21.705 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+22:05:21.705 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+22:05:21.706 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+22:05:21.707 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run dismiss-keyboard.yaml COMPLETED
+22:05:21.707 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Start tracking" RUNNING
+22:05:21.883 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Start tracking, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[411,1116][668,1179], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=411, y=1116, width=257, height=63))
+22:05:23.446 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+22:05:23.449 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (539, 1147) using hierarchy based logic for wait
+22:05:26.468 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+22:05:26.469 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Start tracking" COMPLETED
+22:05:26.469 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+22:05:26.469 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+22:05:26.469 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+22:05:26.470 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Micky" is visible RUNNING
+22:05:26.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Micky" is visible COMPLETED
+22:05:26.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run subflows/onboard.yaml COMPLETED
+22:05:26.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "0 days" is visible RUNNING
+22:05:27.362 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "0 days" is visible COMPLETED
+22:05:27.363 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: card-sleep is visible RUNNING
+22:05:27.549 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: card-sleep is visible COMPLETED
+22:05:27.549 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: card-feeding is visible RUNNING
+22:05:27.868 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: card-feeding is visible COMPLETED
+22:05:27.868 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: card-diaper is visible RUNNING
+22:05:28.302 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: card-diaper is visible COMPLETED
+22:05:28.302 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "No sleep logged yet" is visible RUNNING
+22:05:28.576 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "No sleep logged yet" is visible COMPLETED
+22:05:28.576 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "No feeding logged yet" is visible RUNNING
+22:05:28.859 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "No feeding logged yet" is visible COMPLETED
+22:05:28.859 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: schedule-next is visible RUNNING
+22:05:29.077 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: schedule-next is visible COMPLETED
+22:05:29.078 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: schedule-plan is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled RUNNING
+22:05:29.657 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+22:05:29.657 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=84, y=901, width=912, height=212)
+22:05:29.659 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+22:05:29.688 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=schedule-plan, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=20000, waitToSettleTimeoutMs=null, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+22:05:29.690 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+22:05:29.690 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: schedule-plan is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled COMPLETED
+22:05:29.690 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: schedule-plan RUNNING
+22:05:30.340 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=▸ Today's plan · 0–3 weeks, 08:15 · 11:15 · 15:30 · bed 18:00, Sleep for this age: 5h 30m–7h 30m by day · 13h at night, hintText=, ignoreBoundsFiltering=false, resource-id=schedule-plan, clickable=true, bounds=[84,901][996,1113], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=▸ Today's plan · 0–3 weeks, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[84,901][996,954], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=08:15 · 11:15 · 15:30 · bed 18:00, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[84,954][996,1007], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Sleep for this age: 5h 30m–7h 30m by day · 13h at night, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=schedule-guide-sleep, clickable=false, bounds=[84,1007][996,1113], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=84, y=901, width=912, height=212))
+22:05:32.256 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+22:05:32.260 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1007) using hierarchy based logic for wait
+22:05:34.391 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+22:05:34.392 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: schedule-plan COMPLETED
+22:05:34.392 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Nap 1 .*" is visible RUNNING
+22:05:35.004 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Nap 1 .*" is visible COMPLETED
+22:05:35.006 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Night .* of .*" is visible RUNNING
+22:05:35.688 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Night .* of .*" is visible COMPLETED
+22:05:35.689 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Day sleep .* of .*" is visible RUNNING
+22:05:36.023 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Day sleep .* of .*" is visible COMPLETED
+22:05:36.024 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: sleep-total is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled RUNNING
+22:05:36.244 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+22:05:36.244 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=84, y=1482, width=912, height=53)
+22:05:36.245 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+22:05:36.245 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=sleep-total, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=20000, waitToSettleTimeoutMs=null, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+22:05:36.245 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+22:05:36.246 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: sleep-total is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled COMPLETED
+22:05:36.246 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Sleep today 0m of .*" is visible RUNNING
+22:05:36.803 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Sleep today 0m of .*" is visible COMPLETED
+22:05:36.803 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-sleep-plan RUNNING
+22:05:36.806 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+22:05:36.808 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+22:05:37.547 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-sleep-plan COMPLETED
+22:05:37.547 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: card-today is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled RUNNING
+22:05:39.995 [ WARN] maestro.orchestra.Orchestra.scrollUntilVisible: Error: maestro.MaestroException$ElementNotFound: Element not found: Id matching regex: card-today
+22:05:40.058 [ INFO] maestro.Maestro.swipeFromCenter: Swiping UP from center
+22:05:46.250 [ WARN] maestro.orchestra.Orchestra.scrollUntilVisible: Error: maestro.MaestroException$ElementNotFound: Element not found: Id matching regex: card-today
+22:05:46.319 [ INFO] maestro.Maestro.swipeFromCenter: Swiping UP from center
+22:05:51.336 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+22:05:51.336 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=42, y=1677, width=996, height=359)
+22:05:51.336 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+22:05:51.337 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=card-today, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=20000, waitToSettleTimeoutMs=null, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+22:05:51.337 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+22:05:51.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: card-today is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled COMPLETED
+22:05:51.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-dashboard RUNNING
+22:05:51.338 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+22:05:51.339 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+22:05:52.701 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-dashboard COMPLETED
