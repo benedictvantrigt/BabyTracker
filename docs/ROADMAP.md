@@ -23,7 +23,7 @@ per phone. The app is React Native (Expo), Android first, iOS later.
 | 1. Local MVP | Data model; feeding, sleep and diaper entry; timers; "time since last" dashboard; local reminders | ✅ Done in 0.1.0 (plus customizable Today screen, emulator E2E tests) |
 | 2. Sync | QR pairing, encrypted change log, Cloudflare relay, device removal, retention | ✅ 0.2.0 pairing, encryption and relay; 0.5.0 device removal with key rotation, retention, delete family; data import dropped |
 | 3. Notifications | Scheduled pushes through the relay, iOS Notification Service Extension, Android exact alarms, awake-window and feed rules | 🟡 0.3.0: done for Android; iOS started (#5: build config, local reminders); 0.11.0: AlarmKit night alarm (#7), notification service extension and APNs from the relay (#6; on since 0.11.4) |
-| 4. Extras | Record types still missing (tummy time, pumping, growth, …), NFC tags, Live Activities / Live Updates, widgets, charts, growth curves, PDF/CSV export | 🟡 Started: sleep schedule (0.4.0); 0.6.0: #29, #30, #35, tags (#12), Android widget (#16); 0.8.0: tummy time, pumping, temperature, growth (#8–#11); 0.9.0: widget settings per widget and sizes down to 1×1 (#16), age in weeks; 0.10.0: awake timer (#73), feeds without a length (#53), nap feedback (#54, #55), My days per phone (#71); 0.11.0: day sleep only (#80), dismissed Live Updates stay away (#51); 0.12.0: iPhone widget (#16); 0.13.0: Live Activities on iPhone (#49), lock-screen timer buttons (#97), partner timers start on iPhone (#98), reflux timer (#93); 0.14.0: settings grouped by shared and this phone (#103); 0.14.1: reminder switches per phone (#106); 0.15.0: coloured Live Activities with a progress bar (#112), iPhone sleep timer says until when (#110), Support card with feedback and rating (#105, tip jar to follow); unreleased: own sleep schedule (#126) |
+| 4. Extras | Record types still missing (tummy time, pumping, growth, …), NFC tags, Live Activities / Live Updates, widgets, charts, growth curves, PDF/CSV export | 🟡 Started: sleep schedule (0.4.0); 0.6.0: #29, #30, #35, tags (#12), Android widget (#16); 0.8.0: tummy time, pumping, temperature, growth (#8–#11); 0.9.0: widget settings per widget and sizes down to 1×1 (#16), age in weeks; 0.10.0: awake timer (#73), feeds without a length (#53), nap feedback (#54, #55), My days per phone (#71); 0.11.0: day sleep only (#80), dismissed Live Updates stay away (#51); 0.12.0: iPhone widget (#16); 0.13.0: Live Activities on iPhone (#49), lock-screen timer buttons (#97), partner timers start on iPhone (#98), reflux timer (#93); 0.14.0: settings grouped by shared and this phone (#103); 0.14.1: reminder switches per phone (#106); 0.15.0: coloured Live Activities with a progress bar (#112), iPhone sleep timer says until when (#110), Support card with feedback and rating (#105, tip jar to follow); 0.16.0: own sleep schedule (#126), morning awake timer without opening the app (#108), mis-tapped sleeps not kept (#89), rating on iPhone (#105) |
 | 5. Hardening | Key recovery, backups, privacy statement, store submission, security review fixes | 🟡 Started: release signing with our own keys (#40), relay-proof key distribution (#41), widget receiver check (#42); 0.8.0: app bundle, Play App Signing and automatic upload to internal testing (#47, done), privacy policy page; 0.9.0: own app icon, minimal Android permissions, Play listing and declarations entered; Apple developer account, App Store Connect app and automatic TestFlight upload; 0.11.0: relay deletes unused families and stale push tokens (#59); 0.15.1: iPhone privacy manifest (#43), store screenshots from a demo week (#50), full-size iPhone icon; Play production release sent for review 2026-11-29, App Store submission with 0.15.1; relay abuse guards (rate limits, signature check before the Durable Object, storage cap, clean-up of unused families) |
 
 Current position: phases 1–3 are done for Android (Phase 2 completed in 0.5.0). Phase 4 has
@@ -112,7 +112,7 @@ Other extras:
 - #106 Reminder switches per phone (0.14.1)
 - #110 iPhone sleep timer says until when the baby should sleep (0.15.0)
 - #112 Live Activities in the timer's colour, with a progress bar (0.15.0)
-- #105 Support Napchime: feedback and rating (0.15.0); tip jar still open
+- #105 Support Napchime: feedback and rating (0.15.0; rating on iPhone in 0.16.0); tip jar still open
 - #16 Home-screen widgets (Android done, with settings per widget since 0.9.0; iOS in 0.12.0, buttons wake the app in the background; 0.12.1 fixes the blank iPhone widget; 0.12.3: widgets switch at midnight, the day start and the day end)
 - #17 Weekly charts
 - #18 Growth curves
@@ -120,11 +120,13 @@ Other extras:
 - #20 Daily reset at 20:00
 - #21 Roles per phone (read-only babysitter)
 - #28 Age-based sleep schedule in the sleep timer (0.4.0)
-- #126 Own sleep schedule: naps and bedtime set by the family (unreleased)
+- #126 Own sleep schedule: naps and bedtime set by the family (0.16.0)
 - #29 Show days in the age under the baby's name (done)
 - #30 Show total sleep needed per the schedule and total slept that day (done)
 - #35 Today screen layout: keep turned-off cards in place, and hide their settings (done)
 - #73 Awake timer on the lock screen, counting down to the next nap (0.10.0)
+- #108 Morning awake timer from the day start without opening the app (0.16.0)
+- #89 A sleep stopped within 30 seconds is not kept (0.16.0)
 - #81 Day plan: drop the "too short" texts (done)
 - #71 My days: choose per phone which days it shows reminders (0.10.0)
 - #80 Option to track day sleep only, not night sleep (done)

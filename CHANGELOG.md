@@ -5,6 +5,8 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-12-14 — Own sleep schedule, morning awake timer
+
 - Own sleep schedule (#126): Settings → Sleep → "Plan naps by" has a third choice, *Own
   schedule*. It starts as a copy of the age schedule in use and lets you set each nap's start
   and end, add or remove naps (up to 5) and set the bedtime. The sleep targets follow from
