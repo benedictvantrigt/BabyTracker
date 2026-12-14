@@ -77,6 +77,17 @@ export const FEEDING_METHOD_LABEL: Record<FeedingMethod, string> = {
 };
 
 /** Kinds with a duration; diapers, temperatures and growth measurements are instant. */
+/**
+ * A sleep stopped sooner than this after it started is not kept (#89): a mis-tap or a change
+ * of mind, not a nap.
+ */
+export const MIN_SLEEP_MS = 30_000;
+
+/** Whether stopping this entry at `end` discards it instead of saving it (#89). */
+export function isTooShortToKeep(entry: Entry, end: number): boolean {
+  return entry.kind === 'sleep' && end - entry.start < MIN_SLEEP_MS;
+}
+
 export function isTimedKind(kind: EntryKind): boolean {
   return kind !== 'diaper' && kind !== 'temperature' && kind !== 'growth';
 }

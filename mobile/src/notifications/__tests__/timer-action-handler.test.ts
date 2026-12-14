@@ -50,6 +50,20 @@ describe('handleTimerAction', () => {
     expect(await running()).toEqual([]);
   });
 
+  it('discards a sleep woken within 30 seconds, and ignores a second tap after it (#89)', async () => {
+    const { repo, child, running, advance, now } = await setup();
+    expect(await handleTimerAction(repo, 'sleep', now())).toBe(true);
+    advance(10_000);
+    expect(await handleTimerAction(repo, 'wake', now())).toBe(true);
+    expect(await repo.listEntries(child.id, 0)).toEqual([]);
+    advance(1_000);
+    expect(await handleTimerAction(repo, 'sleep', now())).toBe(false);
+    expect(await running()).toEqual([]);
+    advance(5_000);
+    expect(await handleTimerAction(repo, 'sleep', now())).toBe(true);
+    expect(await running()).toEqual(['sleep']);
+  });
+
   it('Stop ends the running feed', async () => {
     const { repo, child, running, advance, now } = await setup();
     await repo.startTimer(child.id, 'feeding', { type: 'breast_milk', method: 'left' });

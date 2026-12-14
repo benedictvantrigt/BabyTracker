@@ -48,11 +48,28 @@ name: Sleep timer, and leaves reminders scheduled for the alarm check
 - assertVisible: 'Asleep since .*'
 - assertVisible: '(Edit )?(Micky is asleep|Nap|Night sleep)'
 - takeScreenshot: 06-sleeping
+# A sleep stopped within 30 seconds is not kept (#89): wait until its stopwatch passes that.
+- extendedWaitUntil:
+    visible: '0:(3[2-9]|[45][0-9])'
+    timeout: 60000
 - runFlow: subflows/tap-stop.yaml
+- assertVisible: 'Awake .* \(since .*\)'
+# Start and stop again at once: discarded, and "Awake since" stays on the sleep above.
+- extendedWaitUntil:
+    notVisible: 'UNDO'
+    timeout: 10000
+- runFlow:
+    file: subflows/tap-today.yaml
+    env:
+      LABEL: 'Start sleep'
+- runFlow: subflows/today-top.yaml
+- runFlow: subflows/tap-stop.yaml
+- assertVisible: 'Too short, not saved'
+- assertNotVisible: 'UNDO'
 - assertVisible: 'Awake .* \(since .*\)'
 # Leave a feed running: its ongoing notification is checked after the flows.
 - extendedWaitUntil:
-    notVisible: 'UNDO'
+    notVisible: 'Too short, not saved'
     timeout: 10000
 - runFlow:
     file: subflows/tap-today.yaml

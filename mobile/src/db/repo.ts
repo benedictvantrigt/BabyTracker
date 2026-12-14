@@ -2,7 +2,7 @@ import { normalizeDashboard } from '@/domain/dashboard';
 import { normalizeDutyDays } from '@/domain/duty-days';
 import { normalizeCustomSchedule } from '@/domain/sleep-schedule';
 import { normalizeTags, tagsByUse } from '@/domain/tags';
-import { validateEntry } from '@/domain/entries';
+import { isTooShortToKeep, validateEntry } from '@/domain/entries';
 import { normalizeWidgetLayout, type WidgetLayout } from '@/domain/widget-layout';
 import {
   DEFAULT_SETTINGS,
@@ -347,22 +347,43 @@ export class Repo {
     return this.addEntry(childId, { kind, start: startAt, end: null, data } as EntryInput);
   }
 
-  /** Stops a running timer. Returns false if it was not running (e.g. already stopped). */
-  async stopEntry(id: string, end?: number): Promise<boolean> {
+  /**
+   * Stops a running timer. Returns false if it was not running (e.g. already stopped),
+   * 'discarded' when it was a sleep too short to keep (#89), else 'stopped'. A discarded sleep
+   * gets its end and is soft-deleted at that same moment, so the deletion syncs to the partner
+   * and `sleepDiscardedSince` can still tell it apart from a sleep someone deleted by hand.
+   */
+  async stopEntry(id: string, end?: number): Promise<false | 'stopped' | 'discarded'> {
     const now = this.deps.now();
     const stopAt = end ?? now;
     const entry = await this.getEntry(id);
     if (!entry || entry.end !== null || entry.deletedAt !== null) return false;
     if (stopAt < entry.start) throw new ValidationError('End time is before the start time.');
+    const discard = isTooShortToKeep(entry, stopAt);
     await this.db.withTransactionAsync(async () => {
       await this.db.runAsync(
-        'UPDATE entries SET "end" = ?, updated_at = ? WHERE id = ? AND "end" IS NULL',
-        [stopAt, now, id],
+        'UPDATE entries SET "end" = ?, deleted_at = ?, updated_at = ? WHERE id = ? AND "end" IS NULL',
+        [stopAt, discard ? stopAt : null, now, id],
       );
       await this.enqueueEntry(id);
     });
     this.changed();
-    return true;
+    return discard ? 'discarded' : 'stopped';
+  }
+
+  /**
+   * Whether a sleep of this child was discarded as too short (#89) at or after `since`. The
+   * widget and lock-screen buttons use it to ignore an impatient second tap, as they do for a
+   * sleep that was just stopped.
+   */
+  async sleepDiscardedSince(childId: string, since: number): Promise<boolean> {
+    const row = await this.db.getFirstAsync<{ n: number }>(
+      `SELECT COUNT(*) AS n FROM entries
+       WHERE child_id = ? AND kind = 'sleep' AND deleted_at IS NOT NULL
+         AND deleted_at = "end" AND "end" >= ?`,
+      [childId, since],
+    );
+    return (row?.n ?? 0) > 0;
   }
 
   /** Soft delete, so the deletion can sync later. */

@@ -85,7 +85,8 @@ function AddChild() {
 
 interface UndoState {
   message: string;
-  entryId: string;
+  /** The entry UNDO deletes; without it the banner is only a note. */
+  entryId?: string;
 }
 
 function Dashboard({ child }: { child: Child }) {
@@ -106,9 +107,11 @@ function Dashboard({ child }: { child: Child }) {
     (entry: Entry, message: string) => setUndo({ entryId: entry.id, message }),
     [],
   );
+  // Replaces a "Sleep started" banner too: its UNDO would delete a sleep that is already gone.
+  const notify = useCallback((message: string) => setUndo({ message }), []);
 
   const { textSecondary } = useTheme();
-  const cardProps: DashboardCardProps = { child, settings, entries, now, repo, run, logged };
+  const cardProps: DashboardCardProps = { child, settings, entries, now, repo, run, logged, notify };
   const cards = visibleCards(settings.dashboardLayout);
 
   return (
@@ -147,27 +150,33 @@ function Dashboard({ child }: { child: Child }) {
       {undo && (
         <UndoBanner
           message={undo.message}
-          onUndo={() => {
-            const id = undo.entryId;
-            setUndo(null);
-            run(() => repo.deleteEntry(id));
-          }}
+          onUndo={
+            undo.entryId === undefined
+              ? undefined
+              : () => {
+                  const id = undo.entryId!;
+                  setUndo(null);
+                  run(() => repo.deleteEntry(id));
+                }
+          }
         />
       )}
     </View>
   );
 }
 
-function UndoBanner({ message, onUndo }: { message: string; onUndo: () => void }) {
+function UndoBanner({ message, onUndo }: { message: string; onUndo?: () => void }) {
   const theme = useTheme();
   return (
     <View style={[styles.undo, { backgroundColor: theme.text }]} accessibilityLiveRegion="polite">
       <ThemedText style={[styles.grow, { color: theme.background }]}>{message}</ThemedText>
-      <Pressable accessibilityRole="button" onPress={onUndo} hitSlop={12}>
-        <ThemedText type="smallBold" style={{ color: theme.tint }}>
-          UNDO
-        </ThemedText>
-      </Pressable>
+      {onUndo && (
+        <Pressable accessibilityRole="button" onPress={onUndo} hitSlop={12}>
+          <ThemedText type="smallBold" style={{ color: theme.tint }}>
+            UNDO
+          </ThemedText>
+        </Pressable>
+      )}
     </View>
   );
 }

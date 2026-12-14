@@ -17,6 +17,11 @@ before 1.0.0 a minor version marks a phase of the plan.
   Store review page (#105).
 - Settings, About: the "Lock-screen timer" debug line on iPhone is gone; it only showed what
   the last Live Activity update did (#49).
+- A sleep stopped within 30 seconds of starting is not kept (#89): a mis-tap or a change of
+  mind. This works the same from the app, the home-screen widget and the lock-screen timer.
+  The sleep is deleted, and the delete syncs to the partner's phone. "Awake since" goes back to
+  the previous wake-up. The app shows "Too short, not saved" in place of the "Sleep started"
+  UNDO. A second tap on the widget or the lock screen right after it does not start a new sleep.
 - Relay: caps the number of partner-sync families (400 on production, 2000 on acceptance;
   `MAX_FAMILIES`), to stay inside the Cloudflare free plan. Past the cap, a phone that starts
   sharing sees "Partner sync is full for now"; families that exist keep working, and a
