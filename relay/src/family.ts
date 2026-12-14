@@ -6,12 +6,14 @@ import {
   apnsConfigured,
   parseLiveStart,
   sendApns,
+  sendActivityStarts,
   sendLiveStarts,
   type ApnsEnv,
   type LiveStart,
 } from './apns';
 import { fcmConfigured, sendPushes, type FcmEnv, type PushMessage, type SendResult } from './fcm';
 import { REGISTRY_NAME, type Registry } from './registry';
+import { morningStillCurrent, parseMornings } from './morning';
 import { parseReminderFilter, wantsReminder } from './reminder-filter';
 
 export interface RegistryEnv {
@@ -152,6 +154,13 @@ export class Family extends DurableObject<PushEnv> {
         key TEXT PRIMARY KEY,
         value INTEGER NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS mornings (
+        device TEXT NOT NULL,
+        at INTEGER NOT NULL,
+        until INTEGER NOT NULL,
+        props TEXT NOT NULL,
+        PRIMARY KEY (device, at)
+      );
       CREATE TABLE IF NOT EXISTS key_wraps (
         device TEXT PRIMARY KEY,
         epoch INTEGER NOT NULL,
@@ -233,6 +242,7 @@ export class Family extends DurableObject<PushEnv> {
     if (route === 'GET /devices') return this.listDevices();
     if (route === 'PUT /device') return this.updateDevice(deviceId, body);
     if (route === 'PUT /reminders') return this.setReminders(body, now);
+    if (route === 'PUT /mornings') return this.setMornings(deviceId, body, now);
     const revoke = /^DELETE \/devices\/([A-Za-z0-9_-]+)$/.exec(route);
     if (revoke) {
       // A phone can only leave by itself; removing another phone rotates the key.
@@ -486,6 +496,7 @@ export class Family extends DurableObject<PushEnv> {
         now,
         id,
       );
+      this.sql.exec('DELETE FROM mornings WHERE device = ?', id);
     }
     this.sql.exec('DELETE FROM key_wraps');
     for (const id of remaining) {
@@ -519,7 +530,7 @@ export class Family extends DurableObject<PushEnv> {
   }
 
   private async wipe(): Promise<void> {
-    for (const table of ['devices', 'invites', 'changes', 'reminders', 'meta', 'key_wraps']) {
+    for (const table of ['devices', 'invites', 'changes', 'reminders', 'mornings', 'meta', 'key_wraps']) {
       this.sql.exec(`DELETE FROM ${table}`);
     }
     this.storedReminders = null;
@@ -588,6 +599,7 @@ export class Family extends DurableObject<PushEnv> {
       now,
       id,
     );
+    this.sql.exec('DELETE FROM mornings WHERE device = ?', id);
     return json({ ok: true });
   }
 
@@ -717,11 +729,46 @@ export class Family extends DurableObject<PushEnv> {
     return json({ applied: true });
   }
 
+  /**
+   * Replaces this phone's morning awake timers (#108): the relay starts each as a Live
+   * Activity at its day start (morning.ts). Only rows that differ are written.
+   */
+  private async setMornings(deviceId: string, body: Json, now: number): Promise<Reply> {
+    const mornings = parseMornings(body.mornings, now);
+    if (!mornings) return error('bad_mornings', 400);
+    const stored = this.sql
+      .exec('SELECT at, until, props FROM mornings WHERE device = ?', deviceId)
+      .toArray()
+      .map((r) => ({ at: r.at as number, until: r.until as number, props: r.props as string }));
+    const key = (m: { at: number; until: number; props: string }) => `${m.at}|${m.until}|${m.props}`;
+    const wanted = new Set(mornings.map(key));
+    const have = new Set(stored.map(key));
+    for (const m of stored) {
+      if (!wanted.has(key(m))) {
+        this.sql.exec('DELETE FROM mornings WHERE device = ? AND at = ?', deviceId, m.at);
+      }
+    }
+    for (const m of mornings) {
+      if (have.has(key(m))) continue;
+      this.sql.exec(
+        `INSERT INTO mornings (device, at, until, props) VALUES (?, ?, ?, ?)
+         ON CONFLICT(device, at) DO UPDATE SET until = excluded.until, props = excluded.props`,
+        deviceId,
+        m.at,
+        m.until,
+        m.props,
+      );
+    }
+    await this.scheduleAlarm();
+    return json({ ok: true });
+  }
+
   /** The alarm fires for the next reminder, or to clean up after an unused family (#59). */
   private async scheduleAlarm(): Promise<void> {
     const reminder = this.sql.exec('SELECT MIN(fire_at) AS t FROM reminders').one().t as
       | number
       | null;
+    const morning = this.sql.exec('SELECT MIN(at) AS t FROM mornings').one().t as number | null;
     const last = this.lastActivity();
     const token = this.sql
       .exec(
@@ -732,6 +779,7 @@ export class Family extends DurableObject<PushEnv> {
     const unused = this.unusedSince();
     const times = [
       reminder,
+      morning,
       last === null ? null : last + FAMILY_TTL_MS,
       unused === null ? null : unused + UNUSED_FAMILY_TTL_MS,
       token === null ? null : token + PUSH_TOKEN_TTL_MS,
@@ -771,6 +819,7 @@ export class Family extends DurableObject<PushEnv> {
       await this.send(messages);
       this.sql.exec('DELETE FROM reminders WHERE fire_at <= ?', now + 1000);
     }
+    await this.startMornings(now);
     await this.scheduleAlarm();
   }
 
@@ -803,6 +852,37 @@ export class Family extends DurableObject<PushEnv> {
         collapseKey: 'sync',
       })),
     );
+  }
+
+  /**
+   * Starts the morning awake timers that are due (#108), each on its own phone only. One that
+   * is too late (the relay was down) is dropped rather than shown with an old time.
+   */
+  private async startMornings(now: number): Promise<void> {
+    const due = this.sql
+      .exec(
+        `SELECT m.device, m.at, m.until, m.props, d.live_start_token AS token
+         FROM mornings m JOIN devices d ON d.id = m.device
+         WHERE m.at <= ? AND d.revoked_at IS NULL`,
+        now + 1000,
+      )
+      .toArray();
+    this.sql.exec('DELETE FROM mornings WHERE at <= ?', now + 1000);
+    for (const m of due) {
+      const token = m.token as string | null;
+      if (!token || !morningStillCurrent({ at: m.at as number, until: m.until as number }, now)) {
+        continue;
+      }
+      const [result] = await sendActivityStarts(this.env, [token], {
+        props: m.props as string,
+        alert: 'Day started: awake timer on',
+        staleAt: m.until as number,
+        expiresAt: Math.min(m.until as number, (m.at as number) + 30 * 60_000),
+      }).catch((): SendResult[] => ['failed']);
+      if (result === 'invalid_token') {
+        this.sql.exec('UPDATE devices SET live_start_token = NULL WHERE live_start_token = ?', token);
+      }
+    }
   }
 
   /** Starts the timer's Live Activity on the other phones' iPhones (#98). */

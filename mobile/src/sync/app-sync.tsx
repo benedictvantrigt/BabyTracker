@@ -22,6 +22,7 @@ import { liveStartToken, subscribeLiveStartToken } from '@/notifications/live-st
 
 import type { FamilyDevice, SyncEngine } from './engine';
 import type { ReminderFilter } from './client';
+import { publishMornings } from './mornings';
 import { currentTimeZone, publishReminders, reminderFilterFor } from './reminders';
 import { secureStore } from './secure-store';
 import {
@@ -144,6 +145,8 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         mustPublish.current = false;
         await publishReminders(repo, current);
       }
+      // Sends only when the coming mornings changed (a day passed, a setting, the log).
+      await publishMornings(repo, current);
       setStatus((s) => ({ ...s, syncing: false, lastSyncAt: Date.now(), error: null }));
     } catch (e) {
       if (isRemovedError(e) && engine.current === current) {

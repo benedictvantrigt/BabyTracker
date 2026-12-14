@@ -126,6 +126,14 @@ export class RelayClient {
     return this.request('PUT', '/reminders', { basis, reminders });
   }
 
+  /**
+   * Replaces this phone's morning awake timers (#108): the relay starts each on this iPhone's
+   * lock screen at its day start. An empty list clears them.
+   */
+  setMornings(mornings: { at: number; until: number; props: string }[]): Promise<{ ok: boolean }> {
+    return this.request('PUT', '/mornings', { mornings });
+  }
+
   /** Changes after `after`, and the current key epoch. Also acknowledges up to `after`. */
   pull(
     after: number,

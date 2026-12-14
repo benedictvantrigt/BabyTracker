@@ -7,9 +7,16 @@ import { refluxReminder, refluxWindow } from '@/domain/reflux';
 import { DAY } from '@/domain/time';
 import type { Entry } from '@/domain/types';
 
-import { awakeTimerFor, refluxTimerFor, sleepPlanFor, type LiveTimer } from './live-timer-content';
+import {
+  awakeTimerFor,
+  MORNING_DAYS,
+  morningTimersFor,
+  refluxTimerFor,
+  sleepPlanFor,
+  type LiveTimer,
+} from './live-timer-content';
 import { nightAlarmsAuthorized, nightAlarmsReady, scheduleNightAlarms } from './night-alarms';
-import { syncNotifications } from './scheduler';
+import { scheduleMorningTimers, syncNotifications } from './scheduler';
 import { errorText, reportTimerFailure, reportTimerStep, withTimeout } from './timer-report';
 
 /**
@@ -84,6 +91,8 @@ async function refresh(repo: Repo, now: number): Promise<void> {
     syncNotifications(remindersFor(alarms), running, child.name, others, sleepPlan, sleepUntil);
   reportTimerStep('the lock-screen timers and reminders');
   await notify(alarmKit);
+  // The awake timer at the coming day starts, also if the app does not run then (#108).
+  await scheduleMorningTimers(morningTimersFor(entries, child, settings, now, MORNING_DAYS));
 
   reportTimerStep('the night-feed alarms');
   try {

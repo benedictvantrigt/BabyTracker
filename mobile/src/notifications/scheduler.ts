@@ -7,7 +7,7 @@ import type { Reminder } from '@/domain/reminders';
 import type { Entry } from '@/domain/types';
 
 import { liveTimerFor, type LiveTimer, type SleepPlan } from './live-timer-content';
-import { syncLiveTimers } from './live-timers';
+import { scheduleLiveTimers, syncLiveTimers } from './live-timers';
 
 const CHANNEL_REMINDERS = 'reminders';
 const CHANNEL_ALARMS = 'alarms';
@@ -87,6 +87,14 @@ export async function requestNotificationPermission(): Promise<boolean> {
 export async function requestExactAlarmPermission(): Promise<boolean> {
   if (Platform.OS !== 'android') return true;
   return (await Notifications.requestExactAlarmPermissionsAsync()).granted;
+}
+
+/**
+ * The morning awake timers (#108), shown at their day start with the app closed. Android posts
+ * them by an alarm; an iPhone gets them by a push from the relay (sync/mornings.ts).
+ */
+export async function scheduleMorningTimers(timers: LiveTimer[]): Promise<void> {
+  await scheduleLiveTimers(timers, CHANNEL_TIMERS);
 }
 
 /**
