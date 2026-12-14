@@ -1,0 +1,1569 @@
+2026-12-14 22:55:33.274 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:26.922 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:26.925 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:32.251 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:33.154 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:58.267 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:58.340 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:05:58.365 xcodebuild[24614:320748] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-14 23:07:03.733 xcodebuild[24614:320748] [MT] IDETestOperationsObserverDebug: 691.368 elapsed -- Testing started completed.
+2026-12-14 23:07:03.736 xcodebuild[24614:320748] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 23:07:03.736 xcodebuild[24614:320748] [MT] IDETestOperationsObserverDebug: 691.368 sec, +691.368 sec -- end
+Failing tests:
+	maestro_driver_iosUITests.testHttpServer()
+
+** TEST EXECUTE FAILED **
+
+ro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testTimeoutMessageWithWrongDomainStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-14 22:56:04.845
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testTimeoutMessageWithWrongDomainStaysInternal]' passed (0.050 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUIQueryTimeoutIsClassifiedAsTimeout]' started.
+    t =     0.00s Start Test at 2026-12-14 22:56:04.900
+    t =     0.01s Set Up
+    t =     0.01s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUIQueryTimeoutIsClassifiedAsTimeout]' passed (0.052 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUnrelatedXCTFutureErrorStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-14 22:56:04.952
+    t =     0.01s Set Up
+    t =     0.01s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testUnrelatedXCTFutureErrorStaysInternal]' passed (0.051 seconds).
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' started.
+    t =     0.00s Start Test at 2026-12-14 22:56:05.003
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' passed (0.108 seconds).
+Test Suite 'SwipeRouteHandlerV2ClassificationTests' passed at 2026-12-14 22:56:05.111.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.518 (0.576) seconds
+Test Suite 'maestro_driver_iosUITests' started at 2026-12-14 22:56:05.113.
+    t =      nans Suite Set Up
+Test Case '-[maestro_driver_iosUITests.maestro_driver_iosUITests testHttpServer]' started.
+    t =     0.00s Start Test at 2026-12-14 22:56:05.115
+    t =     0.00s Set Up
+2026-12-14 22:56:05.118257+0000 maestro-driver-iosUITests-Runner[25356:324039] [maestro_driver_iosUITests] Will start HTTP server
+2026-12-14 22:56:05.561704+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] starting server 127.0.0.1:53910
+objc[25356]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.tAxGvI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105878310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.tAxGvI/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1058cc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-14 22:56:06.204070+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> open connection
+2026-12-14 22:56:06.210485+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /status
+2026-12-14 22:56:08.768995+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> open connection
+2026-12-14 22:56:08.789994+0000 maestro-driver-iosUITests-Runner[25356:322932] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =     3.68s Getting device orientation
+2026-12-14 22:56:08.897720+0000 maestro-driver-iosUITests-Runner[25356:322510] Using singleton test manager
+2026-12-14 22:56:08.922408+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =     3.81s Getting device orientation
+    t =     3.82s Find the Application 'com.napchime.app.acc'
+2026-12-14 22:56:09.293514+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:01:07.444910+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> close connection
+2026-12-14 23:01:09.557475+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> close connection
+2026-12-14 23:03:13.369331+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> open connection
+2026-12-14 23:03:13.375833+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /setPermissions
+2026-12-14 23:03:13.461498+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /terminateApp
+2026-12-14 23:03:13.469740+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] Terminating app com.napchime.app.acc
+    t =   428.36s Terminate com.napchime.app.acc:0
+2026-12-14 23:03:13.478030+0000 maestro-driver-iosUITests-Runner[25356:322510] [End] Terminating app com.napchime.app.acc
+2026-12-14 23:03:16.768415+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   431.65s Getting device orientation
+2026-12-14 23:03:16.804999+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.apple.springboard"]
+    t =   431.69s Getting device orientation
+    t =   431.70s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:17.010039+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:18.649236+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:18.687880+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.apple.springboard"]
+2026-12-14 23:03:18.689002+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.apple.springboard'
+2026-12-14 23:03:18.689902+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   433.58s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:18.775403+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:18.780045+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] Foreground app is springboard attempting to tap on permissions dialog
+2026-12-14 23:03:18.780870+0000 maestro-driver-iosUITests-Runner[25356:322510] No action required for permission value
+2026-12-14 23:03:18.781689+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] Foreground app is springboard attempting to tap on permissions dialog
+2026-12-14 23:03:18.782215+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   433.67s Checking existence of `StatusBar (First Match)`
+    t =   433.74s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   433.77s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:18.919547+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.13726890087127686
+2026-12-14 23:03:18.938411+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:18.948612+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.010141968727111816
+    t =   433.83s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:18.980722+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.apple.springboard' 
+2026-12-14 23:03:20.135762+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   435.02s Getting device orientation
+2026-12-14 23:03:20.151083+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.apple.springboard"]
+    t =   435.04s Getting device orientation
+2026-12-14 23:03:20.155066+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:20.156693+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:20.179392+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:20.188122+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.apple.springboard"]
+2026-12-14 23:03:20.188908+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.apple.springboard'
+2026-12-14 23:03:20.189337+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   435.07s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:20.309240+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:20.310292+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] Foreground app is springboard attempting to tap on permissions dialog
+2026-12-14 23:03:20.311607+0000 maestro-driver-iosUITests-Runner[25356:322510] No action required for permission value
+2026-12-14 23:03:20.312761+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] Foreground app is springboard attempting to tap on permissions dialog
+2026-12-14 23:03:20.313384+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   435.20s Checking existence of `StatusBar (First Match)`
+    t =   435.30s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   435.35s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:20.524391+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.2109450101852417
+2026-12-14 23:03:20.524558+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:20.526676+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0020220279693603516
+    t =   435.41s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:20.565413+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.apple.springboard' 
+2026-12-14 23:03:20.935705+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   435.82s Getting device orientation
+2026-12-14 23:03:20.950360+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.apple.springboard"]
+    t =   435.84s Getting device orientation
+2026-12-14 23:03:20.955495+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:20.956290+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:20.973862+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:20.982157+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.apple.springboard"]
+2026-12-14 23:03:20.983694+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.apple.springboard'
+2026-12-14 23:03:20.983904+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   435.87s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:21.181574+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:21.182036+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] Foreground app is springboard attempting to tap on permissions dialog
+2026-12-14 23:03:21.182343+0000 maestro-driver-iosUITests-Runner[25356:322510] No action required for permission value
+2026-12-14 23:03:21.182473+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] Foreground app is springboard attempting to tap on permissions dialog
+2026-12-14 23:03:21.291258+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   436.18s Checking existence of `StatusBar (First Match)`
+    t =   436.24s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   436.28s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:21.455900+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.16452300548553467
+2026-12-14 23:03:21.456295+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:21.458840+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0024209022521972656
+    t =   436.34s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:21.514171+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.apple.springboard' 
+2026-12-14 23:03:22.096076+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   436.98s Getting device orientation
+2026-12-14 23:03:22.121304+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   437.01s Getting device orientation
+    t =   437.02s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:23.000266+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:23.061776+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:23.074414+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:23.075223+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:23.075326+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   437.96s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:23.086879+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:23.087074+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:23.087134+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   438.15s Checking existence of `StatusBar (First Match)`
+    t =   438.24s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   438.29s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:23.499398+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.4121990203857422
+2026-12-14 23:03:23.499667+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:23.500993+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0012040138244628906
+    t =   438.39s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:23.524281+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:26.054133+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   440.94s Getting device orientation
+2026-12-14 23:03:26.077339+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   440.96s Getting device orientation
+2026-12-14 23:03:26.083254+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:26.086762+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:26.330615+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:26.393023+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:26.395694+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:26.398666+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   441.29s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:27.728368+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:27.732446+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:27.734253+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   442.62s Checking existence of `StatusBar (First Match)`
+    t =   442.76s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   442.80s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:27.958032+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.22355401515960693
+2026-12-14 23:03:27.958124+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:27.958717+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005710124969482422
+    t =   442.91s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:28.069911+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:28.245129+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   443.13s Getting device orientation
+2026-12-14 23:03:28.269784+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   443.16s Getting device orientation
+2026-12-14 23:03:28.280854+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:28.281258+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:28.318976+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:28.324601+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:28.325211+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:28.325285+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   443.21s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:28.459032+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:28.459661+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:28.459985+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   443.35s Checking existence of `StatusBar (First Match)`
+    t =   443.41s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   443.44s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:28.618007+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.15796709060668945
+2026-12-14 23:03:28.618190+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:28.618897+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0006840229034423828
+    t =   443.50s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:28.673128+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:28.781937+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   443.67s Getting device orientation
+2026-12-14 23:03:28.787978+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   443.67s Getting device orientation
+2026-12-14 23:03:28.793663+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:28.793897+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:28.799457+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:28.804595+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:28.805440+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:28.805551+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   443.69s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:28.996628+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:28.997526+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:28.997674+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   443.88s Checking existence of `StatusBar (First Match)`
+    t =   443.95s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   443.99s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:29.171473+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1737360954284668
+2026-12-14 23:03:29.171596+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:29.173966+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0018640756607055664
+    t =   444.06s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:29.225493+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:29.395038+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:30.017846+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:30.480798+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:30.861898+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:31.346730+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:03:32.430522+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:03:32.448503+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   447.33s Getting device orientation
+2026-12-14 23:03:32.452612+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   447.34s Getting device orientation
+2026-12-14 23:03:32.454976+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 201.0, 100.0
+    t =   447.34s Getting device orientation
+2026-12-14 23:03:32.887114+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.4138529300689697
+2026-12-14 23:03:33.115427+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:33.572529+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:33.948614+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   448.83s Getting device orientation
+2026-12-14 23:03:33.967967+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   448.85s Getting device orientation
+2026-12-14 23:03:33.972761+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:33.974203+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:34.026159+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:34.030625+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:34.031649+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:34.031849+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   448.92s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:34.164988+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:34.165611+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:34.165874+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   449.05s Checking existence of `StatusBar (First Match)`
+    t =   449.12s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   449.15s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:34.298093+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1321721076965332
+2026-12-14 23:03:34.298206+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:34.298855+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0006269216537475586
+    t =   449.18s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:34.324879+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:34.338594+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:34.670905+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:03:34.913085+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:03:34.918108+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   449.81s Getting device orientation
+2026-12-14 23:03:34.924048+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   449.81s Getting device orientation
+2026-12-14 23:03:34.930191+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 201.0, 587.0
+    t =   449.82s Getting device orientation
+2026-12-14 23:03:35.301700+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.36579203605651855
+2026-12-14 23:03:35.333847+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:35.807288+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:36.262715+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:36.676306+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   451.56s Getting device orientation
+2026-12-14 23:03:36.696869+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   451.58s Getting device orientation
+2026-12-14 23:03:36.702378+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:36.702619+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:36.706650+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:36.712360+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:36.713283+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:36.713422+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   451.60s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:36.854255+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:36.854594+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:36.854694+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   451.74s Checking existence of `StatusBar (First Match)`
+    t =   451.80s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   451.84s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:37.007656+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.15290403366088867
+2026-12-14 23:03:37.007772+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:37.008293+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005029439926147461
+    t =   451.89s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:37.048842+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:37.072856+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   451.96s Getting device orientation
+2026-12-14 23:03:37.084517+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   451.97s Getting device orientation
+2026-12-14 23:03:37.087921+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:37.088126+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:37.094006+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:37.101062+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:37.102254+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:37.102399+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   451.99s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:37.210267+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:37.211166+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:37.211783+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   452.10s Checking existence of `StatusBar (First Match)`
+    t =   452.23s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   452.28s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:37.446191+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.23436200618743896
+2026-12-14 23:03:37.446422+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:37.447561+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0011000633239746094
+    t =   452.36s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:37.556073+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:37.651458+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:38.091600+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:03:38.432139+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:03:38.439168+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   453.33s Getting device orientation
+2026-12-14 23:03:38.445477+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   453.33s Getting device orientation
+2026-12-14 23:03:38.452385+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 201.0, 400.0
+    t =   453.34s Getting device orientation
+2026-12-14 23:03:38.825369+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.36586499214172363
+2026-12-14 23:03:39.794460+0000 maestro-driver-iosUITests-Runner[25356:332688] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:40.301302+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:40.762817+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:41.248856+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:41.787954+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:42.447292+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:46.687405+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /inputText
+2026-12-14 23:03:46.743715+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   461.63s Checking existence of `Keyboard (First Match)`
+2026-12-14 23:03:46.792696+0000 maestro-driver-iosUITests-Runner[25356:322510] [TextInputHelper] first character: B
+    t =   461.68s Getting device orientation
+2026-12-14 23:03:47.586195+0000 maestro-driver-iosUITests-Runner[25356:322510] [TextInputHelper] remaining text: T1.eyJ1IjoiaHR0cDovL2xvY2FsaG9zdDo4Nzg3IiwiZiI6IklqRGU0OE9YemVrQ0JjV2J1RW1nWEEiLCJrIjoiaklNRlYtOGFreXd4dlRhS2pWVGJKenM1UjJpWU1ZY1hEdWpZdV9GZmlIRSIsImUiOjAsImkiOiJId05RREF3bGhlVjlGbGN6QWZBWFZ3IiwiZCI6IjdrT01aNm1BTVFTdS1zYmZpeUZZWktnd2pib1RaRnBOR2s4M2JkdHZ1bDQifQ
+    t =   462.47s Getting device orientation
+2026-12-14 23:03:56.486928+0000 maestro-driver-iosUITests-Runner[25356:322510] [InputTextRouteHandler] Text input duration took 9.757771
+2026-12-14 23:03:56.534797+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:57.308009+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   472.19s Getting device orientation
+2026-12-14 23:03:57.326852+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   472.21s Getting device orientation
+2026-12-14 23:03:57.330318+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:03:57.330817+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:03:57.355509+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:03:57.359864+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:03:57.361286+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:03:57.361546+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   472.27s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:03:57.549584+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:03:57.550039+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:03:57.550122+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   472.44s Checking existence of `StatusBar (First Match)`
+    t =   472.53s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   472.58s Find the StatusBar (Element at index 0)
+2026-12-14 23:03:57.739594+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1894170045852661
+2026-12-14 23:03:57.739706+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:03:57.740858+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0011140108108520508
+    t =   472.63s Find the Application 'com.apple.springboard'
+2026-12-14 23:03:57.777981+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:03:58.036777+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:03:58.378100+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:03:59.552525+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:03:59.557772+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   474.44s Getting device orientation
+2026-12-14 23:03:59.564469+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   474.45s Getting device orientation
+2026-12-14 23:03:59.566732+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 201.0, 326.0
+    t =   474.45s Getting device orientation
+2026-12-14 23:03:59.927449+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.35737407207489014
+2026-12-14 23:04:00.926812+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:01.437706+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:02.555651+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:06.054501+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   480.94s Getting device orientation
+2026-12-14 23:04:06.071060+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   480.96s Getting device orientation
+2026-12-14 23:04:06.073951+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:06.074273+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:06.111379+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:06.115707+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:06.116387+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:06.116461+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   481.00s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:06.197985+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:06.198236+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:06.198303+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   481.08s Checking existence of `StatusBar (First Match)`
+    t =   481.15s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   481.19s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:06.348172+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1498250961303711
+2026-12-14 23:04:06.348267+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:06.349151+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0008640289306640625
+    t =   481.44s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:06.589434+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:06.723971+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:07.060576+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:07.399358+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:04:07.404057+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   482.29s Getting device orientation
+2026-12-14 23:04:07.407073+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   482.29s Getting device orientation
+2026-12-14 23:04:07.409250+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 201.0, 543.0
+    t =   482.29s Getting device orientation
+2026-12-14 23:04:07.747459+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.33589303493499756
+2026-12-14 23:04:08.065318+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:08.483536+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:08.676741+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   483.56s Getting device orientation
+2026-12-14 23:04:08.683329+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   483.57s Getting device orientation
+2026-12-14 23:04:08.686123+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:08.686276+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:08.719453+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:08.722989+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:08.723559+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:08.723647+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   483.61s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:08.819435+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:08.819754+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:08.819842+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   483.72s Checking existence of `StatusBar (First Match)`
+    t =   483.81s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   483.84s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:08.994277+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.17437303066253662
+2026-12-14 23:04:08.994416+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:08.994923+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0004889965057373047
+    t =   483.88s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:09.019604+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:09.144756+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   484.03s Getting device orientation
+2026-12-14 23:04:09.155284+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   484.04s Getting device orientation
+2026-12-14 23:04:09.159818+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:09.160163+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:09.164147+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:09.168126+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:09.168688+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:09.168758+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   484.05s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:09.241827+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:09.242080+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:09.242343+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   484.13s Checking existence of `StatusBar (First Match)`
+    t =   484.22s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   484.25s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:09.427963+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.18555903434753418
+2026-12-14 23:04:09.428619+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:09.430947+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0022809505462646484
+    t =   484.39s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:09.538672+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:09.675642+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   484.56s Getting device orientation
+2026-12-14 23:04:09.683814+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   484.57s Getting device orientation
+2026-12-14 23:04:09.689396+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:09.689652+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:09.714122+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:09.719330+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:09.719933+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:09.720090+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   484.61s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:09.781829+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:09.782044+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:09.782127+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   484.67s Checking existence of `StatusBar (First Match)`
+    t =   484.72s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   484.75s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:09.910611+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.12842202186584473
+2026-12-14 23:04:09.910727+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:09.911296+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005480051040649414
+    t =   484.82s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:09.961139+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:10.024796+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   484.91s Getting device orientation
+2026-12-14 23:04:10.033013+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   484.92s Getting device orientation
+2026-12-14 23:04:10.036551+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:10.036997+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:10.059331+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:10.063804+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:10.064466+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:10.064554+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   484.95s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:10.147991+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:10.148206+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:10.148276+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   485.14s Checking existence of `StatusBar (First Match)`
+    t =   485.22s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   485.25s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:10.404353+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.2560269832611084
+2026-12-14 23:04:10.404463+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:10.404975+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0004999637603759766
+    t =   485.29s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:10.428290+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:10.459493+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   485.35s Getting device orientation
+2026-12-14 23:04:10.467316+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   485.35s Getting device orientation
+2026-12-14 23:04:10.471395+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:10.471795+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:10.486756+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:10.491375+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:10.492489+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:10.492594+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   485.38s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:10.559977+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:10.560290+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:10.560353+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   485.45s Checking existence of `StatusBar (First Match)`
+    t =   485.50s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   485.52s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:10.683600+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.12309503555297852
+2026-12-14 23:04:10.683760+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:10.684677+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0008780956268310547
+    t =   485.57s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:10.707896+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:10.793108+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   485.68s Getting device orientation
+2026-12-14 23:04:10.797937+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   485.68s Getting device orientation
+2026-12-14 23:04:10.800141+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:10.800294+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:10.820907+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:10.823732+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:10.824327+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:10.824408+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   485.71s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:10.879754+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:10.880348+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:10.880464+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   485.83s Checking existence of `StatusBar (First Match)`
+    t =   485.88s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   485.91s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:11.067768+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.18697702884674072
+2026-12-14 23:04:11.067869+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:11.068494+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005960464477539062
+    t =   485.95s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:11.101772+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:11.198335+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   486.08s Getting device orientation
+2026-12-14 23:04:11.203333+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   486.09s Getting device orientation
+2026-12-14 23:04:11.205327+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:11.205444+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:11.234175+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:11.237423+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:11.238108+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:11.238202+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   486.12s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:11.311183+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:11.311474+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:11.311600+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   486.21s Checking existence of `StatusBar (First Match)`
+    t =   486.27s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   486.30s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:11.442099+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.13045907020568848
+2026-12-14 23:04:11.442210+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:11.442723+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.00047600269317626953
+    t =   486.33s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:11.469558+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:11.542108+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   486.43s Getting device orientation
+2026-12-14 23:04:11.547734+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   486.43s Getting device orientation
+2026-12-14 23:04:11.551294+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:11.551476+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:11.655271+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:11.659763+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:11.660954+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:11.661050+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   486.55s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:11.721343+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:11.721920+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:11.722015+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   486.61s Checking existence of `StatusBar (First Match)`
+    t =   486.66s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   486.69s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:11.834841+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.11277198791503906
+2026-12-14 23:04:11.835130+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:11.835760+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0006049871444702148
+    t =   486.73s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:11.872100+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:11.894948+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   486.78s Getting device orientation
+2026-12-14 23:04:11.900015+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   486.79s Getting device orientation
+2026-12-14 23:04:11.902844+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:11.903004+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:11.905562+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:11.909616+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:11.933551+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:11.933636+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   486.82s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:11.988693+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:11.988898+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:11.988985+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   486.87s Checking existence of `StatusBar (First Match)`
+    t =   486.94s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   486.97s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:12.140789+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.15175104141235352
+2026-12-14 23:04:12.140936+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:12.142222+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0012229681015014648
+    t =   487.13s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:12.274519+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:12.406041+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   487.29s Getting device orientation
+2026-12-14 23:04:12.416356+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   487.30s Getting device orientation
+2026-12-14 23:04:12.421081+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:12.421455+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:12.450901+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:12.456454+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:12.458168+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:12.458310+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   487.34s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:12.538076+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:12.538461+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:12.538580+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   487.45s Checking existence of `StatusBar (First Match)`
+    t =   487.49s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   487.52s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:12.683794+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.14511394500732422
+2026-12-14 23:04:12.683997+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:12.685527+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0014700889587402344
+    t =   487.57s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:12.711270+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:12.942211+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   487.83s Getting device orientation
+2026-12-14 23:04:12.950523+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   487.84s Getting device orientation
+2026-12-14 23:04:12.953026+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:12.953264+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:13.042045+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:13.047683+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:13.048771+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:13.048878+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   487.93s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:13.114896+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:13.115208+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:13.115291+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   488.10s Checking existence of `StatusBar (First Match)`
+    t =   488.14s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   488.16s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:13.311104+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.19574201107025146
+2026-12-14 23:04:13.311230+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:13.311812+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005669593811035156
+    t =   488.20s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:13.335369+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:13.515482+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   488.40s Getting device orientation
+2026-12-14 23:04:13.521083+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   488.41s Getting device orientation
+2026-12-14 23:04:13.523663+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:13.523836+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:13.616473+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:13.619642+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:13.620261+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:13.620327+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   488.51s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:13.692995+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:13.693495+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:13.693557+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   488.58s Checking existence of `StatusBar (First Match)`
+    t =   488.63s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   488.66s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:13.820115+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.12650704383850098
+2026-12-14 23:04:13.820252+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:13.821060+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.000780940055847168
+    t =   488.71s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:13.848189+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:13.867527+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   488.75s Getting device orientation
+2026-12-14 23:04:13.875460+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   488.76s Getting device orientation
+2026-12-14 23:04:13.879545+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:13.880188+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:13.904688+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:13.909510+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:13.910646+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:13.910757+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   488.84s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:14.055540+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:14.055841+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:14.056006+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   488.94s Checking existence of `StatusBar (First Match)`
+    t =   489.01s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   489.03s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:14.183753+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.12769007682800293
+2026-12-14 23:04:14.183901+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:14.216809+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.03284299373626709
+    t =   489.10s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:14.253359+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:14.377561+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   489.26s Getting device orientation
+2026-12-14 23:04:14.383299+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   489.27s Getting device orientation
+2026-12-14 23:04:14.385895+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:14.386078+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:14.402954+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:14.406208+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:14.406775+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:14.406865+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   489.29s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:14.466343+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:14.466718+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:14.466846+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   489.35s Checking existence of `StatusBar (First Match)`
+    t =   489.40s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   489.42s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:14.575156+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.10825991630554199
+2026-12-14 23:04:14.575243+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:14.576160+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0008970499038696289
+    t =   489.47s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:14.611121+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:14.688961+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   489.58s Getting device orientation
+2026-12-14 23:04:14.698562+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   489.59s Getting device orientation
+2026-12-14 23:04:14.705000+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:14.705408+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:14.734020+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:14.737958+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:14.738699+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:14.738757+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   489.62s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:14.803814+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:14.804241+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:14.804382+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   489.70s Checking existence of `StatusBar (First Match)`
+    t =   489.78s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   489.81s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:14.959826+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1553359031677246
+2026-12-14 23:04:14.959966+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:14.960512+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005210638046264648
+    t =   489.85s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:14.989619+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:15.115424+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   490.00s Getting device orientation
+2026-12-14 23:04:15.121443+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   490.01s Getting device orientation
+2026-12-14 23:04:15.124440+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:15.124658+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:15.151522+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:15.155551+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:15.156275+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:15.156473+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   490.04s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:15.223469+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:15.223685+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:15.223739+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   490.11s Checking existence of `StatusBar (First Match)`
+    t =   490.16s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   490.20s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:15.348831+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1249849796295166
+2026-12-14 23:04:15.348989+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:15.350354+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.001271963119506836
+    t =   490.24s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:15.375511+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:15.757393+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   490.64s Getting device orientation
+2026-12-14 23:04:15.762765+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   490.65s Getting device orientation
+2026-12-14 23:04:15.765453+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:15.765775+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:15.799762+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:15.805754+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:15.806397+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:15.806535+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   490.73s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:15.914122+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:15.915198+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:15.915418+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   490.80s Checking existence of `StatusBar (First Match)`
+    t =   490.87s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   490.90s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:16.063837+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.14836597442626953
+2026-12-14 23:04:16.063943+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:16.219810+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.15580904483795166
+    t =   491.11s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:16.250126+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:16.436289+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   491.32s Getting device orientation
+2026-12-14 23:04:16.442817+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   491.33s Getting device orientation
+2026-12-14 23:04:16.446532+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:16.446680+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:16.469608+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:16.472586+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:16.473142+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:16.473211+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   491.36s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:16.536391+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:16.536583+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:16.536649+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   491.42s Checking existence of `StatusBar (First Match)`
+    t =   491.49s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   491.52s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:16.687615+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.15084302425384521
+2026-12-14 23:04:16.687870+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:16.689471+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0014859437942504883
+    t =   491.58s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:16.718039+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:16.778927+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   491.67s Getting device orientation
+2026-12-14 23:04:16.787950+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   491.67s Getting device orientation
+2026-12-14 23:04:16.790904+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:16.791063+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:16.797930+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:16.807707+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:16.808666+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:16.809123+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   491.69s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:16.875116+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:16.875464+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:16.875651+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   491.76s Checking existence of `StatusBar (First Match)`
+    t =   491.81s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   491.84s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:16.992978+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.11726999282836914
+2026-12-14 23:04:16.993217+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:16.993844+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0006059408187866211
+    t =   491.88s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:17.024223+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:17.124384+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   492.01s Getting device orientation
+2026-12-14 23:04:17.133264+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   492.02s Getting device orientation
+2026-12-14 23:04:17.136656+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:17.137015+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:17.263511+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:17.268278+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:17.269064+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:17.269302+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   492.15s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:17.348822+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:17.349013+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:17.349065+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   492.23s Checking existence of `StatusBar (First Match)`
+    t =   492.30s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   492.34s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:17.511742+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.16262507438659668
+2026-12-14 23:04:17.511871+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:17.512416+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005319118499755859
+    t =   492.42s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:17.561932+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:17.620262+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   492.51s Getting device orientation
+2026-12-14 23:04:17.632801+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   492.52s Getting device orientation
+2026-12-14 23:04:17.636996+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:17.637134+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:17.678268+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:17.684769+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:17.716789+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:17.716886+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   492.60s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:17.779421+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:17.779895+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:17.780026+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   492.67s Checking existence of `StatusBar (First Match)`
+    t =   492.72s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   492.76s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:17.924523+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.14438199996948242
+2026-12-14 23:04:17.924732+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:17.925373+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0006020069122314453
+    t =   492.81s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:17.957644+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:18.034712+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   492.92s Getting device orientation
+2026-12-14 23:04:18.042753+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   492.93s Getting device orientation
+2026-12-14 23:04:18.046524+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:18.046806+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:18.107608+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:18.110792+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:18.111404+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:18.111481+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   493.00s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:18.173658+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:18.173852+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:18.173910+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   493.06s Checking existence of `StatusBar (First Match)`
+    t =   493.14s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   493.17s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:18.327208+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.15324091911315918
+2026-12-14 23:04:18.327361+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:18.327909+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005240440368652344
+    t =   493.21s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:18.359520+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:18.431340+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   493.32s Getting device orientation
+2026-12-14 23:04:18.437069+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   493.33s Getting device orientation
+2026-12-14 23:04:18.444010+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:18.444167+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:18.489789+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:18.494841+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:18.495423+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:18.495664+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   493.38s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:18.836735+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:18.838305+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:18.839867+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   493.73s Checking existence of `StatusBar (First Match)`
+    t =   493.92s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   493.98s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:19.165421+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.32550501823425293
+2026-12-14 23:04:19.165563+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:19.167526+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0018979310989379883
+    t =   494.08s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:19.246551+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:19.623041+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   494.51s Getting device orientation
+2026-12-14 23:04:19.629313+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   494.52s Getting device orientation
+2026-12-14 23:04:19.631687+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:19.631975+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:19.638741+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:19.641943+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:19.642691+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:19.642774+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   494.53s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:19.794807+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:19.796150+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:19.796856+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   494.68s Checking existence of `StatusBar (First Match)`
+    t =   494.73s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   494.76s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:19.935253+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.13837409019470215
+2026-12-14 23:04:19.935479+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:19.936020+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005331039428710938
+    t =   494.82s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:19.963897+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:20.036103+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   494.92s Getting device orientation
+2026-12-14 23:04:20.040572+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   494.93s Getting device orientation
+2026-12-14 23:04:20.042769+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:20.042906+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:20.153483+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:20.156663+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:20.157222+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:20.157296+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   495.04s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:20.274138+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:20.274377+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:20.274463+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   495.16s Checking existence of `StatusBar (First Match)`
+    t =   495.21s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   495.24s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:20.388294+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1137850284576416
+2026-12-14 23:04:20.388527+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:20.389449+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0009149312973022461
+    t =   495.27s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:20.411823+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:20.476763+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:20.744153+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   495.63s Getting device orientation
+2026-12-14 23:04:20.752345+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   495.64s Getting device orientation
+2026-12-14 23:04:20.756446+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:20.756648+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:20.798781+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   495.68s Getting device orientation
+2026-12-14 23:04:20.806852+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   495.69s Getting device orientation
+2026-12-14 23:04:20.812260+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:20.812597+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:20.855966+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:20.862417+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:20.863514+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:20.863996+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   495.75s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:21.020373+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:21.021536+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:21.022270+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   495.91s Checking existence of `StatusBar (First Match)`
+    t =   496.00s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   496.07s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:21.230251+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.2078700065612793
+2026-12-14 23:04:21.230436+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:21.231045+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005700588226318359
+    t =   496.12s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:21.264457+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:21.867879+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   496.75s Getting device orientation
+2026-12-14 23:04:21.873226+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   496.76s Getting device orientation
+2026-12-14 23:04:21.875480+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:21.875622+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:21.963549+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   496.85s Getting device orientation
+2026-12-14 23:04:21.968109+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   496.85s Getting device orientation
+2026-12-14 23:04:21.970338+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:21.970451+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:22.004910+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   496.89s Getting device orientation
+2026-12-14 23:04:22.009708+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   496.90s Getting device orientation
+2026-12-14 23:04:22.011776+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:22.011889+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:22.042722+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:22.554894+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /swipeV2
+2026-12-14 23:04:22.570060+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   497.46s Getting device orientation
+2026-12-14 23:04:22.577959+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   497.46s Getting device orientation
+    t =   497.47s Getting device orientation
+2026-12-14 23:04:22.599081+0000 maestro-driver-iosUITests-Runner[25356:322510] [SwipeRouteHandlerV2] Swipe (v2) from (201.0, 437.0) to (201.0, 87.0) with 0.601 duration
+2026-12-14 23:04:22.607593+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   497.50s Swipe (v2) from (201.0, 437.0) to (201.0, 87.0) with 0.601 duration
+2026-12-14 23:04:22.613593+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+    t =   497.50s     Find the Any (First Match)
+    t =   497.50s Application is configured to skip UI interruption handling
+    t =   497.51s     Synthesize event
+    t =   497.51s         Getting device orientation
+2026-12-14 23:04:23.602975+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+2026-12-14 23:04:23.674433+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:24.292311+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:24.665105+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:24.996004+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   499.88s Getting device orientation
+2026-12-14 23:04:25.004719+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   499.89s Getting device orientation
+2026-12-14 23:04:25.007841+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:25.008038+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:25.013330+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:25.017479+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:25.018176+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:25.018263+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   499.90s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:25.159118+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:25.159425+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:25.159526+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   500.04s Checking existence of `StatusBar (First Match)`
+    t =   500.11s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   500.13s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:25.284250+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.12467396259307861
+2026-12-14 23:04:25.284374+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:25.284906+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005159378051757812
+    t =   500.17s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:25.306167+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:25.434477+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   500.32s Getting device orientation
+2026-12-14 23:04:25.441293+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   500.33s Getting device orientation
+2026-12-14 23:04:25.444198+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:25.444356+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:25.487723+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:25.491696+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:25.492318+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:25.492401+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   500.38s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:25.618148+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:25.619397+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:25.619644+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   500.51s Checking existence of `StatusBar (First Match)`
+    t =   500.59s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   500.62s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:25.793924+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.17421698570251465
+2026-12-14 23:04:25.794077+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:25.795231+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0010960102081298828
+    t =   500.68s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:25.838241+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:25.933977+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:26.338169+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   501.22s Getting device orientation
+2026-12-14 23:04:26.343807+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   501.23s Getting device orientation
+2026-12-14 23:04:26.346798+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:26.347027+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:26.401178+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:26.407965+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:26.408613+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:26.408725+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   501.35s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:26.597295+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:26.598400+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:26.599113+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   501.49s Checking existence of `StatusBar (First Match)`
+    t =   501.56s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   501.60s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:26.768122+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.16895198822021484
+2026-12-14 23:04:26.768781+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:26.770381+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0014889240264892578
+    t =   501.66s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:26.803057+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:27.278904+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   502.16s Getting device orientation
+2026-12-14 23:04:27.293502+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   502.18s Getting device orientation
+2026-12-14 23:04:27.297274+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:27.297611+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:27.325415+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:27.333357+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:27.334557+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:27.334771+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   502.22s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:27.508921+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:27.509192+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:27.509290+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   502.39s Checking existence of `StatusBar (First Match)`
+    t =   502.49s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   502.53s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:27.686065+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.17671895027160645
+2026-12-14 23:04:27.686469+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:27.687546+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0010379552841186523
+    t =   502.57s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:27.718368+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:27.902817+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:28.519016+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:04:28.525317+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   503.41s Getting device orientation
+2026-12-14 23:04:28.528063+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   503.41s Getting device orientation
+2026-12-14 23:04:28.531823+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 85.0, 340.0
+    t =   503.42s Getting device orientation
+2026-12-14 23:04:28.880899+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.34636998176574707
+2026-12-14 23:04:28.899333+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:29.316414+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   504.20s Getting device orientation
+2026-12-14 23:04:29.324066+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   504.21s Getting device orientation
+2026-12-14 23:04:29.326550+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:29.326722+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:29.330599+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:29.335906+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:29.336523+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:29.336601+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   504.22s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:29.515021+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:29.515460+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:29.515529+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   504.40s Checking existence of `StatusBar (First Match)`
+    t =   504.48s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   504.52s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:29.692153+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.17647099494934082
+2026-12-14 23:04:29.692464+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:29.693985+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0014810562133789062
+    t =   504.58s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:29.728028+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:29.848882+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   504.73s Getting device orientation
+2026-12-14 23:04:29.861539+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   504.75s Getting device orientation
+2026-12-14 23:04:29.866327+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:29.866659+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:29.894153+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:29.901068+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:29.903145+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:29.903297+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   504.79s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:30.076133+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:30.076448+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:30.076604+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   504.96s Checking existence of `StatusBar (First Match)`
+    t =   505.02s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   505.05s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:30.214948+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.13822400569915771
+2026-12-14 23:04:30.215149+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:30.217922+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.002670884132385254
+    t =   505.10s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:30.255735+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:30.580540+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:30.993272+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:31.333160+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:04:31.337314+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   506.22s Getting device orientation
+2026-12-14 23:04:31.340390+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   506.23s Getting device orientation
+2026-12-14 23:04:31.342824+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 287.0, 822.0
+    t =   506.23s Getting device orientation
+2026-12-14 23:04:31.689134+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.34316396713256836
+2026-12-14 23:04:32.046833+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:32.662216+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:33.297280+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:33.973115+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   508.86s Getting device orientation
+2026-12-14 23:04:33.985798+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   508.87s Getting device orientation
+2026-12-14 23:04:33.990230+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:33.990440+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:34.040760+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   508.93s Getting device orientation
+2026-12-14 23:04:34.047167+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   508.93s Getting device orientation
+2026-12-14 23:04:34.049506+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:34.049670+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:34.077731+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:34.080983+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:34.081790+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:34.081862+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   508.97s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:34.413358+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:34.413720+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:34.413836+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   509.30s Checking existence of `StatusBar (First Match)`
+    t =   509.36s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   509.40s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:34.556031+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.142145037651062
+2026-12-14 23:04:34.556130+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:34.556703+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005589723587036133
+    t =   509.44s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:34.580573+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:34.696707+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   509.58s Getting device orientation
+2026-12-14 23:04:34.702011+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   509.59s Getting device orientation
+2026-12-14 23:04:34.704035+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:34.704175+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:34.787258+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   509.67s Getting device orientation
+2026-12-14 23:04:34.795299+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   509.68s Getting device orientation
+2026-12-14 23:04:34.797971+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:34.798332+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:34.816451+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:34.819424+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:34.819918+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:34.820001+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   509.71s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:35.091054+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:35.091362+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:35.091416+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   509.98s Checking existence of `StatusBar (First Match)`
+    t =   510.05s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   510.09s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:35.253700+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1621720790863037
+2026-12-14 23:04:35.253860+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:35.254547+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0006699562072753906
+    t =   510.14s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:35.282795+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:35.374356+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   510.26s Getting device orientation
+2026-12-14 23:04:35.379113+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   510.26s Getting device orientation
+2026-12-14 23:04:35.381183+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:35.381300+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:35.384406+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:35.387114+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:35.387774+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:35.387869+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   510.27s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:35.654290+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:35.654670+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:35.654742+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   510.54s Checking existence of `StatusBar (First Match)`
+    t =   510.58s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   510.60s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:35.751769+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.09692692756652832
+2026-12-14 23:04:35.751859+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:35.752408+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005359649658203125
+    t =   510.67s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:35.809579+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:35.903939+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   510.79s Getting device orientation
+2026-12-14 23:04:35.908811+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   510.79s Getting device orientation
+2026-12-14 23:04:35.910830+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:35.910936+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:35.943435+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   510.83s Getting device orientation
+2026-12-14 23:04:35.950047+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   510.84s Getting device orientation
+2026-12-14 23:04:35.953725+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:35.953956+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:35.976270+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   510.86s Getting device orientation
+2026-12-14 23:04:35.981686+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   510.87s Getting device orientation
+2026-12-14 23:04:35.985658+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:35.985818+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:36.019315+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:36.309950+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /swipeV2
+2026-12-14 23:04:36.313492+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   511.20s Getting device orientation
+2026-12-14 23:04:36.315979+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   511.20s Getting device orientation
+    t =   511.20s Getting device orientation
+2026-12-14 23:04:36.320637+0000 maestro-driver-iosUITests-Runner[25356:322510] [SwipeRouteHandlerV2] Swipe (v2) from (201.0, 437.0) to (201.0, 87.0) with 0.601 duration
+2026-12-14 23:04:36.323188+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   511.21s Swipe (v2) from (201.0, 437.0) to (201.0, 87.0) with 0.601 duration
+2026-12-14 23:04:36.323975+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+    t =   511.21s     Find the Any (First Match)
+    t =   511.21s Application is configured to skip UI interruption handling
+    t =   511.21s     Synthesize event
+    t =   511.22s         Getting device orientation
+2026-12-14 23:04:37.269523+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+2026-12-14 23:04:37.454806+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:37.936669+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:38.391928+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:38.794904+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:39.198440+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:39.516492+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   514.40s Getting device orientation
+2026-12-14 23:04:39.523555+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   514.41s Getting device orientation
+2026-12-14 23:04:39.526792+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:39.527152+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:39.561841+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:39.566774+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:39.567557+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:39.567679+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   514.45s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:39.825609+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:39.826040+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:39.826167+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   514.71s Checking existence of `StatusBar (First Match)`
+    t =   514.79s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   514.83s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:39.986210+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.15999388694763184
+2026-12-14 23:04:39.986307+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:39.986840+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005180835723876953
+    t =   514.87s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:40.014417+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:40.139498+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   515.03s Getting device orientation
+2026-12-14 23:04:40.147823+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   515.03s Getting device orientation
+2026-12-14 23:04:40.152106+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:40.152356+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:40.191238+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   515.08s Getting device orientation
+2026-12-14 23:04:40.200313+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   515.09s Getting device orientation
+2026-12-14 23:04:40.204136+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:40.204481+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:40.230053+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   515.12s Getting device orientation
+2026-12-14 23:04:40.236929+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   515.12s Getting device orientation
+2026-12-14 23:04:40.239696+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:40.240019+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:40.242762+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:40.610638+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /swipeV2
+2026-12-14 23:04:40.613451+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   515.50s Getting device orientation
+2026-12-14 23:04:40.615982+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   515.50s Getting device orientation
+    t =   515.50s Getting device orientation
+2026-12-14 23:04:40.621027+0000 maestro-driver-iosUITests-Runner[25356:322510] [SwipeRouteHandlerV2] Swipe (v2) from (201.0, 437.0) to (201.0, 87.0) with 0.601 duration
+2026-12-14 23:04:40.625396+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   515.51s Swipe (v2) from (201.0, 437.0) to (201.0, 87.0) with 0.601 duration
+2026-12-14 23:04:40.626106+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+    t =   515.51s     Find the Any (First Match)
+    t =   515.51s Application is configured to skip UI interruption handling
+    t =   515.52s     Synthesize event
+    t =   515.52s         Getting device orientation
+2026-12-14 23:04:41.573337+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+2026-12-14 23:04:41.619005+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:41.948907+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:42.516705+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:42.890354+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:43.206129+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:43.505034+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   518.39s Getting device orientation
+2026-12-14 23:04:43.509707+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   518.40s Getting device orientation
+2026-12-14 23:04:43.512185+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:43.512400+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:43.538826+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:43.542382+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:43.542996+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:43.543194+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   518.43s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:43.784434+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:43.784761+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:43.784835+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   518.67s Checking existence of `StatusBar (First Match)`
+    t =   518.72s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   518.74s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:43.889553+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.10466992855072021
+2026-12-14 23:04:43.889676+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:43.890176+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0004830360412597656
+    t =   518.78s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:43.912643+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:44.075054+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   518.96s Getting device orientation
+2026-12-14 23:04:44.079941+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   518.97s Getting device orientation
+2026-12-14 23:04:44.082235+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:44.082364+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:44.085328+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:44.088173+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:44.088705+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:44.088780+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   518.97s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:44.313553+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:44.313926+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:44.314080+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   519.20s Checking existence of `StatusBar (First Match)`
+    t =   519.25s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   519.27s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:44.422395+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.10826003551483154
+2026-12-14 23:04:44.422544+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:44.423110+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005480051040649414
+    t =   519.31s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:44.450576+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:44.520583+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:44.823845+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   519.71s Getting device orientation
+2026-12-14 23:04:44.829785+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   519.72s Getting device orientation
+2026-12-14 23:04:44.832050+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:44.832175+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:44.852816+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:44.856141+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:44.856867+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:44.856968+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   519.74s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:45.072125+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:45.072690+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:45.072809+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   519.96s Checking existence of `StatusBar (First Match)`
+    t =   520.00s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   520.03s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:45.194283+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.12141692638397217
+2026-12-14 23:04:45.194412+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:45.194931+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0004999637603759766
+    t =   520.09s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:45.239467+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:45.560431+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   520.45s Getting device orientation
+2026-12-14 23:04:45.567157+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   520.45s Getting device orientation
+2026-12-14 23:04:45.569883+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:45.570031+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:45.593723+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:45.597544+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:45.598262+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:45.598345+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   520.48s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:45.859778+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:45.860176+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:45.860280+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   520.75s Checking existence of `StatusBar (First Match)`
+    t =   520.79s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   520.83s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:45.975512+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.11518692970275879
+2026-12-14 23:04:45.975675+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:45.976266+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0005730390548706055
+    t =   520.86s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:45.999278+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:46.019282+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: GET /screenshot
+2026-12-14 23:04:46.430686+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /touch
+2026-12-14 23:04:46.436054+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   521.32s Getting device orientation
+2026-12-14 23:04:46.441767+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   521.33s Getting device orientation
+2026-12-14 23:04:46.445806+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping 201.0, 245.0
+    t =   521.33s Getting device orientation
+2026-12-14 23:04:46.784431+0000 maestro-driver-iosUITests-Runner[25356:322510] Tapping took 0.3349759578704834
+2026-12-14 23:04:46.824899+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:47.136601+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   522.02s Getting device orientation
+2026-12-14 23:04:47.143841+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   522.03s Getting device orientation
+2026-12-14 23:04:47.146894+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:47.147080+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:47.152445+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   522.04s Getting device orientation
+2026-12-14 23:04:47.160126+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   522.05s Getting device orientation
+2026-12-14 23:04:47.164420+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:47.164838+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:47.187904+0000 maestro-driver-iosUITests-Runner[25356:323712] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:47.191361+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:47.191882+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:47.191989+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   522.08s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:47.411577+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:47.411987+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:47.412145+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   522.30s Checking existence of `StatusBar (First Match)`
+    t =   522.34s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   522.36s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:47.506244+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.09405303001403809
+2026-12-14 23:04:47.506363+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:47.506850+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.00045502185821533203
+    t =   522.39s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:47.527262+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:47.888729+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   522.77s Getting device orientation
+2026-12-14 23:04:47.897361+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   522.78s Getting device orientation
+2026-12-14 23:04:47.901389+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:47.901602+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:47.903944+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /viewHierarchy
+2026-12-14 23:04:47.907416+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+2026-12-14 23:04:47.908045+0000 maestro-driver-iosUITests-Runner[25356:322510] [Start] View hierarchy snapshot for Application 'com.napchime.app.acc'
+2026-12-14 23:04:47.908221+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Starting getHierarchyWithFallback for element.
+    t =   522.79s Find the Application 'com.napchime.app.acc'
+2026-12-14 23:04:48.184935+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Successfully retrieved element hierarchy.
+2026-12-14 23:04:48.185329+0000 maestro-driver-iosUITests-Runner[25356:322510] Foreground app is not springboard skipping auto tapping on permissions
+2026-12-14 23:04:48.185416+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch status bar hierarchy - start
+    t =   523.07s Checking existence of `StatusBar (First Match)`
+    t =   523.13s Get all elements bound by index for: Descendants matching type StatusBar
+    t =   523.16s Find the StatusBar (Element at index 0)
+2026-12-14 23:04:48.329148+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch status bar hierarchy - duration 0.1436229944229126
+2026-12-14 23:04:48.329319+0000 maestro-driver-iosUITests-Runner[25356:322510] [ViewHierarchyHandler] Fetch Safari WebView hierarchy - start
+2026-12-14 23:04:48.330322+0000 maestro-driver-iosUITests-Runner[25356:322510] Fetch Safari WebView hierarchy - duration 0.0009579658508300781
+    t =   523.22s Find the Application 'com.apple.springboard'
+2026-12-14 23:04:48.358899+0000 maestro-driver-iosUITests-Runner[25356:322510] [Done] View hierarchy snapshot for Application 'com.napchime.app.acc' 
+2026-12-14 23:04:48.465168+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   523.35s Getting device orientation
+2026-12-14 23:04:48.469866+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   523.36s Getting device orientation
+2026-12-14 23:04:48.472406+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:48.472555+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:48.503376+0000 maestro-driver-iosUITests-Runner[25356:324039] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   523.39s Getting device orientation
+2026-12-14 23:04:48.508720+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   523.39s Getting device orientation
+2026-12-14 23:04:48.511091+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:48.511231+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:48.542713+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =   523.43s Getting device orientation
+2026-12-14 23:04:48.549116+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   523.44s Getting device orientation
+2026-12-14 23:04:48.553826+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+2026-12-14 23:04:48.554010+0000 maestro-driver-iosUITests-Runner[25356:322510] Device orientation is 1
+2026-12-14 23:04:48.579835+0000 maestro-driver-iosUITests-Runner[25356:336530] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:48.906630+0000 maestro-driver-iosUITests-Runner[25356:324238] [FlyingFox] <127.0.0.1> request: POST /swipeV2
+2026-12-14 23:04:48.909674+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   523.80s Getting device orientation
+2026-12-14 23:04:48.912583+0000 maestro-driver-iosUITests-Runner[25356:322510] Returning cached screen size
+    t =   523.80s Getting device orientation
+    t =   523.80s Getting device orientation
+2026-12-14 23:04:48.917943+0000 maestro-driver-iosUITests-Runner[25356:322510] [SwipeRouteHandlerV2] Swipe (v2) from (201.0, 437.0) to (201.0, 786.0) with 0.601 duration
+2026-12-14 23:04:48.921649+0000 maestro-driver-iosUITests-Runner[25356:322510] Detected running apps: ["com.napchime.app.acc"]
+    t =   523.81s Swipe (v2) from (201.0, 437.0) to (201.0, 786.0) with 0.601 duration
+2026-12-14 23:04:48.922600+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+    t =   523.81s     Find the Any (First Match)
+    t =   523.81s Application is configured to skip UI interruption handling
+    t =   523.81s     Synthesize event
+    t =   523.82s         Getting device orientation
+2026-12-14 23:04:49.882940+0000 maestro-driver-iosUITests-Runner[25356:322510] Quiescence checks are disabled for com.napchime.app.acc application. Making it to believe it is idling
+2026-12-14 23:04:49.943837+0000 maestro-driver-iosUITests-Runner[25356:324237] [FlyingFox] <127.0.0.1> request: GET /isScreenStatic
+2026-12-14 23:04:50.500121+0000 maestro-driver-iosUITests-Runner[25356:322924] [FlyingFox] <127.0.0.1> close connection
+2026-12-14 23:05:36.663305+0000 maestro-driver-iosUITests-Runner[32428:342619] [Default] Running tests...
+2026-12-14 23:05:37.293782+0000 maestro-driver-iosUITests-Runner[32428:342619] snapshotKeyHonorModalViews configured to value: (null)
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-14 23:05:56.998.
+Test Suite 'maestro-driver-iosUITests.xctest' started at 2026-12-14 23:05:57.013.
+Test Suite 'maestro_driver_iosUITests' started at 2026-12-14 23:05:57.013.
+    t =      nans Suite Set Up
+    t =      nans Suite Tear Down
+Test Suite 'maestro_driver_iosUITests' passed at 2026-12-14 23:05:57.019.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.006) seconds
+Test Suite 'maestro-driver-iosUITests.xctest' passed at 2026-12-14 23:05:57.025.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.012) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 23:05:57.025.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.028) seconds
+
+Test session results, code coverage, and logs:
+	/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/maestro_xctestrunner_xcodebuild_output14791678556472426043/Logs/Test/Test-maestro-driver-ios-2026.12.14_22-55-31-+0000.xcresult
+
+Testing started
