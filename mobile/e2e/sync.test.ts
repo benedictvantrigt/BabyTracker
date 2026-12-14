@@ -90,11 +90,20 @@ describe('partner sync', () => {
     assert.deepEqual(aEntries.map((e) => e.kind).sort(), ['diaper', 'feeding', 'sleep']);
     assert.equal(aEntries.find((e) => e.id === sleep.id)?.end, null);
 
-    // A stops the sleep B started; B sees it stopped.
+    // A stops the sleep B started; B sees it stopped. (Stopped a minute in: a sleep stopped
+    // within 30 seconds is discarded, #89.)
     a.advance(1000);
-    assert.equal(await a.repo.stopEntry(sleep.id), true);
+    assert.equal(await a.repo.stopEntry(sleep.id, sleep.start + 60_000), 'stopped');
     await syncAll(a, b);
     assert.notEqual((await b.repo.getEntry(sleep.id))?.end, null);
+
+    // A sleep started and stopped at once is discarded, and B sees it gone (#89).
+    const misTap = await b.repo.startTimer(child.id, 'sleep', { nap: true });
+    await syncAll(b, a);
+    assert.equal(await a.repo.stopEntry(misTap.id), 'discarded');
+    await syncAll(a, b);
+    assert.notEqual((await b.repo.getEntry(misTap.id))?.deletedAt, null);
+    assert.equal((await entriesOf(b)).some((e) => e.id === misTap.id), false);
 
     // Deletes propagate.
     const feed = aEntries.find((e) => e.kind === 'feeding')!;

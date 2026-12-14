@@ -48,11 +48,30 @@ name: Sleep timer, and leaves reminders scheduled for the alarm check
 - assertVisible: 'Asleep since .*'
 - assertVisible: '(Edit )?(Micky is asleep|Nap|Night sleep)'
 - takeScreenshot: 06-sleeping
+# A sleep stopped within 30 seconds is not kept (#89): let this one run past that. Maestro has
+# no plain wait, so this waits for a text that never shows and carries on.
+- extendedWaitUntil:
+    visible: 'This text never shows'
+    timeout: 32000
+  optional: true
 - runFlow: subflows/tap-stop.yaml
+- assertVisible: 'Awake .* \(since .*\)'
+# Start and stop again at once: discarded, and "Awake since" stays on the sleep above.
+- extendedWaitUntil:
+    notVisible: 'UNDO'
+    timeout: 10000
+- runFlow:
+    file: subflows/tap-today.yaml
+    env:
+      LABEL: 'Start sleep'
+- runFlow: subflows/today-top.yaml
+- runFlow: subflows/tap-stop.yaml
+- assertVisible: 'Too short, not saved'
+- assertNotVisible: 'UNDO'
 - assertVisible: 'Awake .* \(since .*\)'
 # Leave a feed running: its ongoing notification is checked after the flows.
 - extendedWaitUntil:
-    notVisible: 'UNDO'
+    notVisible: 'Too short, not saved'
     timeout: 10000
 - runFlow:
     file: subflows/tap-today.yaml
