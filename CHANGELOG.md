@@ -22,6 +22,14 @@ before 1.0.0 a minor version marks a phase of the plan.
   The sleep is deleted, and the delete syncs to the partner's phone. "Awake since" goes back to
   the previous wake-up. The app shows "Too short, not saved" in place of the "Sleep started"
   UNDO. A second tap on the widget or the lock screen right after it does not start a new sleep.
+- The lock-screen awake timer now also starts in the morning without the app being opened
+  (#108): at the day start, on a phone that tracks day sleep only and is on duty that day, it
+  counts from the day start to the first nap (or the end of the awake window). Android posts
+  it by an alarm, which is set again after a restart. On iPhone the relay starts it by
+  push-to-start (iOS 17.2+, with partner sync on). What the relay sees leaves out the baby's
+  name: "Awake since 07:00 · Nap 1 of 3 at 09:15". The app puts in the full timer once it runs.
+  Each phone sets the next three day starts, so a day without opening the app still gets one.
+  Relay: new route `PUT /mornings`, and the alarm starts the morning timers that are due.
 - Relay: caps the number of partner-sync families (400 on production, 2000 on acceptance;
   `MAX_FAMILIES`), to stay inside the Cloudflare free plan. Past the cap, a phone that starts
   sharing sees "Partner sync is full for now"; families that exist keep working, and a

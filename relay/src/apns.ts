@@ -177,10 +177,32 @@ export function liveStartProps(s: LiveStart): Record<string, string | number> {
  * Starts the timer's Live Activity on iPhones by their push-to-start tokens (#98, iOS 17.2+).
  * https://developer.apple.com/documentation/activitykit/starting-and-updating-live-activities-with-activitykit-push-notifications
  */
-export async function sendLiveStarts(
+export function sendLiveStarts(env: ApnsEnv, tokens: string[], s: LiveStart): Promise<SendResult[]> {
+  return sendActivityStarts(env, tokens, {
+    props: JSON.stringify(liveStartProps(s)),
+    alert: s.kind === 'sleep' ? 'Sleep timer started' : 'Feeding timer started',
+    expiresAt: Date.now() + 5 * 60_000,
+  });
+}
+
+/** A Live Activity to start by push: its TimerActivity props, as JSON, and the alert line. */
+export interface ActivityStart {
+  props: string;
+  alert: string;
+  /** Once the activity is out of date (ms since the epoch); iOS then marks it stale. */
+  staleAt?: number;
+  /** Until when APNs keeps trying to deliver it (ms since the epoch). */
+  expiresAt: number;
+}
+
+/**
+ * Starts a TimerActivity Live Activity on iPhones by their push-to-start tokens. Apple requires
+ * an alert with a start; it has no sound, so it only lights the screen.
+ */
+export async function sendActivityStarts(
   env: ApnsEnv,
   tokens: string[],
-  s: LiveStart,
+  start: ActivityStart,
 ): Promise<SendResult[]> {
   if (!apnsConfigured(env) || tokens.length === 0) return tokens.map(() => 'failed');
   const now = Date.now();
@@ -199,11 +221,9 @@ export async function sendLiveStarts(
       // expo-widgets' LiveActivityAttributes and its ContentState { name, props }.
       'attributes-type': 'LiveActivityAttributes',
       attributes: {},
-      'content-state': { name: 'TimerActivity', props: JSON.stringify(liveStartProps(s)) },
-      alert: {
-        title: 'Napchime',
-        body: s.kind === 'sleep' ? 'Sleep timer started' : 'Feeding timer started',
-      },
+      'content-state': { name: 'TimerActivity', props: start.props },
+      ...(start.staleAt !== undefined && { 'stale-date': Math.floor(start.staleAt / 1000) }),
+      alert: { title: 'Napchime', body: start.alert },
     },
   });
   return Promise.all(
@@ -216,7 +236,7 @@ export async function sendLiveStarts(
           'apns-topic': topic,
           'apns-push-type': 'liveactivity',
           'apns-priority': '10',
-          'apns-expiration': String(Math.floor(now / 1000) + 5 * 60),
+          'apns-expiration': String(Math.floor(start.expiresAt / 1000)),
           'content-type': 'application/json',
         },
         body,

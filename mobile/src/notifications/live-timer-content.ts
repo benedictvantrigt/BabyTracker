@@ -1,5 +1,6 @@
 import { KIND_LABEL, entryTitle } from '@/domain/entries';
-import { MORNING_SLACK, lastWake } from '@/domain/night-sleep';
+import { isOnDuty } from '@/domain/duty-days';
+import { MORNING_SLACK, lastWake, nextDayStart } from '@/domain/night-sleep';
 import { scheduleStatus } from '@/domain/sleep-schedule';
 import { DAY, MINUTE, atMinuteOfDay, formatClock, isDaytime } from '@/domain/time';
 import { Colors } from '@/constants/theme';
@@ -177,6 +178,46 @@ export function awakeTimerFor(
     until: dayEnd,
     action: 'sleep',
   };
+}
+
+/** How many day starts ahead the morning awake timer is set, for days the app is not opened. */
+export const MORNING_DAYS = 3;
+
+/**
+ * The awake timer as it will show at each of the next `days` day starts (#108), if nothing is
+ * logged before then: on a phone that tracks day sleep only, the morning counts from the day
+ * start. Left out on a day this phone is not on duty, and when there is no such timer (the
+ * awake timer is off here, the night is tracked, or a sleep is running: the wake-up then
+ * starts the timer itself). The phone shows it at those times without the app running:
+ * Android by an alarm, iPhone by a push from the relay.
+ */
+export function morningTimersFor(
+  entries: Entry[],
+  child: Pick<Child, 'name' | 'birthDate' | 'dueDate'>,
+  settings: Settings,
+  now: number,
+  days = 1,
+): LiveTimer[] {
+  const timers: LiveTimer[] = [];
+  let at = nextDayStart(settings, now);
+  for (let d = 0; d < days; d++) {
+    if (isOnDuty(settings, at)) {
+      const timer = awakeTimerFor(entries, child, settings, at);
+      if (timer) timers.push(timer);
+    }
+    // Noon of the next day, then its day start: a daylight saving shift can't skip a day.
+    at = atMinuteOfDay(atMinuteOfDay(at, 12 * 60) + DAY, settings.dayStartMinute);
+  }
+  return timers;
+}
+
+/**
+ * A morning timer for the relay to start on an iPhone (#108): iOS draws it before the app runs,
+ * so it is not end-to-end encrypted and leaves out the baby's name. The app replaces it with
+ * the full timer once it runs.
+ */
+export function withoutName(t: LiveTimer): LiveTimer {
+  return { ...t, title: `Awake since ${formatClock(t.start)}` };
 }
 
 /** The colour family of a timer outside the app; the reflux timer belongs to feeding. */

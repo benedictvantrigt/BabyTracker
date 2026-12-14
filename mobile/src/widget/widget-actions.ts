@@ -13,6 +13,7 @@ import { DAY } from '@/domain/time';
 import { REPEAT_TAP_MS, isRepeatTap } from '@/domain/widget';
 import { refreshNotifications } from '@/notifications/refresh';
 import { publishReminders } from '@/sync/reminders';
+import { publishMornings } from '@/sync/mornings';
 import { secureStore } from '@/sync/secure-store';
 import { loadEngine } from '@/sync/setup';
 
@@ -102,6 +103,7 @@ async function afterBackgroundWrite(repo: Repo) {
       if (!engine) return;
       pulled = (await engine.sync()).pulled;
       await publishReminders(repo, engine);
+      await publishMornings(repo, engine);
     } catch {
       // The outbox keeps the change for the next sync.
     }

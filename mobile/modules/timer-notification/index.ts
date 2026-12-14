@@ -22,6 +22,11 @@ export interface TimerNotificationInput {
 
 interface TimerNotificationModule {
   show(timer: TimerNotificationInput): void;
+  /**
+   * Timers to post at their `start`, also with the app closed (#108). Replaces the ones set
+   * before; an empty list clears them. Missing in app builds from before 0.16.
+   */
+  schedule?(timers: TimerNotificationInput[]): void;
   dismiss(id: string): void;
   activeIds(): string[];
   /** Timer ids the user swiped away; `show` posts nothing for them. */

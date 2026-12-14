@@ -12,6 +12,20 @@ export async function syncLiveTimers(_timers: LiveTimer[], _channelId: string): 
 }
 
 /**
+ * Posts these timers at their start with the app closed (#108). Android only
+ * (`live-timers.android.ts`); an iPhone gets its morning timer by a push from the relay.
+ */
+export async function scheduleLiveTimers(_timers: LiveTimer[], _channelId: string): Promise<void> {}
+
+/**
+ * A timer as the props of an iPhone Live Activity, as JSON: for the relay to start it by push
+ * (#108). iPhone only (`live-timers.ios.tsx`); null elsewhere.
+ */
+export function activityPropsJson(_t: LiveTimer): string | null {
+  return null;
+}
+
+/**
  * Why the last attempt to show live timers failed, as the system said it; null when it worked
  * or was not tried. Shown in Settings, so a refusal can be seen and fixed (#49).
  */

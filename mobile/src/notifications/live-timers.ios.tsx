@@ -186,6 +186,14 @@ function propsFor(t: LiveTimer): TimerActivityProps {
   };
 }
 
+/** A timer as Live Activity props, as JSON: for the relay to start it by push (#108). */
+export function activityPropsJson(t: LiveTimer): string | null {
+  return JSON.stringify(propsFor(t));
+}
+
+/** Android only: an iPhone gets its morning timer by a push from the relay (#108). */
+export async function scheduleLiveTimers(_timers: LiveTimer[], _channelId: string): Promise<void> {}
+
 let shown = '';
 let problem: string | null = null;
 

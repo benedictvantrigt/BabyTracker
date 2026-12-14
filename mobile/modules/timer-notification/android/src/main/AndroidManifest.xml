@@ -10,5 +10,16 @@
     <service
       android:name="expo.modules.timernotification.TimerActionService"
       android:exported="false" />
+    <!-- Posts a scheduled timer at its time (#108: the morning awake timer), and sets the alarm
+         again after a restart or an app update. As expo-notifications' own receiver: not exported;
+         the boot broadcasts are protected and only the system sends them. -->
+    <receiver
+      android:name="expo.modules.timernotification.ScheduledTimerReceiver"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
   </application>
 </manifest>

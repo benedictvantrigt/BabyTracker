@@ -1,15 +1,18 @@
 /// <reference types="jest" />
 import { formatClock } from '@/domain/time';
 import { at, entry, kid, settings } from '@/domain/__tests__/fixtures';
+import type { Weekday } from '@/domain/duty-days';
 
 import {
   activitySubtitle,
   awakeTimerFor,
   liveTimerFor,
+  morningTimersFor,
   refluxTimerFor,
   sleepPlanFor,
   timerPalette,
   timerProgress,
+  withoutName,
 } from '../live-timer-content';
 
 describe('liveTimerFor', () => {
@@ -107,6 +110,56 @@ describe('awakeTimerFor', () => {
     });
     expect(awakeTimerFor([], noKid, dayOnly, at(7, 30))?.start).toBe(at(7));
     expect(awakeTimerFor([evening], noKid, dayOnly, at(5))).toBeNull();
+  });
+});
+
+describe('morningTimersFor (#108)', () => {
+  // Day window 07:00–19:30; 26 Oct 2026 is a Monday.
+  const dayOnly = { ...settings, sleepSchedule: false, awakeWindowMinutes: 105, nightSleep: false };
+  const noKid = kid('Micky');
+  const evening = entry('sleep', at(17), at(18), { nap: true });
+
+  it('is the awake timer from each coming day start, as it will show then', () => {
+    const timers = morningTimersFor([evening], noKid, dayOnly, at(20), 3);
+    expect(timers.map((t) => [t.start, t.countdownTo, t.until])).toEqual([
+      [at(7, 0, 1), at(8, 45, 1), at(19, 30, 1)],
+      [at(7, 0, 2), at(8, 45, 2), at(19, 30, 2)],
+      [at(7, 0, 3), at(8, 45, 3), at(19, 30, 3)],
+    ]);
+    // The same timer the phone computes once the day has started, so it updates in place.
+    expect(timers[0]).toEqual(awakeTimerFor([evening], noKid, dayOnly, at(7, 30, 1)));
+    // Before today's day start, the first one is today's.
+    expect(morningTimersFor([], noKid, dayOnly, at(6))[0]?.start).toBe(at(7));
+  });
+
+  it('follows the age schedule for the first nap', () => {
+    const fourMonths = kid('Micky', '2026-06-20');
+    const [timer] = morningTimersFor([evening], fourMonths, { ...dayOnly, sleepSchedule: true }, at(20));
+    expect(timer.start).toBe(at(7, 0, 1));
+    expect(timer.text).toMatch(/^Nap 1 of \d at /);
+  });
+
+  it('skips days this phone is not on duty', () => {
+    const noWednesday = { ...dayOnly, dutyDays: [0, 1, 2, 4, 5, 6] as Weekday[] };
+    expect(morningTimersFor([], noKid, noWednesday, at(20), 3).map((t) => t.start)).toEqual([
+      at(7, 0, 1),
+      at(7, 0, 3),
+    ]);
+  });
+
+  it('is none with the awake timer off, a tracked night or a running sleep', () => {
+    expect(morningTimersFor([evening], noKid, { ...dayOnly, awakeTimer: false }, at(20), 3)).toEqual([]);
+    // With the night tracked, stopping the night sleep starts the awake timer.
+    expect(morningTimersFor([evening], noKid, { ...dayOnly, nightSleep: true }, at(20), 3)).toEqual([]);
+    const running = entry('sleep', at(19, 45), null, { nap: false });
+    expect(morningTimersFor([evening, running], noKid, dayOnly, at(20), 3)).toEqual([]);
+  });
+
+  it('leaves the name out of what the relay sees', () => {
+    const [timer] = morningTimersFor([], noKid, dayOnly, at(20));
+    expect(timer.title).toContain('Micky');
+    expect(withoutName(timer).title).toBe(`Awake since ${formatClock(at(7, 0, 1))}`);
+    expect(JSON.stringify(withoutName(timer))).not.toContain('Micky');
   });
 });
 
