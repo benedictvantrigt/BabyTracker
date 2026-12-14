@@ -15,6 +15,8 @@ before 1.0.0 a minor version marks a phase of the plan.
   partner's phone; a phone on an older version keeps following the age schedule.
 - Settings, Support Napchime: **Rate Napchime** now also shows on iPhone and opens the App
   Store review page (#105).
+- Settings, About: the "Lock-screen timer" debug line on iPhone is gone; it only showed what
+  the last Live Activity update did (#49).
 - Relay: caps the number of partner-sync families (400 on production, 2000 on acceptance;
   `MAX_FAMILIES`), to stay inside the Cloudflare free plan. Past the cap, a phone that starts
   sharing sees "Partner sync is full for now"; families that exist keep working, and a
