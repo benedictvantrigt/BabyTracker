@@ -5,6 +5,14 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+- Own sleep schedule (#126): Settings → Sleep → "Plan naps by" has a third choice, *Own
+  schedule*. It starts as a copy of the age schedule in use and lets you set each nap's start
+  and end, add or remove naps (up to 5) and set the bedtime. The sleep targets follow from
+  those times: day sleep is the naps added up, night sleep runs from bedtime to the day start.
+  Reminders, the awake timer, Live Activities, the widget and Today's plan use it like the age
+  schedule; a planned nap after 17:00 counts as a nap. When the baby reaches a new age stage,
+  Settings says so and offers *Keep mine* or *Start over*. The schedule is shared with the
+  partner's phone; a phone on an older version keeps following the age schedule.
 - Relay: caps the number of partner-sync families (400 on production, 2000 on acceptance;
   `MAX_FAMILIES`), to stay inside the Cloudflare free plan. Past the cap, a phone that starts
   sharing sees "Partner sync is full for now"; families that exist keep working, and a

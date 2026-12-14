@@ -65,6 +65,7 @@ type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
 export function Button({
   label,
+  accessibilityLabel,
   onPress,
   variant = 'secondary',
   color,
@@ -73,6 +74,8 @@ export function Button({
   style,
 }: {
   label: string;
+  /** What a screen reader says, when the label alone is a symbol. */
+  accessibilityLabel?: string;
   onPress: () => void;
   variant?: ButtonVariant;
   /** Overrides the fill colour of a primary button. */
@@ -92,7 +95,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [

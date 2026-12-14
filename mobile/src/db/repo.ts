@@ -1,5 +1,6 @@
 import { normalizeDashboard } from '@/domain/dashboard';
 import { normalizeDutyDays } from '@/domain/duty-days';
+import { normalizeCustomSchedule } from '@/domain/sleep-schedule';
 import { normalizeTags, tagsByUse } from '@/domain/tags';
 import { validateEntry } from '@/domain/entries';
 import { normalizeWidgetLayout, type WidgetLayout } from '@/domain/widget-layout';
@@ -409,6 +410,7 @@ export class Repo {
       storedLayout ? settings.dashboardLayout : (legacyDashboard ?? settings.dashboardLayout),
     );
     settings.dutyDays = normalizeDutyDays(settings.dutyDays);
+    settings.customSchedule = normalizeCustomSchedule(settings.customSchedule);
     return settings;
   }
 

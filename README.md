@@ -15,7 +15,7 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the plan and the feature backlog.
 - Today screen: running timers, time since last feed/diaper/sleep, next nap and feed, today's totals, undo
 - Customizable Today screen: show, hide and reorder cards (e.g. diapers first in the newborn weeks, sleep later)
 - Timeline grouped by day; tap any entry to edit or delete
-- Age-based sleep schedule: planned naps and bedtime for the baby's age, time left in the
+- Age-based sleep schedule, or your own: planned naps and bedtime for the baby's age, time left in the
   current nap, today's plan against what was slept, and advice when the day goes off plan
 - Reminders, scheduled on the phone from the log:
   - before each planned nap and bedtime, and when a nap should end (or, with the schedule
@@ -274,7 +274,8 @@ distribution, production push, no debugging entitlement.
 
 The age-based sleep schedule (`mobile/src/domain/sleep-schedule.ts`) is an example day
 rhythm per age, put together by the developer from parenting guides. Every baby is
-different. This is general guidance, not medical advice; ask your doctor or nurse if you
+different: in Settings you can make your own schedule instead, starting from the one for the
+baby's age. This is general guidance, not medical advice; ask your doctor or nurse if you
 have concerns.
 
 ## Layout

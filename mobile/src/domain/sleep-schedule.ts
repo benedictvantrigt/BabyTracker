@@ -1,5 +1,5 @@
 import { DAY, HOUR, MINUTE, formatDuration, startOfLocalDay } from './time';
-import type { Entry, EntryOf, Settings } from './types';
+import type { CustomSchedule, Entry, EntryOf, Settings } from './types';
 
 // Age-based day schedules. Times are minutes after midnight for a day that starts at 07:00;
 // a different `dayStartMinute` shifts the whole day. Nap times are in-bed times: the baby
@@ -196,7 +196,14 @@ export const SCHEDULE_STAGES: readonly ScheduleStage[] = STAGES;
 /** Latest time of day a nap may run to, and the longest single unplanned nap. */
 export const LATEST_NAP_END = t(17);
 export const MAX_NAP_MINUTES = 150;
-/** Start of the catch-up window after a failed midday nap; it runs to LATEST_NAP_END. */
+/**
+ * The latest time of day a nap may run to for a stage: LATEST_NAP_END, or later when the
+ * family's own schedule has a nap that ends later. Sleep starting after it is the night.
+ */
+export function latestNapEndOf(stage: Pick<ScheduleStage, 'naps'>): number {
+  return Math.max(LATEST_NAP_END, ...stage.naps.map((n) => n.end));
+}
+/** Start of the catch-up window after a failed midday nap; it runs to the latest nap end. */
 const CATCH_UP_FROM = { threeNaps: t(15), fewerNaps: t(16) };
 /** A sleep counts toward a planned nap when it starts this long before it, or during it. */
 const MATCH_EARLY = 60;
@@ -234,9 +241,15 @@ export interface StageInfo {
   stage: ScheduleStage;
   /** When the baby entered this stage (local midnight); null for a stage picked by hand. */
   since: number | null;
-  /** Picked by hand in settings rather than from the age. */
+  /** Picked by hand in settings rather than from the age (also the family's own schedule). */
   manual: boolean;
+  /** The family's own schedule (#126). */
+  custom: boolean;
 }
+
+/** Settings that decide which schedule applies. */
+export type ScheduleSettings = Pick<Settings, 'scheduleStage'> &
+  Partial<Pick<Settings, 'useCustomSchedule' | 'customSchedule'>>;
 
 /**
  * The schedule stage for a child at `now`: the stage picked in settings, or else the one
@@ -244,21 +257,24 @@ export interface StageInfo {
  */
 export function stageFor(
   child: { birthDate: string | null; dueDate?: string | null },
-  settings: Pick<Settings, 'scheduleStage'>,
+  settings: ScheduleSettings,
   now: number,
 ): StageInfo | null {
+  if (settings.useCustomSchedule && settings.customSchedule) {
+    return { stage: customStage(settings.customSchedule), since: null, manual: true, custom: true };
+  }
   const picked = STAGES.find((s) => s.id === settings.scheduleStage);
-  if (picked) return { stage: picked, since: null, manual: true };
+  if (picked) return { stage: picked, since: null, manual: true, custom: false };
   const reference = ageReference(child);
   if (!reference) return null;
   let current: StageInfo | null = null;
   for (const s of STAGES) {
     const since = reachesAge(reference, s.from);
     if (since > now) break;
-    current = { stage: s, since, manual: false };
+    current = { stage: s, since, manual: false, custom: false };
   }
   // Before the due date of a baby born early, follow the newborn stage.
-  return current ?? { stage: STAGES[0], since: null, manual: false };
+  return current ?? { stage: STAGES[0], since: null, manual: false, custom: false };
 }
 
 /** Epoch ms for a schedule time (minutes, 07:00-based) on the local day of `day`. */
@@ -402,14 +418,14 @@ function isEveningNap(e: EntryOf<'sleep'>, bedtimeAt: number, now: number): bool
 export function scheduleStatus(
   entries: Entry[],
   child: { birthDate: string | null; dueDate?: string | null },
-  settings: Pick<Settings, 'scheduleStage' | 'dayStartMinute'>,
+  settings: ScheduleSettings & Pick<Settings, 'dayStartMinute'>,
   now: number,
 ): ScheduleStatus | null {
   const stage = stageFor(child, settings, now);
   if (!stage) return null;
   const plan = planDay(stage.stage, settings, now);
   const dayStart = scheduleTime(settings, now, BASE_DAY_START);
-  const latestNapEnd = scheduleTime(settings, now, LATEST_NAP_END);
+  const latestNapEnd = scheduleTime(settings, now, latestNapEndOf(stage.stage));
 
   const sleeps = entries.filter(
     (e): e is EntryOf<'sleep'> => e.kind === 'sleep' && e.deletedAt === null,
@@ -466,7 +482,7 @@ export function scheduleStatus(
   // start, except yesterday's evening catnaps (counted on that day). Yesterday's times are
   // taken from an hour before midnight, safe across DST changes.
   const yesterday = startOfLocalDay(now) - HOUR;
-  const nightFrom = scheduleTime(settings, yesterday, LATEST_NAP_END);
+  const nightFrom = scheduleTime(settings, yesterday, latestNapEndOf(stage.stage));
   const yesterdayBed = scheduleTime(settings, yesterday, stage.stage.bedtime);
   let nightSleptMs = 0;
   for (const e of sleeps) {
@@ -519,7 +535,7 @@ function adviceFor(
     (a, s) => (!a || s.endAt - s.startAt > a.endAt - a.startAt ? s : a),
     null,
   );
-  const latestNapEnd = scheduleTime(settings, now, LATEST_NAP_END);
+  const latestNapEnd = scheduleTime(settings, now, latestNapEndOf(plan.stage));
   const dayStart = scheduleTime(settings, now, BASE_DAY_START);
   const loggedToday = sleeps.some((e) => (e.end ?? now) >= dayStart - HOUR);
   const napLeft = slots.some((s) => s !== main && (s.status === 'upcoming' || s.status === 'now'));
@@ -547,4 +563,125 @@ export function totalSleepTarget(stage: ScheduleStage): [number, number] {
 export function isNewStage(stage: StageInfo, now: number, withinDays = 3): boolean {
   if (stage.manual || stage.since === null || stage.stage.id === STAGES[0].id) return false;
   return now - stage.since < withinDays * DAY;
+}
+
+// The family's own schedule (#126).
+
+export const CUSTOM_STAGE_ID = 'custom';
+export const MAX_CUSTOM_NAPS = 5;
+/** Shortest nap in the family's own schedule, in minutes. */
+export const MIN_CUSTOM_NAP = 15;
+const DAY_MINUTES = 24 * 60;
+
+/**
+ * The family's own schedule as a stage. Its sleep targets follow from the times: day sleep
+ * is the naps added up, night sleep runs from bedtime to the next day start.
+ */
+export function customStage(custom: CustomSchedule): ScheduleStage {
+  const day = custom.naps.reduce((sum, n) => sum + n.end - n.start, 0);
+  return {
+    id: CUSTOM_STAGE_ID,
+    label: 'Own schedule',
+    naps: custom.naps,
+    bedtime: custom.bedtime,
+    wakeWindow: null,
+    awakeBeforeBed: null,
+    daySleep: [day, day],
+    nightSleepHours: (DAY_MINUTES + BASE_DAY_START - custom.bedtime) / 60,
+  };
+}
+
+/** A new own schedule as a copy of a stage; `ageStage` is the age-based stage now. */
+export function copyStage(stage: ScheduleStage, ageStage: string): CustomSchedule {
+  return {
+    naps: stage.naps.map((n) => ({ start: n.start, end: n.end })),
+    bedtime: stage.bedtime,
+    ageStage,
+  };
+}
+
+/** A stored or synced own schedule made safe to use; null when it is not one. */
+export function normalizeCustomSchedule(value: unknown): CustomSchedule | null {
+  if (!value || typeof value !== 'object') return null;
+  const v = value as Partial<CustomSchedule>;
+  if (typeof v.bedtime !== 'number' || !Array.isArray(v.naps)) return null;
+  const naps = v.naps
+    .filter(
+      (n): n is { start: number; end: number } =>
+        !!n && typeof n.start === 'number' && typeof n.end === 'number' && n.end > n.start,
+    )
+    .map((n) => ({ start: n.start, end: n.end }))
+    .sort((a, b) => a.start - b.start)
+    .slice(0, MAX_CUSTOM_NAPS);
+  return { naps, bedtime: v.bedtime, ageStage: typeof v.ageStage === 'string' ? v.ageStage : '' };
+}
+
+/** A clock time (minutes after midnight) for a schedule time, with the day start applied. */
+export function toClockMinute(settings: Pick<Settings, 'dayStartMinute'>, minute: number): number {
+  const clock = minute + settings.dayStartMinute - BASE_DAY_START;
+  return ((clock % DAY_MINUTES) + DAY_MINUTES) % DAY_MINUTES;
+}
+
+/**
+ * A schedule time for a clock time picked in Settings. A time before the day start falls
+ * after midnight, at the end of the day (a late bedtime).
+ */
+export function fromClockMinute(settings: Pick<Settings, 'dayStartMinute'>, clock: number): number {
+  const minute = clock - settings.dayStartMinute + BASE_DAY_START;
+  return minute < BASE_DAY_START ? minute + DAY_MINUTES : minute;
+}
+
+/**
+ * Sets the start or end of a nap. A nap keeps at least MIN_CUSTOM_NAP minutes: moving one
+ * end past the other moves that one along. The naps stay in time order.
+ */
+export function setNapTime(
+  custom: CustomSchedule,
+  index: number,
+  edge: 'start' | 'end',
+  minute: number,
+): CustomSchedule {
+  const naps = custom.naps.map((n, i) => {
+    if (i !== index) return n;
+    if (edge === 'start') return { start: minute, end: Math.max(n.end, minute + MIN_CUSTOM_NAP) };
+    return { start: Math.min(n.start, minute - MIN_CUSTOM_NAP), end: minute };
+  });
+  return { ...custom, naps: naps.sort((a, b) => a.start - b.start) };
+}
+
+/** Adds an hour-long nap 1.5 hours after the last one (or 2 hours after the day start). */
+export function addNap(custom: CustomSchedule): CustomSchedule {
+  if (custom.naps.length >= MAX_CUSTOM_NAPS) return custom;
+  const last = custom.naps.at(-1);
+  const start = last ? last.end + 90 : BASE_DAY_START + 120;
+  return { ...custom, naps: [...custom.naps, { start, end: start + 60 }] };
+}
+
+export function removeNap(custom: CustomSchedule, index: number): CustomSchedule {
+  return { ...custom, naps: custom.naps.filter((_, i) => i !== index) };
+}
+
+/** What does not add up in an own schedule, to show while editing it. */
+export function customScheduleProblems(custom: CustomSchedule): string[] {
+  const problems: string[] = [];
+  custom.naps.forEach((n, i) => {
+    const prev = custom.naps[i - 1];
+    if (prev && n.start < prev.end) problems.push(`Nap ${i + 1} starts before nap ${i} ends.`);
+    if (n.end > custom.bedtime) problems.push(`Nap ${i + 1} ends after bedtime.`);
+  });
+  return problems;
+}
+
+/**
+ * The age-based stage when it differs from the one the own schedule was made for: the
+ * baby moved on to a new stage since. Null otherwise, or when the age is unknown.
+ */
+export function newerAgeStage(
+  custom: CustomSchedule,
+  child: { birthDate: string | null; dueDate?: string | null },
+  now: number,
+): ScheduleStage | null {
+  if (!custom.ageStage) return null;
+  const age = stageFor(child, { scheduleStage: '' }, now);
+  return age && age.stage.id !== custom.ageStage ? age.stage : null;
 }
