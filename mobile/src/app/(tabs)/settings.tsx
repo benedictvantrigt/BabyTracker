@@ -20,7 +20,12 @@ import {
   TimeOfDayField,
   ToggleRow,
 } from '@/components/ui';
-import { FEEDBACK_EMAIL, PLAY_STORE_URL, PRIVACY_POLICY_URL } from '@/constants/links';
+import {
+  APP_STORE_REVIEW_URL,
+  FEEDBACK_EMAIL,
+  PLAY_STORE_URL,
+  PRIVACY_POLICY_URL,
+} from '@/constants/links';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useAction, useAppData } from '@/data/app-data';
 import { isCardOn } from '@/domain/dashboard';
@@ -296,6 +301,14 @@ function ThisPhoneCard({
 
 /** Feedback and a store rating (#105). A tip jar follows once the store products exist. */
 function SupportCard() {
+  const rateApp = () => {
+    const ios = Platform.OS === 'ios';
+    const url = ios ? APP_STORE_REVIEW_URL : PLAY_STORE_URL;
+    Linking.openURL(url).catch(() =>
+      Alert.alert(ios ? 'Could not open the App Store' : 'Could not open Google Play', url),
+    );
+  };
+
   const sendFeedback = () => {
     const url = feedbackMailto(FEEDBACK_EMAIL, {
       version: Constants.expoConfig?.version ?? null,
@@ -316,15 +329,8 @@ function SupportCard() {
         Missing something, or did something go wrong? We read every message.
       </ThemedText>
       <Button label="Send feedback" onPress={sendFeedback} />
-      {Platform.OS === 'android' && (
-        <Button
-          label="Rate Napchime"
-          onPress={() =>
-            Linking.openURL(PLAY_STORE_URL).catch(() =>
-              Alert.alert('Could not open Google Play', PLAY_STORE_URL),
-            )
-          }
-        />
+      {(Platform.OS === 'ios' || Platform.OS === 'android') && (
+        <Button label="Rate Napchime" onPress={rateApp} />
       )}
     </Card>
   );

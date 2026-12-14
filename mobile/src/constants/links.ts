@@ -6,6 +6,12 @@ export const FEEDBACK_EMAIL = 'info@iter-it.nl';
 
 /**
  * The Play listing, always of the production app (the acceptance build has its own package but
- * no listing). The App Store link follows once the iOS listing has an ID (#50).
+ * no listing).
  */
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.napchime.app';
+
+/**
+ * The App Store listing (Apple ID 6836845283), opened straight on "Write a Review". This is
+ * Apple's documented link for a review from a button the user taps.
+ */
+export const APP_STORE_REVIEW_URL = 'https://apps.apple.com/app/id6836845283?action=write-review';

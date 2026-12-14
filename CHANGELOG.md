@@ -13,6 +13,8 @@ before 1.0.0 a minor version marks a phase of the plan.
   schedule; a planned nap after 17:00 counts as a nap. When the baby reaches a new age stage,
   Settings says so and offers *Keep mine* or *Start over*. The schedule is shared with the
   partner's phone; a phone on an older version keeps following the age schedule.
+- Settings, Support Napchime: **Rate Napchime** now also shows on iPhone and opens the App
+  Store review page (#105).
 - Relay: caps the number of partner-sync families (400 on production, 2000 on acceptance;
   `MAX_FAMILIES`), to stay inside the Cloudflare free plan. Past the cap, a phone that starts
   sharing sees "Partner sync is full for now"; families that exist keep working, and a
