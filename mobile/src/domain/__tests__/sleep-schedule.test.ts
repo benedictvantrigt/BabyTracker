@@ -1,7 +1,19 @@
 /// <reference types="jest" />
 import { computeReminders } from '../reminders';
+import type { CustomSchedule } from '../types';
 import {
   SCHEDULE_STAGES,
+  addNap,
+  copyStage,
+  customScheduleProblems,
+  customStage,
+  fromClockMinute,
+  latestNapEndOf,
+  newerAgeStage,
+  normalizeCustomSchedule,
+  removeNap,
+  setNapTime,
+  toClockMinute,
   isNewStage,
   planDay,
   scheduleStatus,
@@ -244,5 +256,143 @@ describe('isNewStage', () => {
     expect(isNewStage(stage, at(12))).toBe(true);
     expect(isNewStage(stage, at(12) + 3 * 24 * HOUR)).toBe(false);
     expect(isNewStage(stageFor(born, { scheduleStage: 'm4' }, at(12))!, at(12))).toBe(false);
+  });
+});
+
+describe('own schedule (#126)', () => {
+  const m4 = SCHEDULE_STAGES.find((s) => s.id === 'm4')!;
+  const own = (custom: CustomSchedule) => ({
+    ...settings,
+    useCustomSchedule: true,
+    customSchedule: custom,
+  });
+  const twoNaps: CustomSchedule = {
+    naps: [
+      { start: 9 * 60 + 30, end: 10 * 60 + 30 },
+      { start: 13 * 60, end: 15 * 60 },
+    ],
+    bedtime: 19 * 60 + 30,
+    ageStage: 'm4',
+  };
+
+  it('starts as a copy of a stage, with targets from its times', () => {
+    const copy = copyStage(m4, 'm4');
+    expect(copy).toEqual({ naps: m4.naps, bedtime: m4.bedtime, ageStage: 'm4' });
+    expect(copy.naps).not.toBe(m4.naps);
+    const stage = customStage(copy);
+    // From the times (1h + 2h + 45m), not the guide's figure for the stage.
+    expect(stage.daySleep).toEqual([225, 225]);
+    expect(stage.nightSleepHours).toBe(12);
+    expect(customStage(twoNaps)).toMatchObject({ daySleep: [180, 180], nightSleepHours: 11.5 });
+    expect(totalSleepTarget(customStage(twoNaps))).toEqual([870, 870]);
+  });
+
+  it('is used when switched on, also without an age', () => {
+    const info = stageFor(fourMonths, own(twoNaps), at(12))!;
+    expect(info).toMatchObject({ manual: true, custom: true, since: null });
+    expect(info.stage.id).toBe('custom');
+    expect(stageFor(kid('M'), own(twoNaps), at(12))?.stage.naps).toHaveLength(2);
+    // Switched off, or missing: the age schedule.
+    expect(
+      stageFor(fourMonths, { ...own(twoNaps), useCustomSchedule: false }, at(12))?.stage.id,
+    ).toBe('m4');
+    expect(stageFor(fourMonths, { ...settings, useCustomSchedule: true }, at(12))?.stage.id).toBe(
+      'm4',
+    );
+    expect(isNewStage(info, at(12))).toBe(false);
+  });
+
+  it('plans the day, nap reminders and bedtime from it, shifted by the day start', () => {
+    const status = scheduleStatus([night], fourMonths, own(twoNaps), at(8))!;
+    expect(status.next).toMatchObject({ index: 1, startAt: at(9, 30), endAt: at(10, 30) });
+    expect(status.plan.bedtimeAt).toBe(at(19, 30));
+    const reminders = computeReminders([night], own(twoNaps), fourMonths, at(8));
+    expect(reminders.map((r) => [r.id, r.fireAt])).toEqual([
+      ['nap', at(9, 15)],
+      ['bed', at(19, 15)],
+    ]);
+    expect(reminders[0].body).toBe('Nap 1 of 2: in bed 09:30–10:30.');
+    const later = scheduleStatus(
+      [night],
+      fourMonths,
+      { ...own(twoNaps), dayStartMinute: 8 * 60 },
+      at(8),
+    )!;
+    expect(later.next?.startAt).toBe(at(10, 30));
+  });
+
+  it('counts a planned nap after 17:00 as a nap, not the night', () => {
+    const late: CustomSchedule = {
+      naps: [{ start: 17 * 60 + 15, end: 18 * 60 }],
+      bedtime: 20 * 60,
+      ageStage: '',
+    };
+    expect(latestNapEndOf(customStage(late))).toBe(18 * 60);
+    expect(latestNapEndOf(m4)).toBe(17 * 60);
+    const status = scheduleStatus([nap(17, 15, 18)], fourMonths, own(late), at(18, 30))!;
+    expect(status.slots[0]).toMatchObject({ status: 'done', sleptMs: 45 * MINUTE });
+    const running = scheduleStatus([nap(17, 20, null)], fourMonths, own(late), at(17, 30))!;
+    expect(running.current).toMatchObject({ endAt: at(18) });
+  });
+
+  it('edits nap times, keeping naps in order and at least 15 minutes long', () => {
+    const later = setNapTime(twoNaps, 0, 'start', 14 * 60);
+    expect(later.naps).toEqual([
+      { start: 13 * 60, end: 15 * 60 },
+      { start: 14 * 60, end: 14 * 60 + 15 },
+    ]);
+    expect(setNapTime(twoNaps, 1, 'end', 12 * 60).naps[1]).toEqual({
+      start: 11 * 60 + 45,
+      end: 12 * 60,
+    });
+    expect(customScheduleProblems(later)).toEqual(['Nap 2 starts before nap 1 ends.']);
+    expect(customScheduleProblems({ ...twoNaps, bedtime: 14 * 60 })).toEqual([
+      'Nap 2 ends after bedtime.',
+    ]);
+    expect(customScheduleProblems(twoNaps)).toEqual([]);
+  });
+
+  it('adds and removes naps, up to five', () => {
+    const three = addNap(twoNaps);
+    expect(three.naps[2]).toEqual({ start: 16 * 60 + 30, end: 17 * 60 + 30 });
+    expect(addNap({ ...twoNaps, naps: [] }).naps).toEqual([{ start: 9 * 60, end: 10 * 60 }]);
+    let five = twoNaps;
+    for (let i = 0; i < 5; i++) five = addNap(five);
+    expect(five.naps).toHaveLength(5);
+    expect(removeNap(twoNaps, 0).naps).toEqual([twoNaps.naps[1]]);
+  });
+
+  it('converts between clock times and schedule times', () => {
+    const s = { dayStartMinute: 7 * 60 + 30 };
+    expect(toClockMinute(s, 9 * 60)).toBe(9 * 60 + 30);
+    expect(fromClockMinute(s, 9 * 60 + 30)).toBe(9 * 60);
+    // A clock time before the day start is late in the evening, after midnight.
+    expect(fromClockMinute(s, 30)).toBe(24 * 60);
+    expect(toClockMinute(s, 24 * 60)).toBe(30);
+  });
+
+  it('cleans up a stored or synced schedule', () => {
+    expect(normalizeCustomSchedule(null)).toBeNull();
+    expect(normalizeCustomSchedule({ naps: 'x', bedtime: 1 })).toBeNull();
+    expect(
+      normalizeCustomSchedule({
+        naps: [{ start: 800, end: 900 }, { start: 600, end: 650 }, { start: 5, end: 1 }, null],
+        bedtime: 1140,
+      }),
+    ).toEqual({
+      naps: [
+        { start: 600, end: 650 },
+        { start: 800, end: 900 },
+      ],
+      bedtime: 1140,
+      ageStage: '',
+    });
+  });
+
+  it('points out a newer age stage than the one it was made for', () => {
+    expect(newerAgeStage(twoNaps, fourMonths, at(12))).toBeNull();
+    expect(newerAgeStage({ ...twoNaps, ageStage: 'w12' }, fourMonths, at(12))?.id).toBe('m4');
+    expect(newerAgeStage({ ...twoNaps, ageStage: '' }, fourMonths, at(12))).toBeNull();
+    expect(newerAgeStage({ ...twoNaps, ageStage: 'w12' }, kid('M'), at(12))).toBeNull();
   });
 });

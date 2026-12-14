@@ -325,6 +325,49 @@ describe('Repo', () => {
     expect(JSON.parse(after[after.length - 1].body).row.values.nightSleep).toBe(false);
   });
 
+  it('shares the own sleep schedule, also with phones that do not know it yet', async () => {
+    const { repo, advance, now } = await setup();
+    const state = { familyId: 'f', relayUrl: 'https://relay.example', lastSeq: 0 };
+    await repo.startSync(state, false, [{ id: 'me', addedBy: null }]);
+    const custom = { naps: [{ start: 600, end: 660 }], bedtime: 1140, ageStage: 'm4' };
+    await repo.updateSettings({ useCustomSchedule: true, customSchedule: custom });
+    const out = await repo.outboxBatch(100);
+    const values = JSON.parse(out[out.length - 1].body).row.values;
+    expect(values).toMatchObject({ useCustomSchedule: true, customSchedule: custom });
+
+    // A partner phone changes the schedule.
+    advance(1000);
+    const theirs = { ...custom, bedtime: 1170 };
+    await repo.applyRemote(
+      [
+        {
+          type: 'settings',
+          row: { id: 'family', updatedAt: now(), values: { ...values, customSchedule: theirs } },
+        },
+      ],
+      1,
+    );
+    expect((await repo.getSettings()).customSchedule).toEqual(theirs);
+
+    // A phone on an older version sends the shared settings without the own schedule.
+    advance(1000);
+    const { useCustomSchedule: _u, customSchedule: _c, ...older } = values;
+    await repo.applyRemote(
+      [
+        {
+          type: 'settings',
+          row: { id: 'family', updatedAt: now(), values: { ...older, napLeadMinutes: 20 } },
+        },
+      ],
+      2,
+    );
+    expect(await repo.getSettings()).toMatchObject({
+      napLeadMinutes: 20,
+      useCustomSchedule: true,
+      customSchedule: theirs,
+    });
+  });
+
   it('keeps the duty days on this phone only', async () => {
     const { repo } = await setup();
     expect((await repo.getSettings()).dutyDays).toEqual([0, 1, 2, 3, 4, 5, 6]);
@@ -357,9 +400,7 @@ describe('Repo', () => {
     it('starts with the given members and announces them', async () => {
       const { repo } = await setup();
       await repo.startSync(state, true, [{ id: 'me', addedBy: 'inviter' }]);
-      expect((await repo.listMembers()).map((m) => [m.id, m.addedBy])).toEqual([
-        ['me', 'inviter'],
-      ]);
+      expect((await repo.listMembers()).map((m) => [m.id, m.addedBy])).toEqual([['me', 'inviter']]);
       const bodies = (await repo.outboxBatch(10)).map((o) => JSON.parse(o.body));
       expect(bodies).toEqual([{ type: 'member', row: expect.objectContaining({ id: 'me' }) }]);
     });

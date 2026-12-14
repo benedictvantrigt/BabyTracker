@@ -5,13 +5,7 @@ import type { Weekday } from './duty-days';
 // so the Phase 2 sync layer can replicate it as a last-writer-wins change log.
 
 export type EntryKind =
-  | 'feeding'
-  | 'sleep'
-  | 'diaper'
-  | 'tummy'
-  | 'pumping'
-  | 'temperature'
-  | 'growth';
+  'feeding' | 'sleep' | 'diaper' | 'tummy' | 'pumping' | 'temperature' | 'growth';
 
 export type FeedingType = 'breast_milk' | 'formula' | 'fortified' | 'solid';
 export type FeedingMethod = 'left' | 'right' | 'both' | 'bottle' | 'self';
@@ -131,12 +125,31 @@ export interface Child {
   deletedAt: number | null;
 }
 
+/**
+ * A day schedule the family set up themselves (#126). Times are minutes for a day that
+ * starts at 07:00, like the built-in stages, so a different day start shifts it as well.
+ */
+export interface CustomSchedule {
+  /** Naps in time order, as in-bed times. */
+  naps: { start: number; end: number }[];
+  bedtime: number;
+  /**
+   * The age-based stage when the schedule was made, or '' when the age was unknown. Once
+   * the baby reaches a different stage, Settings points it out.
+   */
+  ageStage: string;
+}
+
 export interface Settings {
   activeChildId: string | null;
   /** Follow the age-based day schedule for naps and bedtime (else the awake window). */
   sleepSchedule: boolean;
   /** Schedule stage id picked by hand, or '' to follow the child's age. */
   scheduleStage: string;
+  /** Follow the family's own schedule (`customSchedule`) instead of the age schedule. */
+  useCustomSchedule: boolean;
+  /** The family's own schedule; kept when switching back to the age schedule. */
+  customSchedule: CustomSchedule | null;
   /** Minutes before a planned nap or bedtime that the reminder fires. */
   napLeadMinutes: number;
   /** Minutes awake after a sleep before the nap reminder fires (without the schedule). */
@@ -192,6 +205,8 @@ export interface Settings {
 export const SHARED_SETTINGS = [
   'sleepSchedule',
   'scheduleStage',
+  'useCustomSchedule',
+  'customSchedule',
   'napLeadMinutes',
   'awakeWindowMinutes',
   'feedIntervalMinutes',
@@ -208,6 +223,8 @@ export const DEFAULT_SETTINGS: Settings = {
   activeChildId: null,
   sleepSchedule: true,
   scheduleStage: '',
+  useCustomSchedule: false,
+  customSchedule: null,
   napLeadMinutes: 15,
   awakeWindowMinutes: 90,
   feedIntervalMinutes: 240,

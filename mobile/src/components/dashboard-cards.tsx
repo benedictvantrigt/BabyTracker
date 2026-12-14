@@ -212,6 +212,7 @@ function DayPlan({
   const [open, setOpen] = useState(false);
   const { daySleep, nightSleepHours } = schedule.stage.stage;
   const nightTarget: [number, number] = [nightSleepHours * 60, nightSleepHours * 60];
+  const guide = schedule.stage.custom ? 'in your schedule' : 'for this age';
   return (
     <View style={styles.plan}>
       <Pressable
@@ -221,7 +222,7 @@ function DayPlan({
         hitSlop={8}
         testID="schedule-plan">
         <ThemedText type="smallBold" themeColor="textSecondary">
-          {`${open ? '▾' : '▸'} Today's plan · ${schedule.stage.stage.label}${schedule.stage.manual ? ' (set by hand)' : ''}`}
+          {`${open ? '▾' : '▸'} Today's plan · ${schedule.stage.stage.label}${schedule.stage.manual && !schedule.stage.custom ? ' (set by hand)' : ''}`}
         </ThemedText>
         {!open && (
           <ThemedText type="small" themeColor="textSecondary">
@@ -230,8 +231,8 @@ function DayPlan({
         )}
         <ThemedText type="small" themeColor="textSecondary" testID="schedule-guide-sleep">
           {night
-            ? `Sleep for this age: ${formatTarget(daySleep)} by day · ${formatTarget(nightTarget)} at night`
-            : `Day sleep for this age: ${formatTarget(daySleep)}`}
+            ? `Sleep ${guide}: ${formatTarget(daySleep)} by day · ${formatTarget(nightTarget)} at night`
+            : `Day sleep ${guide}: ${formatTarget(daySleep)}`}
         </ThemedText>
       </Pressable>
       {open &&

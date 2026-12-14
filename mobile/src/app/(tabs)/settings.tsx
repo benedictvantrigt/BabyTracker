@@ -26,7 +26,22 @@ import { useAction, useAppData } from '@/data/app-data';
 import { isCardOn } from '@/domain/dashboard';
 import { demoWeek } from '@/domain/demo-week';
 import { feedbackMailto } from '@/domain/feedback';
-import { SCHEDULE_STAGES, planDay, stageFor } from '@/domain/sleep-schedule';
+import {
+  MAX_CUSTOM_NAPS,
+  SCHEDULE_STAGES,
+  addNap,
+  copyStage,
+  customScheduleProblems,
+  customStage,
+  fromClockMinute,
+  newerAgeStage,
+  planDay,
+  removeNap,
+  setNapTime,
+  stageFor,
+  toClockMinute,
+  type ScheduleStage,
+} from '@/domain/sleep-schedule';
 import {
   DAY,
   formatClock,
@@ -35,7 +50,7 @@ import {
   startOfLocalDay,
   toIsoDate,
 } from '@/domain/time';
-import type { Child, Settings } from '@/domain/types';
+import type { Child, CustomSchedule, Settings } from '@/domain/types';
 import { useTheme } from '@/hooks/use-theme';
 import { useSync } from '@/sync/app-sync';
 import { liveTimerProblem, subscribeLiveTimerProblem } from '@/notifications/live-timers';
@@ -397,10 +412,30 @@ function SleepCard({
 }) {
   const [now] = useState(() => Date.now());
   const ageStage = child ? stageFor(child, { scheduleStage: '' }, now) : null;
-  const stage = child ? stageFor(child, settings, now) : null;
+  // The age schedule, or the stage picked by hand: what an own schedule starts from.
+  const baseStage = child ? stageFor(child, { scheduleStage: settings.scheduleStage }, now) : null;
+  const stage = stageFor(child ?? { birthDate: null }, settings, now);
   const picked = SCHEDULE_STAGES.findIndex((s) => s.id === settings.scheduleStage);
   const plan = stage ? planDay(stage.stage, settings, now) : null;
   const useSchedule = settings.sleepSchedule && plan !== null;
+  const own = settings.sleepSchedule && settings.useCustomSchedule;
+  const mode = !settings.sleepSchedule ? 'window' : own ? 'custom' : 'schedule';
+
+  const pickMode = (v: 'schedule' | 'custom' | 'window') => {
+    if (v === 'window') update({ sleepSchedule: false });
+    else if (v === 'schedule') update({ sleepSchedule: true, useCustomSchedule: false });
+    else
+      update({
+        sleepSchedule: true,
+        useCustomSchedule: true,
+        // The first time: a copy of the schedule in use now, to adjust.
+        customSchedule:
+          settings.customSchedule ??
+          (baseStage
+            ? copyStage(baseStage.stage, ageStage?.stage.id ?? '')
+            : { naps: [], bedtime: 19 * 60, ageStage: '' }),
+      });
+  };
 
   return (
     <Card testID="settings-sleep">
@@ -412,12 +447,13 @@ function SleepCard({
       <Segmented
         options={[
           { value: 'schedule', label: 'Age schedule' },
+          { value: 'custom', label: 'Own schedule' },
           { value: 'window', label: 'Awake window' },
         ]}
-        value={settings.sleepSchedule ? 'schedule' : 'window'}
-        onChange={(v) => update({ sleepSchedule: v === 'schedule' })}
+        value={mode}
+        onChange={pickMode}
       />
-      {settings.sleepSchedule ? (
+      {mode === 'schedule' && (
         <>
           <Stepper
             label="Stage"
@@ -444,7 +480,18 @@ function SleepCard({
             </ThemedText>
           )}
         </>
-      ) : (
+      )}
+      {mode === 'custom' && settings.customSchedule && (
+        <OwnSchedule
+          custom={settings.customSchedule}
+          settings={settings}
+          newer={child ? newerAgeStage(settings.customSchedule, child, now) : null}
+          baseStage={baseStage?.stage ?? null}
+          ageStageId={ageStage?.stage.id ?? ''}
+          onChange={(customSchedule) => update({ customSchedule })}
+        />
+      )}
+      {mode === 'window' && (
         <ThemedText type="small" themeColor="textSecondary">
           A nap is due once the baby has been awake this long.
         </ThemedText>
@@ -483,6 +530,110 @@ function SleepCard({
         />
       )}
     </Card>
+  );
+}
+
+/** Editor for the family's own sleep schedule (#126): naps, bedtime, and the targets. */
+function OwnSchedule({
+  custom,
+  settings,
+  newer,
+  baseStage,
+  ageStageId,
+  onChange,
+}: {
+  custom: CustomSchedule;
+  settings: Settings;
+  /** A newer age stage than the one the schedule was made for. */
+  newer: ScheduleStage | null;
+  /** The age schedule (or stage picked by hand) to start over from. */
+  baseStage: ScheduleStage | null;
+  ageStageId: string;
+  onChange: (custom: CustomSchedule) => void;
+}) {
+  const theme = useTheme();
+  const clock = (minute: number) => toClockMinute(settings, minute);
+  const fromClock = (m: number) => fromClockMinute(settings, m);
+  const targets = customStage(custom);
+  const problems = customScheduleProblems(custom);
+  const at = (minute: number) => {
+    const d = new Date();
+    d.setHours(0, clock(minute), 0, 0);
+    return formatClock(d.getTime());
+  };
+  const startOver = (from: ScheduleStage) =>
+    Alert.alert(
+      `Start over from ${from.label}?`,
+      'Your own naps and bedtime are replaced by those of the age schedule.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Start over', onPress: () => onChange(copyStage(from, ageStageId)) },
+      ],
+    );
+
+  return (
+    <View style={styles.own} testID="own-schedule">
+      {newer && (
+        <View style={styles.own} testID="own-schedule-newer">
+          <ThemedText type="small" style={{ color: theme.sleep }}>
+            {`New age stage: ${newer.label}, ${newer.naps.length} naps (${newer.naps.map((n) => at(n.start)).join(', ')}) and bed at ${at(newer.bedtime)}. Your own schedule stays until you change it.`}
+          </ThemedText>
+          <View style={styles.row}>
+            <Button
+              label="Keep mine"
+              style={styles.grow}
+              onPress={() => onChange({ ...custom, ageStage: newer.id })}
+            />
+            <Button label="Start over" style={styles.grow} onPress={() => startOver(newer)} />
+          </View>
+        </View>
+      )}
+      {custom.naps.map((n, i) => (
+        <View key={i} style={[styles.row, styles.napRow]} testID={`own-nap-${i + 1}`}>
+          <ThemedText type="small" style={styles.napLabel}>{`${i + 1}.`}</ThemedText>
+          <TimeOfDayField
+            minute={clock(n.start)}
+            onChange={(m) => onChange(setNapTime(custom, i, 'start', fromClock(m)))}
+          />
+          <ThemedText>–</ThemedText>
+          <TimeOfDayField
+            minute={clock(n.end)}
+            onChange={(m) => onChange(setNapTime(custom, i, 'end', fromClock(m)))}
+          />
+          <View style={styles.grow} />
+          <Button
+            label="−"
+            accessibilityLabel={`Remove nap ${i + 1}`}
+            onPress={() => onChange(removeNap(custom, i))}
+          />
+        </View>
+      ))}
+      {custom.naps.length < MAX_CUSTOM_NAPS && (
+        <Button
+          label="Add nap"
+          icon={{ ios: 'plus', android: 'add' }}
+          onPress={() => onChange(addNap(custom))}
+        />
+      )}
+      <View style={styles.row}>
+        <ThemedText style={styles.grow}>Bedtime</ThemedText>
+        <TimeOfDayField
+          minute={clock(custom.bedtime)}
+          onChange={(m) => onChange({ ...custom, bedtime: fromClock(m) })}
+        />
+      </View>
+      <ThemedText type="small" themeColor="textSecondary" testID="own-schedule-targets">
+        {`Sleep per day: ${formatDuration(targets.daySleep[0] * MINUTE)} in naps · ${formatDuration(targets.nightSleepHours * 60 * MINUTE)} at night, until the day starts`}
+      </ThemedText>
+      {problems.map((p) => (
+        <ThemedText key={p} type="small" style={{ color: theme.danger }}>
+          {p}
+        </ThemedText>
+      ))}
+      {baseStage && !newer && (
+        <Button label={`Start over from ${baseStage.label}`} onPress={() => startOver(baseStage)} />
+      )}
+    </View>
   );
 }
 
@@ -560,7 +711,8 @@ function PermissionsCard() {
   }, [refresh]);
 
   // Android 16+: timers show as Live Updates unless the user turned that off (#51).
-  const liveUpdatesOff = Platform.OS === 'android' && TimerNotification?.canPostPromoted?.() === false;
+  const liveUpdatesOff =
+    Platform.OS === 'android' && TimerNotification?.canPostPromoted?.() === false;
   // iPhone: why iOS refused the Live Activity for a running timer (#49).
   const liveProblem = useSyncExternalStore(subscribeLiveTimerProblem, liveTimerProblem);
 
@@ -603,8 +755,8 @@ function PermissionsCard() {
       {liveUpdatesOff && state.notifications && (
         <>
           <ThemedText type="small">
-            Live Updates are off for Napchime, so running timers don’t show in the status bar or as a
-            card on the lock screen.
+            Live Updates are off for Napchime, so running timers don’t show in the status bar or as
+            a card on the lock screen.
           </ThemedText>
           <Button
             label="Allow Live Updates"
@@ -645,6 +797,15 @@ const styles = StyleSheet.create({
   },
   grow: {
     flex: 1,
+  },
+  own: {
+    gap: Spacing.two,
+  },
+  napRow: {
+    gap: Spacing.two,
+  },
+  napLabel: {
+    minWidth: 16,
   },
   textInput: {
     borderWidth: 1,
