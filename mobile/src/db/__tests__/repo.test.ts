@@ -135,9 +135,58 @@ describe('Repo', () => {
     expect((await repo.getEntry(right.id))?.end).toBeNull();
 
     advance(5 * 60_000);
-    expect(await repo.stopEntry(right.id)).toBe(true);
+    expect(await repo.stopEntry(right.id)).toBe('stopped');
     expect(await repo.stopEntry(right.id)).toBe(false);
     expect((await repo.getEntry(right.id))?.end).toBe(now());
+  });
+
+  it('discards a sleep stopped within 30 seconds, and syncs that as a delete (#89)', async () => {
+    const { repo, child, now, advance } = await setup();
+    await repo.startSync({ familyId: 'f', relayUrl: 'https://relay.example', lastSeq: 0 }, false, [
+      { id: 'me', addedBy: null },
+    ]);
+    const earlier = await repo.startTimer(child.id, 'sleep', { nap: true });
+    advance(45 * 60_000);
+    expect(await repo.stopEntry(earlier.id)).toBe('stopped');
+    const woke = now();
+
+    advance(60 * 60_000);
+    const misTap = await repo.startTimer(child.id, 'sleep', { nap: true });
+    advance(29_000);
+    expect(await repo.sleepDiscardedSince(child.id, now() - 5_000)).toBe(false);
+    expect(await repo.stopEntry(misTap.id)).toBe('discarded');
+    expect(await repo.stopEntry(misTap.id)).toBe(false);
+
+    const stored = await repo.getEntry(misTap.id);
+    expect(stored?.deletedAt).toBe(now());
+    expect(stored?.end).toBe(now());
+    // The earlier sleep is the last one again, so "awake since" falls back to its end.
+    const sleeps = (await repo.listEntries(child.id, 0)).filter((e) => e.kind === 'sleep');
+    expect(sleeps.map((e) => e.id)).toEqual([earlier.id]);
+    expect(sleeps[0].end).toBe(woke);
+    // The partner gets the deleted row.
+    const outbox = await repo.outboxBatch(100);
+    const last = JSON.parse(outbox[outbox.length - 1].body);
+    expect(last.row.id).toBe(misTap.id);
+    expect(last.row.deletedAt).toBe(now());
+
+    expect(await repo.sleepDiscardedSince(child.id, now() - 5_000)).toBe(true);
+    advance(6_000);
+    expect(await repo.sleepDiscardedSince(child.id, now() - 5_000)).toBe(false);
+  });
+
+  it('keeps a sleep of 30 seconds or more, and short feeds and tummy time (#89)', async () => {
+    const { repo, child, advance } = await setup();
+    const sleep = await repo.startTimer(child.id, 'sleep', { nap: true });
+    advance(30_000);
+    expect(await repo.stopEntry(sleep.id)).toBe('stopped');
+    const feed = await repo.startTimer(child.id, 'feeding', { type: 'breast_milk', method: 'left' });
+    advance(5_000);
+    expect(await repo.stopEntry(feed.id)).toBe('stopped');
+    const tummy = await repo.startTimer(child.id, 'tummy', {});
+    advance(5_000);
+    expect(await repo.stopEntry(tummy.id)).toBe('stopped');
+    expect((await repo.listEntries(child.id, 0)).length).toBe(3);
   });
 
   it('starts a timer at a given earlier time, never a later one', async () => {

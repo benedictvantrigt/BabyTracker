@@ -10,7 +10,7 @@ import { migrate } from '@/db/schema';
 import { isNapStart, runningEntries } from '@/domain/entries';
 import { sleepTimerAllowed, withoutForgottenSleeps } from '@/domain/night-sleep';
 import { DAY } from '@/domain/time';
-import { isRepeatTap } from '@/domain/widget';
+import { REPEAT_TAP_MS, isRepeatTap } from '@/domain/widget';
 import { refreshNotifications } from '@/notifications/refresh';
 import { publishReminders } from '@/sync/reminders';
 import { secureStore } from '@/sync/secure-store';
@@ -57,6 +57,9 @@ export async function handleClick(
   const entries = await repo.listEntries(child.id, now - DAY);
   if (action === WIDGET_ACTION.toggleSleep) {
     if (isRepeatTap(entries, now)) return { wrote: false };
+    // A sleep just discarded as too short (#89) is not in the list: the tap that stopped it
+    // still counts, so a second tap does not start a new sleep.
+    if (await repo.sleepDiscardedSince(child.id, now - REPEAT_TAP_MS)) return { wrote: false };
     // A sleep left running past the day end does not count: refreshing removes it.
     const sleeping = runningEntries(withoutForgottenSleeps(entries, settings, now)).find((e) => e.kind === 'sleep');
     if (sleeping) await repo.stopEntry(sleeping.id, now);

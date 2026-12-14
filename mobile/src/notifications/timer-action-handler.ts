@@ -2,7 +2,7 @@ import type { Repo } from '@/db/repo';
 import { isNapStart, runningEntries } from '@/domain/entries';
 import { sleepTimerAllowed, withoutForgottenSleeps } from '@/domain/night-sleep';
 import { DAY } from '@/domain/time';
-import { isRepeatTap } from '@/domain/widget';
+import { REPEAT_TAP_MS, isRepeatTap } from '@/domain/widget';
 
 import type { TimerAction } from './live-timer-content';
 
@@ -21,6 +21,10 @@ export async function handleTimerAction(
   if (!child) return false;
   const entries = await repo.listEntries(child.id, now - DAY);
   if (isRepeatTap(entries, now)) return false;
+  // A sleep just discarded as too short (#89) is not in the list; a second tap still repeats.
+  if (action !== 'stopFeeding' && (await repo.sleepDiscardedSince(child.id, now - REPEAT_TAP_MS))) {
+    return false;
+  }
   const running = runningEntries(withoutForgottenSleeps(entries, settings, now));
   const sleeping = running.find((e) => e.kind === 'sleep');
   if (action === 'wake') {

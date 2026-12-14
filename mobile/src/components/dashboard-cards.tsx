@@ -45,7 +45,12 @@ export interface DashboardCardProps {
   run: (action: () => Promise<unknown>) => Promise<boolean>;
   /** Offers an undo for a just-created entry. */
   logged: (entry: Entry, message: string) => void;
+  /** Shows a short note without an undo. */
+  notify: (message: string) => void;
 }
+
+/** Shown when a sleep is stopped too soon to keep (#89). */
+export const TOO_SHORT_NOTE = 'Too short, not saved';
 
 export const DASHBOARD_CARD_COMPONENTS: Record<
   DashboardCardId,
@@ -59,7 +64,7 @@ export const DASHBOARD_CARD_COMPONENTS: Record<
   today: TodayCard,
 };
 
-function TimersCard({ entries, now, repo, run }: DashboardCardProps) {
+function TimersCard({ entries, now, repo, run, notify }: DashboardCardProps) {
   const running = runningEntries(entries);
   if (running.length === 0) return null;
   return (
@@ -69,7 +74,11 @@ function TimersCard({ entries, now, repo, run }: DashboardCardProps) {
           key={e.id}
           entry={e}
           now={now}
-          onStop={() => run(() => repo.stopEntry(e.id))}
+          onStop={() =>
+            run(async () => {
+              if ((await repo.stopEntry(e.id)) === 'discarded') notify(TOO_SHORT_NOTE);
+            })
+          }
         />
       ))}
     </>
