@@ -26,6 +26,9 @@ let google: Server;
 let relay: LocalRelay;
 let sent: Sent[] = [];
 let tokenRequests = 0;
+/** Live Activity starts the relay sent to the fake APNs (#98, #108). */
+let activityStarts: { token: string; aps: Record<string, unknown> }[] = [];
+const apnsKey = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey;
 
 function readBody(req: import('node:http').IncomingMessage): Promise<string> {
   return new Promise((resolve) => {
@@ -53,6 +56,12 @@ before(async () => {
       tokenRequests += 1;
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ access_token: 'test-access', expires_in: 3600 }));
+      return;
+    }
+    const apns = /^\/3\/device\/([0-9a-f]+)$/.exec(req.url ?? '');
+    if (apns && req.headers['apns-push-type'] === 'liveactivity') {
+      activityStarts.push({ token: apns[1], aps: JSON.parse(body).aps });
+      res.writeHead(200).end();
       return;
     }
     if (req.url === '/v1/projects/test-project/messages:send') {
@@ -83,6 +92,10 @@ before(async () => {
       private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
       token_uri: `${base}/token`,
     }),
+    APNS_API_BASE: base,
+    APNS_KEY_P8: apnsKey.export({ type: 'pkcs8', format: 'pem' }) as string,
+    APNS_KEY_ID: 'TESTKEY123',
+    APNS_TEAM_ID: 'TESTTEAM12',
   });
 });
 
@@ -187,6 +200,39 @@ describe('push through the relay', () => {
       body: 'Micky has been awake 1h 30m',
       alarm: false,
     });
+  });
+
+  it('starts the morning awake timer on its own iPhone at the day start (#108)', async () => {
+    const [a, b] = await family();
+    const ea = await engineOf(a);
+    const startA = 'a1'.repeat(32);
+    await ea.client.updateDevice(null, false, undefined, undefined, startA);
+    await (await engineOf(b)).client.updateDevice(null, false, undefined, undefined, 'b2'.repeat(32));
+    const props = JSON.stringify({ title: 'Awake since 07:00', subtitle: 'Nap 1 of 3 at 09:15' });
+    const at = Date.now() + 1500;
+    activityStarts = [];
+    await ea.client.setMornings([
+      { at, until: at + 60_000, props },
+      { at: at + 24 * 60 * 60_000, until: at + 25 * 60 * 60_000, props },
+    ]);
+    await until(() => activityStarts.length > 0, 10_000);
+    await wait(500);
+    // Only A's own iPhone, once, with the props as the phone sent them.
+    assert.deepEqual(
+      activityStarts.map((s) => s.token),
+      [startA],
+    );
+    const aps = activityStarts[0].aps;
+    assert.equal(aps.event, 'start');
+    assert.deepEqual(aps['content-state'], { name: 'TimerActivity', props });
+    assert.equal(aps['stale-date'], Math.floor((at + 60_000) / 1000));
+
+    // Cleared: nothing more starts. Unusable lists are refused.
+    await ea.client.setMornings([]);
+    await assert.rejects(ea.client.setMornings([{ at, until: at, props }]));
+    await assert.rejects(
+      ea.client.setMornings([{ at: Date.now() + 1000, until: Date.now() + 60_000, props: '{"name":"Micky"}' }]),
+    );
   });
 
   it('leaves out reminders a phone does not want: kind and duty days', async () => {
