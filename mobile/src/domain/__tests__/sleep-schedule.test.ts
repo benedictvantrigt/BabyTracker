@@ -12,6 +12,7 @@ import {
   newerAgeStage,
   normalizeCustomSchedule,
   removeNap,
+  scheduleDayEnd,
   setNapTime,
   toClockMinute,
   isNewStage,
@@ -394,5 +395,39 @@ describe('own schedule (#126)', () => {
     expect(newerAgeStage({ ...twoNaps, ageStage: 'w12' }, fourMonths, at(12))?.id).toBe('m4');
     expect(newerAgeStage({ ...twoNaps, ageStage: '' }, fourMonths, at(12))).toBeNull();
     expect(newerAgeStage({ ...twoNaps, ageStage: 'w12' }, kid('M'), at(12))).toBeNull();
+  });
+});
+
+describe('scheduleDayEnd (#136)', () => {
+  it("ends the day at the age schedule's bedtime, shifted with the day start", () => {
+    // The 4-month stage goes to bed at 19:00 for a day that starts at 07:00.
+    expect(scheduleDayEnd(settings, fourMonths, at(12))).toBe(19 * 60);
+    expect(scheduleDayEnd({ ...settings, dayStartMinute: 7 * 60 + 30 }, fourMonths, at(12))).toBe(
+      19 * 60 + 30,
+    );
+  });
+
+  it("follows the own schedule's bedtime", () => {
+    const customSchedule: CustomSchedule = {
+      naps: [{ start: 9 * 60, end: 10 * 60 }],
+      bedtime: 18 * 60 + 45,
+      ageStage: '',
+    };
+    expect(
+      scheduleDayEnd({ ...settings, useCustomSchedule: true, customSchedule }, fourMonths, at(12)),
+    ).toBe(18 * 60 + 45);
+  });
+
+  it('leaves the day end to "Day ends" without a schedule', () => {
+    expect(scheduleDayEnd({ ...settings, sleepSchedule: false }, fourMonths, at(12))).toBeNull();
+    expect(scheduleDayEnd(settings, null, at(12))).toBeNull();
+    expect(scheduleDayEnd(settings, kid('M', null), at(12))).toBeNull();
+    const sleepOff = {
+      ...settings.dashboardLayout,
+      off: ['sleep'],
+    } as typeof settings.dashboardLayout;
+    expect(
+      scheduleDayEnd({ ...settings, dashboardLayout: sleepOff }, fourMonths, at(12)),
+    ).toBeNull();
   });
 });

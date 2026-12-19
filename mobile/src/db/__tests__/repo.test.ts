@@ -180,7 +180,10 @@ describe('Repo', () => {
     const sleep = await repo.startTimer(child.id, 'sleep', { nap: true });
     advance(30_000);
     expect(await repo.stopEntry(sleep.id)).toBe('stopped');
-    const feed = await repo.startTimer(child.id, 'feeding', { type: 'breast_milk', method: 'left' });
+    const feed = await repo.startTimer(child.id, 'feeding', {
+      type: 'breast_milk',
+      method: 'left',
+    });
     advance(5_000);
     expect(await repo.stopEntry(feed.id)).toBe('stopped');
     const tummy = await repo.startTimer(child.id, 'tummy', {});
@@ -251,6 +254,22 @@ describe('Repo', () => {
     expect(s.awakeWindowMinutes).toBe(105);
     expect(s.feedAlarmNight).toBe(false);
     expect(s.feedIntervalMinutes).toBe(240);
+  });
+
+  it('ends the day at the schedule\'s bedtime but syncs the stored "Day ends" (#136)', async () => {
+    const { repo } = await setup();
+    await repo.startSync({ familyId: 'f', relayUrl: 'https://relay.example', lastSeq: 0 }, false, [
+      { id: 'me', addedBy: null },
+    ]);
+    // Born 1 Aug, so 12 weeks on 26 Oct: that stage goes to bed at 19:00.
+    expect((await repo.getSettings()).dayEndMinute).toBe(19 * 60);
+    await repo.updateSettings({ sleepSchedule: false });
+    expect((await repo.getSettings()).dayEndMinute).toBe(19 * 60 + 30);
+    await repo.updateSettings({ sleepSchedule: true, napLeadMinutes: 20 });
+    const sent = (await repo.outboxBatch(100))
+      .map((r) => JSON.parse(r.body))
+      .filter((b) => b.type === 'settings');
+    expect(sent[sent.length - 1].row.values.dayEndMinute).toBe(19 * 60 + 30);
   });
 
   it('stores the dashboard layout and drops unknown cards', async () => {

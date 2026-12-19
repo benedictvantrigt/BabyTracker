@@ -1,6 +1,6 @@
 import { normalizeDashboard } from '@/domain/dashboard';
 import { normalizeDutyDays } from '@/domain/duty-days';
-import { normalizeCustomSchedule } from '@/domain/sleep-schedule';
+import { normalizeCustomSchedule, scheduleDayEnd } from '@/domain/sleep-schedule';
 import { normalizeTags, tagsByUse } from '@/domain/tags';
 import { isTooShortToKeep, validateEntry } from '@/domain/entries';
 import { normalizeWidgetLayout, type WidgetLayout } from '@/domain/widget-layout';
@@ -202,7 +202,7 @@ export class Repo {
         'INSERT INTO children (id, name, birth_date, created_at, updated_at) VALUES (?, ?, ?, ?, ?)',
         [child.id, child.name, child.birthDate, now, now],
       );
-      const settings = await this.getSettings();
+      const settings = await this.storedSettings();
       if (!settings.activeChildId) await this.writeSetting('activeChildId', child.id);
       await this.enqueue({ type: 'child', row: child });
     });
@@ -413,7 +413,20 @@ export class Repo {
 
   // Settings
 
+  /**
+   * The settings in use. With a sleep schedule the day ends at its bedtime (#136), so
+   * `dayEndMinute` is that bedtime; the stored "Day ends" applies with the awake window.
+   */
   async getSettings(): Promise<Settings> {
+    const settings = await this.storedSettings();
+    const children = await this.listChildren();
+    const child = children.find((c) => c.id === settings.activeChildId) ?? children[0] ?? null;
+    const dayEnd = scheduleDayEnd(settings, child, this.deps.now());
+    return dayEnd === null ? settings : { ...settings, dayEndMinute: dayEnd };
+  }
+
+  /** The settings as stored: what is synced to the partner's phone. */
+  private async storedSettings(): Promise<Settings> {
     const rows = await this.db.getAllAsync<{ key: string; value: string }>(
       'SELECT key, value FROM settings',
       [],
@@ -488,7 +501,7 @@ export class Repo {
   }
 
   private async enqueueSharedSettings(updatedAt: number): Promise<void> {
-    const settings = await this.getSettings();
+    const settings = await this.storedSettings();
     const values = Object.fromEntries(
       SHARED_SETTINGS.map((k) => [k, settings[k]]),
     ) as SharedSettings;
@@ -715,7 +728,7 @@ export class Repo {
             applied += 1;
           }
         } else if (change.type === 'member') {
-              const row = await this.memberRow(change.row.id);
+          const row = await this.memberRow(change.row.id);
           const current = row ? toMember(row) : null;
           // Removal is final: a copy from before it never brings the phone back.
           if (current?.removedAt != null) continue;
