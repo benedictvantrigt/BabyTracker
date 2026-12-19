@@ -5,13 +5,16 @@ import { Alert, StyleSheet, TextInput, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, Field } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { useAppData } from '@/data/app-data';
+import { MAX_PHONE_NAME, cleanPhoneName } from '@/domain/phone-name';
 import { formatClock, formatDate, startOfLocalDay } from '@/domain/time';
 import { useTheme } from '@/hooks/use-theme';
-import { DEFAULT_RELAY_URL, useSync } from '@/sync/app-sync';
+import { DEFAULT_RELAY_URL, phoneName, useSync } from '@/sync/app-sync';
 import type { FamilyDevice } from '@/sync/engine';
 
 export function PartnerSyncCard() {
   const sync = useSync();
+  const { settings } = useAppData();
   const { status } = sync;
   const theme = useTheme();
   const [relayUrl, setRelayUrl] = useState(DEFAULT_RELAY_URL);
@@ -100,6 +103,7 @@ export function PartnerSyncCard() {
           Log on both phones and see the same timeline. Everything is end-to-end encrypted: the sync
           server only stores data it cannot read.
         </ThemedText>
+        <PhoneNameField />
         {!DEFAULT_RELAY_URL && (
           <Field label="Sync server">
             <TextInput
@@ -158,7 +162,7 @@ export function PartnerSyncCard() {
                 {!d.trusted
                   ? 'Unknown phone'
                   : d.thisPhone
-                    ? `${d.name ?? 'Phone'} (this phone)`
+                    ? `${phoneName(settings.phoneName)} (this phone)`
                     : (d.name ?? 'Phone')}
               </ThemedText>
               <ThemedText type="small" themeColor="textSecondary">
@@ -170,17 +174,18 @@ export function PartnerSyncCard() {
             {!d.thisPhone && <Button label="Remove" variant="danger" onPress={() => remove(d)} />}
           </View>
         ))}
+      <PhoneNameField />
       {unknown.length > 0 && (
         <ThemedText type="small" style={{ color: theme.danger }} testID="unknown-phone-warning">
           The sync server lists a phone that none of your phones added. It gets no encryption key
-          from this phone and cannot read your log. Remove it; if it keeps coming back, stop
-          syncing and start a new family.
+          from this phone and cannot read your log. Remove it; if it keeps coming back, stop syncing
+          and start a new family.
         </ThemedText>
       )}
       {safetyCode && devices !== null && devices.length > 1 && (
         <ThemedText type="small" themeColor="textSecondary" testID="safety-code">
-          Safety code: {safetyCode}. It is the same on each of your phones when they trust the
-          same phones; compare it with your partner.
+          Safety code: {safetyCode}. It is the same on each of your phones when they trust the same
+          phones; compare it with your partner.
         </ThemedText>
       )}
       <ThemedText type="small" themeColor="textSecondary" testID="reminder-delivery">
@@ -203,6 +208,38 @@ export function PartnerSyncCard() {
       <Button label="Stop syncing on this phone" variant="danger" onPress={leave} />
       <Button label="Delete family" variant="danger" onPress={deleteAll} />
     </Card>
+  );
+}
+
+/**
+ * This phone's name for the other phones (#135). Saved when typing ends; empty brings back
+ * the phone's own name. The other phones see it after the next sync.
+ */
+export function PhoneNameField() {
+  const { repo, settings } = useAppData();
+  const theme = useTheme();
+  const [draft, setDraft] = useState(settings.phoneName);
+  const save = () => {
+    const name = cleanPhoneName(draft);
+    setDraft(name);
+    if (name !== settings.phoneName) repo.updateSettings({ phoneName: name }).catch(() => {});
+  };
+  return (
+    <Field label="This phone’s name">
+      <TextInput
+        value={draft}
+        onChangeText={setDraft}
+        onBlur={save}
+        onSubmitEditing={save}
+        testID="phone-name"
+        placeholder={phoneName('')}
+        placeholderTextColor={theme.textSecondary}
+        maxLength={MAX_PHONE_NAME}
+        returnKeyType="done"
+        autoCorrect={false}
+        style={[styles.input, { color: theme.text, borderColor: theme.border }]}
+      />
+    </Field>
   );
 }
 

@@ -18,6 +18,7 @@ import ReminderKey from '../../modules/reminder-key';
 
 import { useAppData } from '@/data/app-data';
 import { setAppSync } from '@/data/app-repo';
+import { phoneNameFor } from '@/domain/phone-name';
 import { liveStartToken, subscribeLiveStartToken } from '@/notifications/live-start';
 
 import type { FamilyDevice, SyncEngine } from './engine';
@@ -106,9 +107,9 @@ function shareReminderKey(engine: SyncEngine | null) {
   }
 }
 
-/** This phone's name as shown to the other phones (sealed on the sync server). */
-function deviceName(): string {
-  return Device.deviceName ?? Device.modelName ?? 'Phone';
+/** This phone's name as shown to the other phones (sealed on the sync server, #135). */
+export function phoneName(setName: string): string {
+  return phoneNameFor(setName, Device.deviceName, Device.modelName);
 }
 
 /**
@@ -198,6 +199,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   const remindersHere =
     settings.napReminders || settings.feedRemindersDay || settings.feedAlarmNight;
   const filterKey = JSON.stringify(reminderFilterFor(settings, currentTimeZone()));
+  const name = phoneName(settings.phoneName);
   // What was last sent, so the same registration goes out once. On iOS, fetching the token
   // fires the token listener again: without this the two kept triggering each other and
   // sent hundreds of registrations a second while the app was open.
@@ -219,6 +221,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         remindersHere,
         filterKey,
         startToken,
+        name,
       ]);
       if (cancelled || registered.current === key) return;
       registered.current = key;
@@ -226,7 +229,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
         const { push } = await current.client.updateDevice(
           token,
           remindersHere,
-          current.sealLabel(deviceName()),
+          current.sealLabel(name),
           JSON.parse(filterKey) as ReminderFilter,
           startToken ?? undefined,
         );
@@ -244,7 +247,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       subscription.remove();
     };
-  }, [status.enabled, remindersHere, filterKey, startToken, repo]);
+  }, [status.enabled, remindersHere, filterKey, startToken, name, repo]);
 
   useEffect(() => {
     loadEngine(deps).then(attach, () => attach(null));

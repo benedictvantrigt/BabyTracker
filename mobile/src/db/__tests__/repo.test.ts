@@ -180,7 +180,10 @@ describe('Repo', () => {
     const sleep = await repo.startTimer(child.id, 'sleep', { nap: true });
     advance(30_000);
     expect(await repo.stopEntry(sleep.id)).toBe('stopped');
-    const feed = await repo.startTimer(child.id, 'feeding', { type: 'breast_milk', method: 'left' });
+    const feed = await repo.startTimer(child.id, 'feeding', {
+      type: 'breast_milk',
+      method: 'left',
+    });
     advance(5_000);
     expect(await repo.stopEntry(feed.id)).toBe('stopped');
     const tummy = await repo.startTimer(child.id, 'tummy', {});
@@ -361,6 +364,16 @@ describe('Repo', () => {
     const before = await repo.outboxBatch(100);
     await repo.updateSettings({ napReminders: false, feedAlarmNight: false });
     expect(await repo.outboxBatch(100)).toEqual(before);
+  });
+
+  it('keeps the phone name on this phone: it goes out as the device label (#135)', async () => {
+    const { repo } = await setup();
+    const state = { familyId: 'f', relayUrl: 'https://relay.example', lastSeq: 0 };
+    await repo.startSync(state, false, [{ id: 'me', addedBy: null }]);
+    const before = await repo.outboxBatch(100);
+    await repo.updateSettings({ phoneName: 'Dad’s iPhone' });
+    expect(await repo.outboxBatch(100)).toEqual(before);
+    expect((await repo.getSettings()).phoneName).toBe('Dad’s iPhone');
   });
 
   it('shares night sleep with the partner phones', async () => {

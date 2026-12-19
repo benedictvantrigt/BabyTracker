@@ -5,6 +5,7 @@ import { Alert, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { PhoneNameField } from '@/components/partner-sync-card';
 import { Button, Card } from '@/components/ui';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useAppData } from '@/data/app-data';
@@ -73,6 +74,13 @@ export default function JoinScreen() {
           On your partner’s phone open Settings → Partner sync → Invite. Scan the QR code shown
           there, or paste the code they sent you.
         </ThemedText>
+
+        <Card>
+          <PhoneNameField />
+          <ThemedText type="small" themeColor="textSecondary">
+            How this phone shows on your partner’s phone, for example “Dad’s iPhone”.
+          </ThemedText>
+        </Card>
 
         {scanning ? (
           <Card>
