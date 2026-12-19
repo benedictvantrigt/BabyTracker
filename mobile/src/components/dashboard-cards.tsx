@@ -24,6 +24,7 @@ import { refluxWindow } from '@/domain/reflux';
 import { nextFeedAt, nextNapAt } from '@/domain/reminders';
 import {
   isNewStage,
+  SCHEDULE_HEALTH_NOTE,
   scheduleStatus,
   slotLabel,
   totalSleepTarget,
@@ -273,11 +274,18 @@ function DayPlan({
           <ThemedText type="small" themeColor="textSecondary">
             {`Day sleep ${formatDuration(schedule.daySleptMs)} of ${formatTarget(daySleep)}`}
           </ThemedText>
+          <ThemedText type="small" themeColor="textSecondary" testID="schedule-health-note">
+            {schedule.stage.custom ? HEALTH_NOTE_OWN : SCHEDULE_HEALTH_NOTE}
+          </ThemedText>
         </>
       )}
     </View>
   );
 }
+
+/** With an own schedule the times are the family's; the targets still come from the age stage. */
+const HEALTH_NOTE_OWN =
+  'The sleep targets come from the age schedule: general guidance, not medical advice. Ask your doctor or child health nurse if you have concerns.';
 
 /** A target in minutes, or a range of them: "16h", "4h 30m", "15h 30m–17h 30m". */
 function formatTarget([min, max]: [number, number]): string {

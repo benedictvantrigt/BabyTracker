@@ -7,6 +7,15 @@ import type { CustomSchedule, Entry, EntryOf, Settings } from './types';
 // guide gives two times ("15.30/15.45 - 17.00"), the later start and the earlier end are used:
 // the other one is optional extra sleep. Likewise the later of two bedtimes.
 
+/**
+ * Shown with the schedule in the app (#44): where the stages come from, and that they are no
+ * medical advice. Apple guideline 1.4.1 and Play's health content policy look at this.
+ */
+export const SCHEDULE_HEALTH_NOTE =
+  'The age schedule is an example day rhythm per age, put together from parenting guides. ' +
+  'Every baby is different. This is general guidance, not medical advice: ask your doctor ' +
+  'or child health nurse if you have concerns.';
+
 /** Reference wake-up time the schedule times are written for. */
 const BASE_DAY_START = 7 * 60;
 

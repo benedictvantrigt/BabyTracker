@@ -42,6 +42,7 @@ import {
   newerAgeStage,
   planDay,
   removeNap,
+  SCHEDULE_HEALTH_NOTE,
   setNapTime,
   stageFor,
   toClockMinute,
@@ -384,6 +385,9 @@ function AboutCard() {
       <ThemedText type="small" themeColor="textSecondary">
         {`Napchime ${Constants.expoConfig?.version ?? ''}`.trim()}
       </ThemedText>
+      <ThemedText type="small" themeColor="textSecondary" testID="about-health-note">
+        {SCHEDULE_HEALTH_NOTE}
+      </ThemedText>
       <Button
         label="Privacy policy"
         onPress={() =>
@@ -477,6 +481,9 @@ function SleepCard({
               Set the date of birth, or pick a stage, to use the schedule.
             </ThemedText>
           )}
+          <ThemedText type="small" themeColor="textSecondary" testID="schedule-health-note">
+            {SCHEDULE_HEALTH_NOTE}
+          </ThemedText>
         </>
       )}
       {mode === 'custom' && settings.customSchedule && (
