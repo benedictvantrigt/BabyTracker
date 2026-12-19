@@ -2,7 +2,7 @@
 // function may only use its props, its environment and the Expo UI components and modifiers,
 // nothing else from this file or the app (expo-widgets bundles it on its own).
 //
-// Sleep, Wet and Solid queue a tap in the widget's props and redraw at once. The tap's intent
+// Sleep, Wet and Solid queue a tap in the widget's props and redraw at once, with a check mark. The tap's intent
 // runs in the app's process (patched in scripts/patch-expo-widgets.js), which wakes the app in
 // the background to write the entry and sync it: see home-widget-sync.ios.ts. Feed opens the
 // feeding screen, like on Android.
@@ -70,9 +70,9 @@ const HomeWidget = (props: HomeWidgetProps, environment: WidgetEnvironment<HomeW
       ...(props.taps ?? []),
       { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, target, at: Date.now() },
     ],
-    sleeping: target === 'sleep' ? !props.sleeping : props.sleeping,
-    // Not null: the props go back into UserDefaults, which drops anything with a null.
-    confirmed: target === 'sleep' ? '' : label,
+    // The tapped button keeps a check mark until the app has saved the tap and redrawn the
+    // widget (#134): Sleep / Wake then flips, a diaper keeps it a moment longer.
+    confirmed: label,
   });
 
   const label = (text: string, fill: boolean) => (

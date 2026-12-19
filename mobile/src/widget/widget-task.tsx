@@ -102,6 +102,14 @@ async function widgetTaskHandler(props: WidgetTaskHandlerProps): Promise<void> {
     await afterWidgetWrite(repo, inApp).catch(() => {});
   }
   if (props.widgetAction === 'WIDGET_CLICK') {
+    // The check mark first, before the tap is saved (#134): it stays until the result shows,
+    // the new Sleep / Wake button or the diaper's check mark below.
+    const tapped = props.clickActionData?.label;
+    if (typeof tapped === 'string') {
+      props.renderWidget(
+        await renderSummary(repo, props.widgetInfo, undefined, Date.now(), tapped),
+      );
+    }
     const { wrote, confirmed } = await serial(() =>
       handleClick(repo, props.clickAction, props.clickActionData),
     );

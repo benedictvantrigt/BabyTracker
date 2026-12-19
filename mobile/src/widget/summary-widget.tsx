@@ -37,7 +37,12 @@ function rowActions(row: WidgetRow, summary: WidgetSummary, feedingUri: string):
       return [{ label: 'Feed', clickAction: 'OPEN_URI', clickActionData: { uri: feedingUri } }];
     case 'sleep':
       return [
-        { label: summary.sleeping ? 'Wake' : 'Sleep', clickAction: WIDGET_ACTION.toggleSleep },
+        {
+          label: summary.sleeping ? 'Wake' : 'Sleep',
+          clickAction: WIDGET_ACTION.toggleSleep,
+          // Back with the tap: the button shows its check mark until Sleep / Wake flips (#134).
+          clickActionData: { label: summary.sleeping ? 'Wake' : 'Sleep' },
+        },
       ];
     case 'diaper':
       return [diaper('Wet', true, false), diaper('Solid', false, true)];
