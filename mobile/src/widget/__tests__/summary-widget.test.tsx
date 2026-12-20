@@ -84,6 +84,17 @@ describe('SummaryWidget', () => {
     expect(wet?.props.clickActionData).toEqual({ wet: true, solid: false, label: 'Wet' });
   });
 
+  it('gives Sleep / Wake its label back with the tap, for the check mark (#134)', () => {
+    const tree = buildWidgetTree(
+      <SummaryWidget summary={summary} feedingUri="x://" dark={false} confirmed="Wake" />,
+    );
+    const nodes = flatten(tree);
+    const texts = nodes.filter((n) => n.type === 'TextWidget').map((n) => n.props.text);
+    expect(texts).toContain('✓ Wake');
+    const wake = nodes.find((n) => n.props.clickAction === WIDGET_ACTION.toggleSleep);
+    expect(wake?.props.clickActionData).toEqual({ label: 'Wake' });
+  });
+
   it('asks to open the app when there is no baby yet', () => {
     const tree = buildWidgetTree(<SummaryWidget summary={null} feedingUri="x://" dark={false} />);
     expect(tree.props.clickAction).toBe('OPEN_APP');
