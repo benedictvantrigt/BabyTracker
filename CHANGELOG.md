@@ -5,6 +5,11 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+- Android widget: no longer shrinks now and then to a thin strip with its text and buttons cut
+  off (#145). A widget size measured from a tap during a launcher animation was kept for every
+  later drawing; such a size is now only used near the size the launcher reports, and a widget
+  drawn too low already mends itself at its next redraw (`scripts/patch-android-widget.js`).
+
 ## [0.17.1] — 2026-12-20 — TestFlight release of 0.17.0
 
 - No app changes from 0.17.0. A new build so it reaches the external TestFlight testers: the
