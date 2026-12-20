@@ -1,0 +1,38 @@
+
+ ⛅️ wrangler 4.152.0
+────────────────────
+Your Worker has access to the following bindings:
+Binding                                    Resource                  Mode
+env.FAMILY (Family)                        Durable Object            local
+env.REGISTRY (Registry)                    Durable Object            local
+env.IP_LIMIT (600 requests/60s)            Rate Limit                local
+env.FAMILY_LIMIT (300 requests/60s)        Rate Limit                local
+env.APNS_TOPIC ("com.napchime.app")        Environment Variable      local
+env.MAX_FAMILIES ("400")                   Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:8787
+[wrangler:info] GET /health 200 OK (46ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q 201 Created (54ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (14ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (12ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (8ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/invites 201 Created (10ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (11ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (9ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/join 201 Created (20ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (11ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (11ms)
+[wrangler:info] PUT /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/device 200 OK (77ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (32ms)
+[wrangler:info] PUT /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/reminders 200 OK (37ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/devices 200 OK (20ms)
+[wrangler:info] POST /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (10ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (8ms)
+[wrangler:info] PUT /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/reminders 200 OK (57ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/devices 200 OK (7ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (124ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/devices 200 OK (204ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/changes 200 OK (15ms)
+[wrangler:info] GET /v1/families/bpxiiFJ95X6TAVnJ5DIR5Q/devices 200 OK (34ms)
+[wrangler:warn] The Workers runtime crashed unexpectedly and is being restarted (crash #1). Any additional runtime output above may indicate the cause.
