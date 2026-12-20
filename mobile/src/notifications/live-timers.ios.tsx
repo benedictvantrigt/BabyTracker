@@ -110,6 +110,38 @@ const TimerActivity = createLiveActivity<TimerActivityProps>('TimerActivity', (p
         modifiers={[progressViewStyle('linear'), tint(c.accent), labelsHidden()]}
       />
     ) : null;
+  // Past its stale date (#125): only the awake timer has one, the day end. iOS keeps a stale
+  // Live Activity on screen until the app ends it, so instead of counting on into the night
+  // it says the day is over, without a clock, button or bar.
+  if (env.isStale) {
+    const quiet = (c: TimerPalette, size: number | null) => (
+      <HStack spacing={10}>
+        {size !== null && <Image systemName="moon.stars.fill" size={size} color={c.accent} />}
+        <VStack alignment="leading" spacing={2}>
+          <Text modifiers={[font({ textStyle: 'headline' }), foregroundStyle(c.title)]}>
+            Day ended
+          </Text>
+          <Text modifiers={[font({ textStyle: 'subheadline' }), foregroundStyle(c.accent)]}>
+            The awake timer is off for the night
+          </Text>
+        </VStack>
+        <Spacer />
+      </HStack>
+    );
+    return {
+      banner: (
+        <VStack modifiers={[padding({ all: 16 }), activityBackgroundTint(banner.background)]}>
+          {quiet(banner, 24)}
+        </VStack>
+      ),
+      compactLeading: <Image systemName="moon.stars.fill" size={16} color={island.accent} />,
+      compactTrailing: <Text modifiers={[foregroundStyle(island.clock)]}>Night</Text>,
+      minimal: <Image systemName="moon.stars.fill" size={14} color={island.accent} />,
+      expandedLeading: <Image systemName="moon.stars.fill" size={22} color={island.accent} />,
+      expandedTrailing: <Spacer />,
+      expandedBottom: quiet(island, null),
+    };
+  }
   return {
     banner: (
       <VStack
