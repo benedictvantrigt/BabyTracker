@@ -5,6 +5,26 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+## [0.17.0] — 2026-12-20 — Night at bedtime, widget feedback, phone names
+
+- The day ends at the sleep schedule's bedtime (#136). With a sleep schedule (age or own) and
+  the Sleep card on, the night starts at its bedtime: sleep starting after it is the night,
+  feed reminders turn into night alarms and the awake timer ends. Settings → Day shows "Day
+  ends: At bedtime, 19:00". With the awake window, "Day ends" is set by hand as before, and
+  that value is what syncs. With the defaults the night now starts at 19:00 instead of 19:30.
+- iPhone: at the day end the lock-screen awake timer shows "Day ended" without a clock, button
+  or bar, instead of counting on into the night until the app was opened (#125). iOS keeps the
+  activity on screen until the app ends it.
+- Widget: the tapped button shows "✓" at once and keeps it until the widget shows the result
+  (#134). Sleep / Wake shows "✓ Sleep" until it switches to Wake; on iPhone it no longer flips
+  before the app has saved the tap. On Android the check mark is drawn before the tap is saved.
+- Partner sync: a name per phone (#135). "This phone's name" in Settings → Partner sync and on
+  the join screen; empty uses the device name as before. Since iOS 16 that is just "iPhone",
+  so every iPhone looked the same. The name is sent sealed, as the device label.
+- The sleep schedule says where it comes from and that it is general guidance, not medical
+  advice: in the expanded Today's plan, under the age schedule in Settings and in About (#44).
+- Tests: one timestamp per diaper change in the sync tests, which failed now and then.
+
 ## [0.16.0] — 2026-12-14 — Own sleep schedule, morning awake timer
 
 - Own sleep schedule (#126): Settings → Sleep → "Plan naps by" has a third choice, *Own
