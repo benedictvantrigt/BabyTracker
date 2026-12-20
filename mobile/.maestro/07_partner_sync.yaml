@@ -18,6 +18,18 @@ name: Join a partner's family and sync both ways
 - tapOn: 'Join your partner'
 # The join screen's own text (the welcome screen has a "Join your partner" button too).
 - assertVisible: 'OR PASTE THE CODE'
+# Name this phone first (#135); it shows in the family list below.
+- tapOn:
+    id: 'phone-name'
+- inputText: 'Test phone'
+- runFlow:
+    file: subflows/dismiss-keyboard.yaml
+    env:
+      LABEL: 'How this phone shows.*'
+- scrollUntilVisible:
+    element:
+      id: 'invite-code'
+    centerElement: true
 - tapOn:
     id: 'invite-code'
 - inputText: ${INVITE}
@@ -25,6 +37,9 @@ name: Join a partner's family and sync both ways
     file: subflows/dismiss-keyboard.yaml
     env:
       LABEL: 'OR PASTE THE CODE'
+- scrollUntilVisible:
+    element: 'Join'
+    centerElement: true
 - tapOn: 'Join'
 - takeScreenshot: 07-after-join-tap
 # The partner's child and feed arrive from the relay; the emulator can be slow here.
@@ -54,5 +69,5 @@ name: Join a partner's family and sync both ways
       id: 'sync-status'
       text: 'Synced at .*'
     direction: UP
-- assertVisible: '.*\(this phone\)'
+- assertVisible: 'Test phone \(this phone\)'
 - takeScreenshot: 07-sync-settings

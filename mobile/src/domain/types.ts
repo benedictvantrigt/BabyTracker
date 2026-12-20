@@ -195,6 +195,11 @@ export interface Settings {
    * mode and Focus (per phone, not synced). Elsewhere the setting has no effect.
    */
   nightFeedAlarmKit: boolean;
+  /**
+   * This phone's name in partner sync (#135, per phone, not synced as a setting: it goes to
+   * the other phones as the sealed device label). Empty: the phone's own device name.
+   */
+  phoneName: string;
   /** Reflux timer (#93): keep the baby upright for a while after each milk feed. */
   refluxTimer: boolean;
   /** How long the baby stays upright after a feed, in minutes. */
@@ -242,4 +247,5 @@ export const DEFAULT_SETTINGS: Settings = {
   nightFeedAlarmKit: true,
   refluxTimer: false,
   refluxMinutes: 30,
+  phoneName: '',
 };
