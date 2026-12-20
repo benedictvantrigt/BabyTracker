@@ -1,0 +1,43 @@
+
+ ⛅️ wrangler 4.152.0
+────────────────────
+Your Worker has access to the following bindings:
+Binding                                    Resource                  Mode
+env.FAMILY (Family)                        Durable Object            local
+env.REGISTRY (Registry)                    Durable Object            local
+env.IP_LIMIT (600 requests/60s)            Rate Limit                local
+env.FAMILY_LIMIT (300 requests/60s)        Rate Limit                local
+env.APNS_TOPIC ("com.napchime.app")        Environment Variable      local
+env.MAX_FAMILIES ("400")                   Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] Ready on http://127.0.0.1:8787
+[wrangler:info] GET /health 200 OK (243ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA 201 Created (440ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (19ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (22ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (13ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA/invites 201 Created (24ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (10ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (13ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA/join 201 Created (7630ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (1069ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (356ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (1093ms)
+[wrangler:info] PUT /v1/families/PmY-vl_YP9cYdKFyaFNemA/reminders 200 OK (562ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (404ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (1142ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (41ms)
+[wrangler:info] POST /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (436ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (58ms)
+[wrangler:info] PUT /v1/families/PmY-vl_YP9cYdKFyaFNemA/reminders 200 OK (16ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (36ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (80ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (31ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (1638ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (55ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (176ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (47ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/changes 200 OK (53ms)
+[wrangler:info] GET /v1/families/PmY-vl_YP9cYdKFyaFNemA/devices 200 OK (40ms)
+[wrangler:warn] The Workers runtime crashed unexpectedly and is being restarted (crash #1). Any additional runtime output above may indicate the cause.

@@ -1,0 +1,73 @@
+2026-12-20 10:00:41.679 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:33.289 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:33.300 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:33.337 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:33.799 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:43.444 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:43.445 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:02:43.460 xcodebuild[84591:216810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-20 10:03:28.091 xcodebuild[84591:216810] [MT] IDETestOperationsObserverDebug: 166.861 elapsed -- Testing started completed.
+2026-12-20 10:03:28.092 xcodebuild[84591:216810] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-20 10:03:28.092 xcodebuild[84591:216810] [MT] IDETestOperationsObserverDebug: 166.861 sec, +166.861 sec -- end
+2026-12-20 10:03:29.753 xcodebuild[84591:216810] [MT] IDEResultKit: Warning: While writing a result bundle to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/maestro_xctestrunner_xcodebuild_output1034331178488120162/Logs/Test/Test-maestro-driver-ios-2026.12.20_10-00-40-+0000.xcresult, not all contents have been imported, as the Staging directory still contains the following files/directories: ["1_Test"]
+2026-12-20 10:03:29.813 xcodebuild[84591:216810] [MT] IDETesting: Result bundle saving failed with error: Error Domain=IDEFoundationErrorDomain Code=12 "The result bundle could not be saved due to multiple errors: failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory"), The operation couldn’t be completed. (XCResultKit_CASDB.FileBackedCASDatabase.Error error 0.)" UserInfo={NSUnderlyingError=0x7cc437ac40 {Error Domain=IDEFoundation.ResultBundleError Code=2 "failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory")"}, NSLocalizedDescription=The result bundle could not be saved due to multiple errors: failed to import activity log, underlying error: fileSystemFailure(reason: "mkstemp: No such file or directory"), The operation couldn’t be completed. (XCResultKit_CASDB.FileBackedCASDatabase.Error error 0.)}.
+Failing tests:
+	maestro_driver_iosUITests.testHttpServer()
+
+** TEST EXECUTE FAILED **
+
+44
+    t =     0.00s Set Up
+    t =     0.00s Tear Down
+Test Case '-[maestro_driver_iosUITests.SwipeRouteHandlerV2ClassificationTests testXCTFutureCode1000WithUnrelatedMessageStaysInternal]' passed (0.038 seconds).
+Test Suite 'SwipeRouteHandlerV2ClassificationTests' passed at 2026-12-20 10:01:04.682.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.376 (0.404) seconds
+Test Suite 'maestro_driver_iosUITests' started at 2026-12-20 10:01:04.684.
+    t =      nans Suite Set Up
+Test Case '-[maestro_driver_iosUITests.maestro_driver_iosUITests testHttpServer]' started.
+    t =     0.00s Start Test at 2026-12-20 10:01:04.687
+    t =     0.00s Set Up
+2026-12-20 10:01:04.689078+0000 maestro-driver-iosUITests-Runner[85098:219922] [maestro_driver_iosUITests] Will start HTTP server
+2026-12-20 10:01:05.038674+0000 maestro-driver-iosUITests-Runner[85098:218616] [FlyingFox] starting server 127.0.0.1:58399
+objc[85098]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Ypp98U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109828310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Ypp98U/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1063e4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-20 10:01:05.079556+0000 maestro-driver-iosUITests-Runner[85098:220250] [FlyingFox] <127.0.0.1> open connection
+2026-12-20 10:01:05.086076+0000 maestro-driver-iosUITests-Runner[85098:220250] [FlyingFox] <127.0.0.1> request: GET /status
+2026-12-20 10:01:05.621844+0000 maestro-driver-iosUITests-Runner[85098:218616] [FlyingFox] <127.0.0.1> open connection
+2026-12-20 10:01:05.659195+0000 maestro-driver-iosUITests-Runner[85098:220250] [FlyingFox] <127.0.0.1> request: POST /deviceInfo
+    t =     1.17s Getting device orientation
+2026-12-20 10:01:05.941828+0000 maestro-driver-iosUITests-Runner[85098:218178] Using singleton test manager
+2026-12-20 10:01:05.977158+0000 maestro-driver-iosUITests-Runner[85098:218178] Detected running apps: ["com.napchime.app.acc"]
+    t =     1.31s Getting device orientation
+    t =     1.32s Find the Application 'com.napchime.app.acc'
+2026-12-20 10:01:06.449380+0000 maestro-driver-iosUITests-Runner[85098:218178] Device orientation is 1
+2026-12-20 10:01:31.749533+0000 maestro-driver-iosUITests-Runner[85098:220305] [FlyingFox] <127.0.0.1> request: POST /setPermissions
+2026-12-20 10:01:31.942493+0000 maestro-driver-iosUITests-Runner[85098:219922] [FlyingFox] <127.0.0.1> request: POST /terminateApp
+2026-12-20 10:01:31.948736+0000 maestro-driver-iosUITests-Runner[85098:218178] [Start] Terminating app com.napchime.app.acc
+    t =    27.26s Terminate com.napchime.app.acc:79509
+<unknown>:0: error: -[maestro_driver_iosUITests.maestro_driver_iosUITests testHttpServer] : Failed to terminate com.napchime.app.acc:79509: Failed to terminate com.napchime.app.acc:0
+    t =    87.95s Tear Down
+Test Case '-[maestro_driver_iosUITests.maestro_driver_iosUITests testHttpServer]' failed (87.948 seconds).
+2026-12-20 10:02:32.635636+0000 maestro-driver-iosUITests-Runner[85098:218178] [Default] Flushing outgoing messages to the IDE with timeout 600.00s
+2026-12-20 10:02:32.640710+0000 maestro-driver-iosUITests-Runner[85098:220250] [Default] Received confirmation that IDE processed remaining outgoing messages
+2026-12-20 10:02:35.290895+0000 maestro-driver-iosUITests-Runner[89022:228664] [Default] Running tests...
+2026-12-20 10:02:35.611752+0000 maestro-driver-iosUITests-Runner[89022:228664] snapshotKeyHonorModalViews configured to value: (null)
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-20 10:02:43.159.
+Test Suite 'maestro-driver-iosUITests.xctest' started at 2026-12-20 10:02:43.162.
+Test Suite 'maestro_driver_iosUITests' started at 2026-12-20 10:02:43.163.
+    t =      nans Suite Set Up
+    t =      nans Suite Tear Down
+Test Suite 'maestro_driver_iosUITests' passed at 2026-12-20 10:02:43.168.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.005) seconds
+Test Suite 'maestro-driver-iosUITests.xctest' passed at 2026-12-20 10:02:43.169.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+Test Suite 'Selected tests' passed at 2026-12-20 10:02:43.170.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.011) seconds
+
+Test session results, code coverage, and logs:
+	/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/maestro_xctestrunner_xcodebuild_output1034331178488120162/Logs/Test/Test-maestro-driver-ios-2026.12.20_10-00-40-+0000.xcresult
+
+Testing started
