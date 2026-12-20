@@ -174,7 +174,9 @@ jobs:
           notes=$(awk -v v="$version" '
             index($0, "## [" v "]") == 1 { on = 1; next }
             on && /^## \[/ { exit }
-            on { print }' ../CHANGELOG.md | sed '/./,$!d' | head -c 3900)
+            on { print }' ../CHANGELOG.md | sed '/./,$!d' |
+            # App Store Connect refuses symbols such as ✓ and emoji in "What to Test" (0.17.0).
+            perl -CSD -pe 's/[\p{So}\x{FE0F}]//g' | head -c 3900)
           [ -n "$notes" ] || notes="Napchime $version. See CHANGELOG.md for what changed."
           bash ../ci/.github/scripts/testflight-distribute.sh 6836845283 "$build" "$GROUP" \
             "Napchime $version"$'\n\n'"$notes"
