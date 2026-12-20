@@ -289,10 +289,12 @@ describe('push through the relay', () => {
     await publishReminders(a.repo, ea);
     // The log changes; replace with an immediate one to prove the earlier set was replaced,
     // not added to.
+    // One moment: two Date.now() calls can differ, and a diaper change has no duration.
+    const changed = Date.now();
     await a.repo.addEntry(child.id, {
       kind: 'diaper',
-      start: Date.now(),
-      end: Date.now(),
+      start: changed,
+      end: changed,
       data: { wet: true, solid: false },
     });
     await ea.sync();

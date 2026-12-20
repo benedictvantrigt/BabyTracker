@@ -78,10 +78,11 @@ describe('partner sync', () => {
     assert.equal(bEntries[0].kind, 'feeding');
 
     // B logs a diaper and starts a sleep; A sees both.
+    const changed = Date.now(); // one moment: a diaper change has no duration
     await b.repo.addEntry(child.id, {
       kind: 'diaper',
-      start: Date.now(),
-      end: Date.now(),
+      start: changed,
+      end: changed,
       data: { wet: true, solid: true },
     });
     const sleep = await b.repo.startTimer(child.id, 'sleep', { nap: true });

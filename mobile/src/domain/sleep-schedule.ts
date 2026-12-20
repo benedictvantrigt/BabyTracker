@@ -1,3 +1,4 @@
+import { isCardOn } from './dashboard';
 import { DAY, HOUR, MINUTE, formatDuration, startOfLocalDay } from './time';
 import type { CustomSchedule, Entry, EntryOf, Settings } from './types';
 
@@ -328,6 +329,27 @@ export function planDay(
     })),
     bedtimeAt: at(stage.bedtime),
   };
+}
+
+/**
+ * The end of the day when a sleep schedule is used (#136): its bedtime, as minutes after
+ * midnight, shifted with the day start like the nap times. Null without a schedule (awake
+ * window, or the Sleep card off), without a stage (no date of birth and none picked), or for a bedtime that would
+ * not fall after the day start; then the "Day ends" setting applies.
+ */
+export function scheduleDayEnd(
+  settings: Pick<Settings, 'sleepSchedule' | 'dayStartMinute' | 'dashboardLayout'> &
+    ScheduleSettings,
+  child: { birthDate: string | null; dueDate?: string | null } | null,
+  now: number,
+): number | null {
+  // With the Sleep card off the schedule is hidden in Settings: "Day ends" applies.
+  if (!settings.sleepSchedule || !child || !isCardOn(settings.dashboardLayout, 'sleep'))
+    return null;
+  const stage = stageFor(child, settings, now);
+  if (!stage) return null;
+  const minute = stage.stage.bedtime + settings.dayStartMinute - BASE_DAY_START;
+  return minute > settings.dayStartMinute && minute < 24 * 60 ? minute : null;
 }
 
 /** The planned nap a sleep starting at `start` belongs to, if any. */

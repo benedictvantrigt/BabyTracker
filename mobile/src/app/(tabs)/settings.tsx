@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
-import { Alert, AppState, Linking, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import {
+  Alert,
+  AppState,
+  Linking,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
 
 import NightAlarm from '../../../modules/night-alarm';
 import TimerNotification from '../../../modules/timer-notification';
@@ -38,6 +47,7 @@ import {
   copyStage,
   customScheduleProblems,
   customStage,
+  scheduleDayEnd,
   fromClockMinute,
   newerAgeStage,
   planDay,
@@ -52,6 +62,7 @@ import {
   DAY,
   formatClock,
   formatDuration,
+  formatMinuteOfDay,
   MINUTE,
   startOfLocalDay,
   toIsoDate,
@@ -76,6 +87,10 @@ const formatMinutes = (m: number) => formatDuration(m * MINUTE);
 
 export default function SettingsScreen() {
   const { repo, settings, activeChild } = useAppData();
+  // With a sleep schedule its bedtime ends the day (#136); the repo already put it in
+  // settings.dayEndMinute.
+  const [now] = useState(() => Date.now());
+  const bedtimeEndsDay = scheduleDayEnd(settings, activeChild, now) !== null;
   const run = useAction(showError);
   const update = (patch: Partial<Settings>) => run(() => repo.updateSettings(patch));
   const sync = useSync();
@@ -117,13 +132,27 @@ export default function SettingsScreen() {
                 onChange={(m) => update({ dayStartMinute: m })}
               />
             </View>
-            <View style={styles.row}>
-              <ThemedText style={styles.grow}>Day ends</ThemedText>
-              <TimeOfDayField
-                minute={settings.dayEndMinute}
-                onChange={(m) => update({ dayEndMinute: m })}
-              />
-            </View>
+            {bedtimeEndsDay ? (
+              <View style={styles.row} testID="day-ends-at-bedtime">
+                <ThemedText style={styles.grow}>Day ends</ThemedText>
+                <ThemedText themeColor="textSecondary">
+                  {`At bedtime, ${formatMinuteOfDay(settings.dayEndMinute)}`}
+                </ThemedText>
+              </View>
+            ) : (
+              <View style={styles.row}>
+                <ThemedText style={styles.grow}>Day ends</ThemedText>
+                <TimeOfDayField
+                  minute={settings.dayEndMinute}
+                  onChange={(m) => update({ dayEndMinute: m })}
+                />
+              </View>
+            )}
+            {bedtimeEndsDay && (
+              <ThemedText type="small" themeColor="textSecondary">
+                The night starts at the sleep schedule’s bedtime. Change it under Sleep.
+              </ThemedText>
+            )}
           </Card>
         )}
 
@@ -359,8 +388,8 @@ function DemoDataCard({ child, settings }: { child: Child; settings: Settings })
         DEMO DATA
       </ThemedText>
       <ThemedText type="small" themeColor="textSecondary">
-        Acceptance app only: makes the baby four months old and fills the last week with
-        made-up feeds, sleeps and diapers.
+        Acceptance app only: makes the baby four months old and fills the last week with made-up
+        feeds, sleeps and diapers.
       </ThemedText>
       {state === 'done' ? (
         <ThemedText testID="demo-data-done">Demo week added</ThemedText>
