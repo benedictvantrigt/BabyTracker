@@ -5,6 +5,13 @@ before 1.0.0 a minor version marks a phase of the plan.
 
 ## [Unreleased]
 
+## [0.17.1] — 2026-12-20 — TestFlight release of 0.17.0
+
+- No app changes from 0.17.0. A new build so it reaches the external TestFlight testers: the
+  0.17.0 hand-off failed because App Store Connect refused a symbol in the release notes.
+- Release workflow: symbols such as check marks and emoji are left out of the TestFlight
+  "What to Test" text (#143).
+
 ## [0.17.0] — 2026-12-20 — Night at bedtime, widget feedback, phone names
 
 - The day ends at the sleep schedule's bedtime (#136). With a sleep schedule (age or own) and
